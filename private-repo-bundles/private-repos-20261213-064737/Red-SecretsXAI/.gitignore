@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+.red-xai-port/
+*.kxai
+.venv*/
+node_modules/
+bin/
+obj/
+target/
+build*/
+*.so*
+*.dll
+.env*
+NOTES*.md

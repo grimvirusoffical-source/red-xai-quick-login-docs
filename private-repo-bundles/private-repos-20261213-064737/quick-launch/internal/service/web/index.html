@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>QuickLaunch</title>
+<link rel="icon" href="icon-64.png">
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <img src="icon-64.png" alt="" class="logo" width="32" height="32">
+  <h1>QuickLaunch</h1>
+  <span class="sub">for the Rotten Apple store</span>
+  <span class="grow"></span>
+  <span id="who" class="pill"></span>
+  <label class="theme">Theme
+    <select id="theme" aria-label="Theme">
+      <option value="dark">Dark</option>
+      <option value="system">System</option>
+      <option value="light">Light</option>
+    </select>
+  </label>
+</header>
+<div class="layout">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

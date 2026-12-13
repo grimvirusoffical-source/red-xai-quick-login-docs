@@ -1,0 +1,76 @@
+name: App Store iMessage screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      devices:
+        description: "iphone69, ipad13 or both"
+        default: both
+permissions:
+  contents: write
+concurrency:
+  group: imessage-screenshots
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app || sudo xcode-select -s /Applications/Xcode.app
+      - name: Tools
+        run: brew install xcodegen
+      - name: Cache Python downloads
+        uses: actions/cache@v4
+        with:
+          path: Vendor/downloads
+          key: pydl-${{ hashFiles('Scripts/fetch-python.sh') }}
+      - name: Build RSXCore.xcframework (rsx copy, unmodified)
+        run: Scripts/build-rsx-xcframework.sh
+      - name: Fetch embedded Python
+        run: Scripts/fetch-python.sh
+      - name: Generate project
+        run: xcodegen generate --spec project.yml
+      - name: Build for testing (Simulator, ad-hoc signed so the App Group works)
+        run: |
+          set -o pipefail
+          xcodebuild -project RedSecretsXAI.xcodeproj -scheme RedSecretsXAI -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- PROVISIONING_PROFILE_SPECIFIER= \
+            build-for-testing 2>&1 | tee sim.log | grep -E "error:|TEST BUILD (SUCCEEDED|FAILED)|BUILD (SUCCEEDED|FAILED)" || true
+          grep -qE "(TEST )?BUILD SUCCEEDED" sim.log || { grep -n -B2 -A6 "error:" sim.log | head -200; exit 1; }
+      - name: Capture iMessage screenshots
+        run: |
+          set -uo pipefail
+          pick() { xcrun simctl list devices available -j | python3 -c "
+          import json,sys,re
+          d=json.load(sys.stdin)['devices']; pat=re.compile(sys.argv[1]); best=None
+          for rt,devs in d.items():
+              if 'iOS' not in rt: continue
+              for x in devs:
+                  if pat.search(x['name']): best=(rt,x['name'],x['udid']) if best is None or (rt,x['name'])>best[:2] else best
+          print(best[2] if best else '')" "$1"; }
+          OUT="$PWD/AppStore/screenshots/imessage"; mkdir -p "$OUT/debug"
+          run() { local U="$1" L="$2"
+            xcrun simctl boot "$U" || true; xcrun simctl bootstatus "$U" -b
+            xcrun simctl ui "$U" appearance dark || true
+            xcrun simctl status_bar "$U" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+              --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+            sleep 40
+            TEST_RUNNER_SHOT_DIR="$OUT" TEST_RUNNER_SHOT_PREFIX="$L" xcodebuild test-without-building \
+              -project RedSecretsXAI.xcodeproj -scheme RedSecretsXAI -derivedDataPath DerivedData \
+              -destination "id=$U" -only-testing:ScreenshotUITests 2>&1 | grep -E "error|passed|failed|XCTAssert|Test Case" | tail -30 || true
+            xcrun simctl shutdown "$U" || true; }
+          D="${{ inputs.devices || 'both' }}"
+          IPHONE=$(pick 'iPhone (17|16) Pro Max'); IPAD=$(pick 'iPad Pro 13-inch')
+          if [ -n "$IPHONE" ] && [ "$D" != ipad13 ]; then run "$IPHONE" iphone69; fi
+          if [ -n "$IPAD" ] && [ "$D" != iphone69 ]; then run "$IPAD" ipad13; fi
+          ls -la "$OUT" "$OUT/debug"
+      - name: Commit screenshots
+        if: always()
+        run: |
+          git config user.name "red-xai-ci"; git config user.email "ci@red-xai.com"
+          git stash -u -q -- . ":(exclude)AppStore/screenshots" || true
+          git add AppStore/screenshots
+          git commit -m "App Store iMessage screenshots [skip ci]" || exit 0
+          git pull -q --rebase origin main && git push origin HEAD:main

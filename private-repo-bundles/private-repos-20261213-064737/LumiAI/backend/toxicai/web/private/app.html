@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#1a1024"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="/private/manifest.webmanifest"><link rel="apple-touch-icon" href="/private/static/lumi-192.png">
+<title>Lumi Private</title>
+<style>
+:root{--bg:#0d0912;--panel:#170f22;--line:#2c1f40;--txt:#efe7fb;--mut:#a597bd;--acc:#b06cff;--me:#3b1f62;--her:#221634;--ok:#7ee2a8;--bad:#ff7a9a}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,system-ui,Segoe UI,sans-serif}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+header img{width:38px;height:38px;border-radius:50%;border:2px solid var(--acc);object-fit:cover}
+header .who{flex:1;min-width:0}header b{display:block}header small{color:var(--mut);font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-right:4px}.dot.on{background:var(--ok)}
+button{font:inherit;color:var(--txt);background:#2a1b40;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+button.ic{width:40px;height:40px;padding:0;border-radius:50%;font-size:18px}button.pri{background:var(--acc);border-color:var(--acc);color:#120a1c;font-weight:600}
+#log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:80%;padding:8px 12px;border-radius:16px;word-wrap:break-word;white-space:pre-wrap}
+.m.grim{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}.m.lumi{align-self:flex-start;background:var(--her);border-bottom-left-radius:4px}
+.m img{display:block;max-width:100%;border-radius:10px;margin-bottom:4px;min-height:60px;background:#0004}
+.m audio{display:block;width:230px;max-width:100%;margin-bottom:4px}.m .t{font-size:11px;color:var(--mut);margin-top:2px}
+.m.off{border:1px dashed #ffcf66}.m.sys{align-self:center;background:none;color:var(--mut);font-size:12px}
+.typing{align-self:flex-start;color:var(--mut);font-size:13px;padding:2px 8px}
+footer{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--panel);border-top:1px solid var(--line)}
+textarea{flex:1;resize:none;max-height:120px;min-height:40px;background:#0f0a17;color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:9px 14px;font:inherit}
+#rec.on{background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.badge{font-size:11px;padding:2px 6px;border-radius:8px;background:#ffcf6622;color:#ffcf66;border:1px solid #ffcf6655;margin-left:6px}
+#pairv,#callv,#setv{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#0d0912f2;z-index:5;text-align:center}
+#callv img{width:140px;height:140px;border-radius:50%;border:3px solid var(--acc);object-fit:cover}
+#callv.talking img{box-shadow:0 0 0 8px #b06cff55,0 0 40px #b06cff}#callv .cap{max-width:520px;color:var(--mut);min-height:3em}
+#setv{justify-content:flex-start;overflow:auto;text-align:left}#setv .box{width:100%;max-width:560px;display:flex;flex-direction:column;gap:12px}
+#setv textarea{border-radius:12px;min-height:140px;max-height:none}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#2a1b40;border:1px solid var(--acc);padding:8px 14px;border-radius:12px;z-index:9;font-size:13px}
+.hint{color:var(--mut);font-size:13px}
+</style></head><body>
+<div id="app">
+  <header><img src="/private/static/lumi-192.png" alt=""><div class="who"><b>Lumi <span id="offb" class="badge" hidden>off the record</span></b><small><span id="dot" class="dot"></span><span id="state">connecting…</span> · 🔒 end-to-end encrypted</small></div>
+    <button class="ic" id="callb" title="Voice call">📞</button><button class="ic" id="setb" title="Settings">⋯</button></header>
+  <div id="log"></div>
+  <footer><button class="ic" id="picb" title="Ask for a picture">🖼</button><textarea id="txt" rows="1" placeholder="Message Lumi…"></textarea><button class="ic" id="rec" title="Voice message">🎤</button><button class="ic pri" id="send" title="Send">➤</button></footer>
+</div>
+<div id="pairv"><h2>Lumi Private</h2><p id="pairmsg" class="hint">On your Mac open LumiAI → <b>Lumi Private</b> → <b>Pair a phone</b>, then scan the QR code with this phone's camera.</p><button id="pairgo" class="pri" hidden>Pair this phone</button></div>
+<div id="callv"><img src="/private/static/lumi-192.png" alt=""><h2 id="callst">Calling Lumi…</h2><div class="cap" id="callcap"></div><div class="row"><button id="mute">Mute</button><button id="hang" class="pri" style="background:var(--bad);border-color:var(--bad)">Hang up</button></div></div>
+<div id="setv"><div class="box"><div class="row"><h2 style="margin:0">Private settings</h2><button id="setx">Done</button></div>
+  <label><b>Her private mood &amp; how she acts toward you</b><div class="hint">Only used in your private chats, texts and calls. Never on stream.</div></label>
+  <textarea id="mood" placeholder="e.g. clingy and teasing, missing me, calls me by my nickname…"></textarea><button id="moodsave" class="pri">Save mood</button>
+  <div class="row"><span>Persona preset</span><select id="preset"><option value="">Default Lumi</option><option value="trans">Lumi (trans)</option><option value="bratty">Bratty</option><option value="sweet">Sweet</option></select></div>
+  <div class="row"><span>Flirty pack (private only)</span><input type="checkbox" id="romance"></div>
+  <div class="row"><span>She can search the web</span><input type="checkbox" id="web"></div>
+  <div class="row"><span>Don't remember (off the record)</span><input type="checkbox" id="offrec"></div>
+  <div class="row"><span>She answers voice notes with voice</span><input type="checkbox" id="vrep"></div>
+  <div class="row"><span>She can message you first</span><input type="checkbox" id="spont"></div>
+  <div class="row"><span>She can send pictures on her own</span><input type="checkbox" id="selfies"></div>
+  <div class="row"><span>Notifications</span><button id="notif">Enable</button></div>
+  <div class="row"><span>Call my real phone (Twilio)</span><button id="phonecall">Call my phone</button></div>
+  <div class="row"><span class="hint" id="devinfo"></span><button id="unpair">Unpair this device</button></div></div></div>
+<script src="/private/static/lumicrypto.min.js"></script><script src="/private/static/private.js?v=2"></script>
+<script>
+const $ = s => document.querySelector(s), esc = x => String(x ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LOCAL = new URLSearchParams(location.search).has("local");
+const cl = new LumiPrivate.Client("");
+const seen = new Set(), mediaCache = {};
+let toastT;
+function toast(t) { let e = $(".toast"); if (!e) { e = document.createElement("div"); e.className = "toast"; document.body.appendChild(e); } e.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => e.remove(), 3500); }
+function fmt(t) { const d = new Date(t * 1000); return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+async function media(id) { if (!mediaCache[id]) mediaCache[id] = cl.rpc({ t: "media", id }).then(r => URL.createObjectURL(new Blob([LumiPrivate.b64d(r.data)], { type: r.mime }))); return mediaCache[id]; }
+function render(m) {
+  if (m.who === "lumi") { const d = document.getElementById("draft"); d && d.remove(); }
+  if (seen.has(m.id)) return; seen.add(m.id);
+  const d = document.createElement("div"); d.className = `m ${m.who}${m.off ? " off" : ""}`; d.id = "m" + m.id;
+  let inner = "";
+  if (m.kind === "image") inner += `<img alt="picture from Lumi" data-media="${esc(m.media)}">`;
+  if (m.kind === "voice" && m.media) inner += `<audio controls preload="none" data-media="${esc(m.media)}"></audio>`;
+  if (m.kind === "call") inner += `📞 `;
+  inner += `<div>${esc(m.kind === "voice" ? (m.text ? "🎙 " + m.text : "🎙 voice message") : m.text)}</div><div class="t">${fmt(m.t)}${m.off ? " · not saved" : ""}</div>`;
+  d.innerHTML = inner;
+  d.querySelectorAll("[data-media]").forEach(async el => { try { el.src = await media(el.dataset.media); if (el.tagName === "IMG") el.onload = scroll; } catch (e) { el.replaceWith(Object.assign(document.createElement("div"), { className: "hint", textContent: "(media unavailable)" })); } });
+  $("#log").appendChild(d); scroll();
+}
+const scroll = () => { const l = $("#log"); l.scrollTop = l.scrollHeight; };
+function typing(on) { let e = $(".typing"); if (on && !e) { e = document.createElement("div"); e.className = "typing"; e.textContent = "Lumi is typing…"; $("#log").appendChild(e); scroll(); } if (!on && e) e.remove(); }
+function notify(title, body) {
+  if (!document.hidden) return;
+  try { navigator.vibrate && navigator.vibrate(120); } catch (e) { }
+  if (window.Notification && Notification.permission === "granted") {
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(title, { body, icon: "/private/static/lumi-192.png", tag: "lumi" }));
+    else new Notification(title, { body });
+  }
+  document.title = "(1) Lumi Private";
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = "Lumi Private"; });
+function onEv(e) {
+  if (e.t === "msg") { render(e.m); if (e.m.who === "lumi") notify("Lumi", e.m.kind === "image" ? "sent you a picture" : e.m.kind === "voice" ? "sent a voice message" : e.m.text); }
+  else if (e.t === "typing") { typing(e.on); if (!e.on) { const d = document.getElementById("draft"); d && d.remove(); } }
+  else if (e.t === "partial") { typing(false); let d = document.getElementById("draft"); if (!d) { d = document.createElement("div"); d.id = "draft"; d.className = "m lumi"; $("#log").appendChild(d); } d.textContent = e.text + " ▍"; scroll(); }
+  else if (e.t === "status") toast(e.text);
+  else if (e.t === "notify") notify(e.title, e.body);
+  else if (e.t === "call_invite") { if (confirm("Lumi wants to call you. Pick up?")) startCall(); }
+  else if (e.t === "revoked") { cl.forget(); showPair("This device was unpaired on the Mac."); }
+  else if (e.t && e.t.startsWith("call")) Call.ev(e);
+}
+async function boot() {
+  const h = new URLSearchParams(location.hash.slice(1)).get("p");
+  if (h) {
+    const [tok, mac] = h.split(".");
+    history.replaceState(null, "", location.pathname);
+    showPair("Pairing with your Mac…");
+    try { await cl.pair(tok, mac, deviceName()); toast("Paired 🔒"); } catch (e) { return showPair("Pairing failed: " + e.message); }
+  } else if (!cl.paired && LOCAL) {
+    try { await cl.pairLocal(); } catch (e) { return showPair("Couldn't open the in-app chat: " + e.message); }
+  }
+  if (!cl.paired) return showPair();
+  $("#pairv").style.display = "none";
+  try {
+    const r = await cl.rpc({ t: "history", n: 80 });
+    r.msgs.forEach(render); $("#offb").hidden = !r.off_record;
+  } catch (e) { if (e.revoked) { cl.forget(); return showPair(e.message); } toast(e.message); }
+  cl.listen(onEv, (on) => { $("#dot").classList.toggle("on", on); $("#state").textContent = on ? "online" : "reconnecting…"; });
+  if ("serviceWorker" in navigator && !LOCAL && isSecureContext) navigator.serviceWorker.register("/private/sw.js", { scope: "/private/" }).catch(() => { });
+}
+function deviceName() { const u = navigator.userAgent; return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android phone" : "Browser"; }
+function showPair(msg) { $("#pairv").style.display = "flex"; if (msg) $("#pairmsg").textContent = msg; }
+async function send() {
+  const t = $("#txt").value.trim(); if (!t) return; $("#txt").value = ""; autosize();
+  try { const r = await cl.rpc({ t: "send", text: t }); [r.m, r.reply].forEach(x => x && render(x)); } catch (e) { toast(e.message); $("#txt").value = t; }
+}
+$("#send").onclick = send;
+$("#txt").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !/Mobi/.test(navigator.userAgent)) { e.preventDefault(); send(); } });
+const autosize = () => { const t = $("#txt"); t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
+$("#txt").addEventListener("input", autosize);
+$("#picb").onclick = async () => { const ask = prompt("What kind of picture? (optional)", "") ; if (ask === null) return; try { const r = await cl.rpc({ t: "send", text: "send me a pic" + (ask ? " of you " + ask : "") }); [r.m, r.reply].forEach(x => x && render(x)); } catch (e) { toast(e.message); } };
+// ---- voice messages ----
+let rec = null, chunks = [];
+$("#rec").onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast(isSecureContext ? "Voice messages aren't supported in this browser" : "Voice needs the https link (the tunnel), not the LAN link");
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mt = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg"].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+    rec = new MediaRecorder(s, mt ? { mimeType: mt } : {}); chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = async () => {
+      s.getTracks().forEach(t => t.stop()); $("#rec").classList.remove("on");
+      const blob = new Blob(chunks, { type: rec.mimeType || mt }); rec = null;
+      if (blob.size < 800) return toast("Too short");
+      typing(true);
+      try { const r = await cl.rpc({ t: "voice", mime: blob.type, data: LumiPrivate.b64e(new Uint8Array(await blob.arrayBuffer())) }); [r.m, r.reply].forEach(x => x && render(x)); } catch (e) { toast(e.message); } finally { typing(false); }
+    };
+    rec.start(); $("#rec").classList.add("on"); toast("Recording… tap 🎤 again to send");
+  } catch (e) { toast("Mic: " + e.message); }
+};
+// ---- voice call: 16 kHz PCM up, WAV down, barge-in ----
+const Call = {
+  on: false, ctx: null, src: null, proc: null, stream: null, play: null, muted: false, pend: 0, hot: 0,
+  async start() {
+    if (!navigator.mediaDevices) return toast("Calls need the https link (the tunnel), not the LAN link");
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    this.ctx = new (window.AudioContext || window.webkitAudioContext)(); await this.ctx.resume();
+    this.src = this.ctx.createMediaStreamSource(this.stream);
+    this.proc = this.ctx.createScriptProcessor(4096, 1, 1);
+    const ratio = this.ctx.sampleRate / 16000; let acc = [];
+    this.proc.onaudioprocess = ev => {
+      if (!this.on) return;
+      const x = ev.inputBuffer.getChannelData(0); let e = 0; for (let i = 0; i < x.length; i++) e += x[i] * x[i]; const rms = Math.sqrt(e / x.length);
+      const playing = !!this.play;
+      if (playing) { this.hot = rms > 0.06 ? this.hot + 1 : 0; if (this.hot >= 2) { this.stopPlay(); cl.rpc({ t: "barge" }).catch(() => { }); } }
+      const n = Math.floor(x.length / ratio), o = new Int16Array(n);
+      for (let i = 0; i < n; i++) { const v = (this.muted || (playing && this.hot < 2)) ? 0 : x[Math.floor(i * ratio)]; o[i] = Math.max(-1, Math.min(1, v)) * 32767; }
+      acc.push(o);
+      if (acc.reduce((a, b) => a + b.length, 0) >= 4000 && this.pend < 4) {
+        const all = new Int16Array(acc.reduce((a, b) => a + b.length, 0)); let k = 0; for (const a of acc) { all.set(a, k); k += a.length; } acc = [];
+        this.pend++; cl.rpc({ t: "audio", pcm: LumiPrivate.b64e(new Uint8Array(all.buffer)) }).catch(() => { }).finally(() => this.pend--);
+      }
+    };
+    this.src.connect(this.proc); this.proc.connect(this.ctx.destination);
+    this.on = true; await cl.rpc({ t: "call_start" });
+    $("#callv").style.display = "flex"; $("#callst").textContent = "Ringing…";
+  },
+  stopPlay() { if (this.play) { try { this.play.stop(); } catch (e) { } this.play = null; } $("#callv").classList.remove("talking"); },
+  async ev(e) {
+    if (e.t === "call") { $("#callst").textContent = e.state === "connected" ? "Lumi · on call" : "Call ended"; if (e.state === "ended") this.end(false); }
+    else if (e.t === "call_text") $("#callcap").textContent = (e.who === "lumi" ? "Lumi: " : "You: ") + e.text;
+    else if (e.t === "call_stop") this.stopPlay();
+    else if (e.t === "call_error") toast(e.e);
+    else if (e.t === "call_audio" && this.on) {
+      const buf = await this.ctx.decodeAudioData(LumiPrivate.b64d(e.wav).buffer.slice(0));
+      this.stopPlay(); const s = this.ctx.createBufferSource(); s.buffer = buf; s.connect(this.ctx.destination);
+      s.onended = () => { if (this.play === s) { this.play = null; $("#callv").classList.remove("talking"); } };
+      this.play = s; $("#callv").classList.add("talking"); s.start();
+    }
+  },
+  end(tell = true) {
+    if (!this.on && !this.ctx) return; this.on = false; this.stopPlay();
+    try { this.proc && this.proc.disconnect(); this.src && this.src.disconnect(); } catch (e) { }
+    this.stream && this.stream.getTracks().forEach(t => t.stop()); this.ctx && this.ctx.close().catch(() => { }); this.ctx = null;
+    if (tell) cl.rpc({ t: "call_end" }).catch(() => { });
+    setTimeout(() => $("#callv").style.display = "none", 600);
+  }
+};
+const startCall = () => Call.start().catch(e => toast("Call: " + e.message));
+$("#callb").onclick = startCall; $("#hang").onclick = () => Call.end(true);
+$("#mute").onclick = () => { Call.muted = !Call.muted; $("#mute").textContent = Call.muted ? "Unmute" : "Mute"; };
+// ---- settings ----
+$("#setb").onclick = async () => {
+  $("#setv").style.display = "flex";
+  try {
+    const [p, s] = await Promise.all([cl.rpc({ t: "persona" }), cl.rpc({ t: "settings" })]);
+    $("#mood").value = p.persona.text || ""; $("#romance").checked = p.persona.romance; $("#preset").value = p.persona.preset || ""; $("#web").checked = s.settings.web; $("#offrec").checked = s.off_record; $("#vrep").checked = s.settings.voice_replies;
+    $("#spont").checked = s.settings.spontaneous; $("#selfies").checked = s.settings.selfies;
+    $("#devinfo").textContent = "Device " + cl.st.did.slice(0, 6) + "…"; $("#notif").textContent = window.Notification && Notification.permission === "granted" ? "On" : "Enable";
+  } catch (e) { toast(e.message); }
+};
+$("#setx").onclick = () => $("#setv").style.display = "none";
+$("#moodsave").onclick = async () => { try { await cl.rpc({ t: "persona", patch: { text: $("#mood").value } }); toast("Mood saved"); } catch (e) { toast(e.message); } };
+const setPatch = async (k, v) => { try { const r = await cl.rpc({ t: "settings", patch: { [k]: v } }); $("#offb").hidden = !r.off_record; } catch (e) { toast(e.message); } };
+$("#preset").onchange = e => cl.rpc({ t: "persona", patch: { preset: e.target.value } }).catch(x => toast(x.message));
+$("#romance").onchange = e => cl.rpc({ t: "persona", patch: { romance: e.target.checked } }).catch(x => toast(x.message));
+$("#web").onchange = e => setPatch("web", e.target.checked);
+$("#offrec").onchange = e => setPatch("off_record", e.target.checked); $("#vrep").onchange = e => setPatch("voice_replies", e.target.checked);
+$("#spont").onchange = e => setPatch("spontaneous", e.target.checked); $("#selfies").onchange = e => setPatch("selfies", e.target.checked);
+$("#notif").onclick = async () => { if (!window.Notification) return toast(isSecureContext ? "Not supported here - add to Home Screen first (iPhone)" : "Needs the https link"); const p = await Notification.requestPermission(); $("#notif").textContent = p === "granted" ? "On" : "Blocked"; };
+$("#phonecall").onclick = async () => { if (!confirm("Have Lumi call your real phone number now?")) return; try { const r = await cl.rpc({ t: "phone_call", confirm: true }); r.reply && render(r.reply); } catch (e) { toast(e.message); } };
+$("#unpair").onclick = () => { if (confirm("Unpair this device? You'll need to scan the QR again.")) { cl.forget(); location.reload(); } };
+boot();
+</script></body></html>

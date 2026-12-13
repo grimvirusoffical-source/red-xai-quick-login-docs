@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LumiAI Reviews — Lumi AI</title>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/vtuber/reviews.css">
+<meta property="og:title" content="LumiAI Reviews"><meta property="og:description" content="Walk the product: Lumi AI reviews whole sites, apps and products."><meta property="og:image" content="/ui/brand/lumiai_reviews_cover.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/ui/brand/lumiai_reviews_x_banner.png">
+<script type="importmap">{"imports":{"three":"/ui/vtuber/vendor/three.module.min.js","three/addons/":"/ui/vtuber/vendor/addons/","@pixiv/three-vrm":"/ui/vtuber/vendor/three-vrm.module.min.js"}}</script>
+</head><body>
+<header class="top"><b>LumiAI Reviews</b><small>Lumi AI walks the product</small>
+  </header>
+<main>
+<div class="col">
+  <nav class="tabs" id="revTabs"><button type="button" data-tab="review" class="on">Review</button><button type="button" data-tab="live">Live &amp; Just Chatting</button><button type="button" data-tab="publish">Publish</button></nav>
+
+  <div class="tab" data-tab="review">
+  <section id="s1"><h2>1 · Site &amp; login</h2>
+    <div class="row"><input id="url" placeholder="https://your-site.com"><select id="kind" style="flex:0 0 120px"><option>website</option><option>app</option><option>product</option></select></div>
+    <div class="row"><button id="goAll" type="button">Review whole site</button><button id="go" class="ghost" type="button">Log in &amp; scan, then pick pages</button></div>
+    <div id="s1out" class="hint"></div>
+    <details class="more"><summary>Login <small class="hint" id="savedLogin"></small></summary>
+      <p class="hint">Leave empty and she quick-logs in with her own account (redxverify@gmail.com, password in your Keychain) and signs up if the site doesn't know her yet.</p>
+      <div class="row"><input id="user" placeholder="Username or email (optional)" autocomplete="off"><input id="pass" type="password" placeholder="Password (optional)" autocomplete="new-password"></div>
+      <div class="row"><input id="loginUrl" placeholder="Log-in page link (optional)"></div>
+      <div class="row"><label><input type="checkbox" id="remember"> Remember this login (Keychain)</label><button id="forget" class="ghost" type="button" hidden>Forget saved login</button></div>
+    </details>
+    <details id="smBox" class="more sitemap"><summary>Sitemap <small class="hint">(optional)</small></summary>
+      <div class="row"><label class="file"><input id="smFile" type="file" accept=".xml,.gz,.txt,.csv,.json,application/xml,text/xml,text/plain,text/csv,application/json,application/gzip"><span id="smFileName">Upload sitemap file</span></label>
+        <input id="smUrl" placeholder="…or sitemap link"></div>
+      <div class="row"><select id="smMode"><option value="merge">Merge with scanned pages</option><option value="only">Sitemap only (skip the scan)</option></select>
+        <button id="smClear" class="ghost" type="button">Clear</button></div>
+      <p class="hint">xml / index / .gz / txt / CSV / JSON, max 10 MB. Read after log-in; same-site pages only. The last sitemap you upload becomes that site's default.</p>
+    </details>
+    <details class="more"><summary>Options &amp; rules</summary>
+      <div class="row"><label><input type="checkbox" id="creatorWork"> This is my creator's work <small class="hint">(GRIM-VIRUS / MainDirectory)</small></label></div>
+      <p class="hint" id="goAllHint">One click: she logs in, waits out loading screens, explores every page, reviews them all and gives the whole-site verdict. With <b>Stream reviews live</b> on (Live tab) she goes live first and ends the stream when done.</p>
+      <p class="hint">She never submits, pays, buys, deletes or signs out. No 2FA. Only review sites you own or may review.</p>
+    </details>
+  </section>
+  <section id="s2" hidden><h2>2 · Pick pages &amp; subpages</h2>
+    <div class="row"><input id="filter" placeholder="Filter pages…"><button class="ghost" id="all" type="button">Select all</button><button class="ghost" id="none" type="button">Clear</button></div>
+    <div id="smInfo" class="hint"></div>
+    <div id="tree"></div>
+    <details id="smAdd" class="more"><summary>Missing pages? Add a sitemap</summary>
+      <div class="row"><input id="smFile2" type="file" accept=".xml,.gz,.txt,.csv,.json"><input id="smUrl2" placeholder="or sitemap link"><select id="smMode2"><option value="merge">Merge</option><option value="only">Replace with sitemap</option></select><button id="smApply" class="ghost" type="button">Add pages</button></div></details>
+    <div class="row"><span id="count" class="hint"></span><button id="review" type="button">Review</button></div>
+  </section>
+  <section id="s3" hidden><h2>3 · Video</h2><div id="result"></div></section>
+  </div>
+
+  <div class="tab" data-tab="live" hidden>
+  <section id="liveSec"><h2>Go live <span id="liveDot" class="pill">Offline</span></h2>
+    <div class="row"><label><input type="checkbox" id="liveOn"> Stream reviews live</label>
+      <label><input type="checkbox" id="liveTw"> Twitch <small id="liveTwSt" class="hint"></small></label><label><input type="checkbox" id="liveYt"> YouTube <small id="liveYtSt" class="hint"></small></label>
+      <select id="liveYtPriv" style="flex:0 0 120px"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select></div>
+    <div class="row"><label>Moderation <select id="liveStrict"><option value="off">Off (safety floor only)</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+      <label><input type="checkbox" id="liveReply" checked> She replies to chat</label></div>
+    <div class="row"><button id="liveStart" type="button">Start live</button><button id="liveStop" class="ghost" type="button">Stop</button><button id="liveKill" type="button" class="danger">Emergency stop</button></div>
+    <div id="liveOut" class="hint"></div>
+    <div class="row"><label>Output <select id="outMode"><option value="builtin">Built-in (direct to Twitch/YouTube)</option><option value="obs">Streamlabs / OBS</option><option value="vts">VTube Studio</option></select></label>
+      <button id="liveLocal" class="ghost" type="button" title="Encoder + her 3D stage + voice, recorded on this Mac only - nothing is sent">Test stream locally (20 s)</button></div>
+    <div id="outObs" class="hint" hidden>
+      <div>Browser Source (her 3D, transparent): <code id="obsUrl"></code> <button class="ghost" type="button" data-copy="obsUrl">Copy</button></div>
+      <div>Her voice: keep "Hear her locally" on and capture Desktop Audio, or add <code id="obsAud"></code> as a second Browser Source with "Control audio via OBS".</div>
+      <div class="row"><select id="obsApp"><option value="obs">OBS (obs-websocket 5)</option><option value="streamlabs">Streamlabs Desktop</option></select>
+        <input id="obsSecret" type="password" placeholder="WebSocket password / API token (saved to Keychain)" autocomplete="off"><button id="obsSave" class="ghost" type="button">Save</button>
+        <button id="obsTest" type="button">Connect test</button></div>
+      <div class="row"><button id="obsStart" class="ghost" type="button">Start streaming</button><button id="obsStop" class="ghost" type="button">Stop streaming</button>
+        <select id="obsScene"></select><button id="obsSceneGo" class="ghost" type="button">Switch scene</button></div>
+    </div>
+    <div id="outVts" class="hint" hidden>
+      <div>Open VTube Studio, enable Settings › Start API (port 8001), then connect and accept the "LumiAI" plugin popup. She drives its expressions/hotkeys and lip-sync from her voice; stream VTS through OBS.</div>
+      <div class="row"><input id="vtsUrl" placeholder="ws://127.0.0.1:8001"><button id="vtsTest" type="button">Connect test</button></div>
+    </div>
+    <details class="more"><summary>How live works · moderation log</summary>
+      <p class="hint">She writes the title, tags and description, answers chat, and times out or bans slurs, spam, threats and doxxing. If YouTube can't go live she streams to Twitch alone and tells you why. Stream key: Connections › Twitch.</p>
+      <div id="modLog" class="hint"></div></details>
+  </section>
+  <section id="jcBox"><h2>Just Chatting <span id="jcDot" class="pill">Off</span> <label class="pill" style="font-weight:400"><input type="checkbox" id="hearLocal" checked> 🔊 Hear her locally</label></h2>
+    <div class="row"><button id="jcStart" type="button">Start Just Chatting</button><button id="jcStop" class="ghost" type="button">Stop</button>
+      <label><input type="checkbox" id="jcLive" checked> Go live (Twitch/YouTube above)</label></div>
+    <div class="row"><input id="jcText" placeholder='Talk to her, or "go to youtube.com", "open about", "scroll down", "go back"' style="flex:1"><button id="jcSend" type="button">Send</button></div>
+    <div class="row"><button id="jcPtt" type="button" class="ghost">🎙 Hold to talk</button><label><input type="checkbox" id="jcAlways"> Always-on mic</label><span id="jcMicOut" class="hint"></span></div>
+    <div id="jcLog" class="hint log"></div>
+  </section>
+  </div>
+
+  <div class="tab" data-tab="publish" hidden>
+  <section><h2>YouTube · LumiAI Reviews</h2>
+    <div id="ytState" class="hint">…</div>
+    <div class="row"><button id="ytConnect" type="button">Connect YouTube</button><button id="ytChannel" class="ghost" type="button">Fill channel info</button><button id="ytOff" class="ghost" type="button">Disconnect</button><a class="btn ghost" href="/vtuber/connections">All connections</a></div>
+    <div class="row"><label><input type="checkbox" id="autoUp"> Auto-upload finished reviews</label><label><input type="checkbox" id="autoShorts" checked> + Shorts</label>
+      <select id="privacy" style="flex:0 0 120px"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select></div>
+    <div class="row" id="shareRow"><span class="hint" style="flex:0 0 auto">Also post to:</span>
+      <label><input type="checkbox" value="x" class="shareP"> X</label><label><input type="checkbox" value="instagram" class="shareP"> Instagram</label>
+      <label><input type="checkbox" value="threads" class="shareP"> Threads</label><label><input type="checkbox" value="tiktok" class="shareP"> TikTok</label>
+      <label><input type="checkbox" value="twitch" class="shareP"> Twitch chat</label><button id="shareBtn" class="ghost" type="button">Post review</button></div>
+    <details id="ytSetup" class="more"><summary>Google OAuth client &amp; brand channels</summary>
+      <p class="hint">Project <code>lumi-ai-reviews-c046c0</code>: enable YouTube Data API v3, create an OAuth client (Desktop app), paste its JSON. Brand channel: Connect, choose the managing Google account, pick the channel. Every video says: business inquiries <b>grimvirusoffical@gmail.com</b>.</p>
+      <textarea id="ytJson" rows="4" placeholder='{"installed":{"client_id":"….apps.googleusercontent.com", …}}' style="width:100%"></textarea>
+      <div class="row"><button id="ytSave" class="ghost" type="button">Save client</button></div></details>
+  </section>
+  <section><h2>Creator tags</h2><p class="hint">Credited and tagged in every video description.</p>
+    <div id="creators"></div><div class="row"><button class="ghost" id="addCreator" type="button">+ Add creator</button><button id="saveCreators" type="button">Save tags</button></div></section>
+  </div>
+</div>
+<aside id="stream"><div class="bar"><span class="dot"></span><span>Lumi AI's stream box</span></div>
+  <div id="view"><img id="live" alt=""><div id="corner">Idle - she streams here, never in your tabs</div>
+    <div id="bubbleWrap"><canvas id="bubble"></canvas></div></div>
+  <div id="cap" class="hint">Start a review and keep working in your other tabs. She keeps streaming here.</div>
+  <div class="foot"><select id="framing"><option value="upper">Bubble: face &amp; upper body</option><option value="full">Full body</option></select><span id="lookName" class="pill"></span></div>
+</aside>
+</main>
+<script src="/ui/vtuber/progress.js"></script>
+<script type="module" src="/ui/vtuber/reviews.js"></script>
+<script src="/ui/vtuber/nav.js?v20261015b"></script>
+</body></html>

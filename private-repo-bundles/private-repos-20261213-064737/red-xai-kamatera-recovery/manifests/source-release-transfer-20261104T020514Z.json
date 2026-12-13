@@ -1,0 +1,44 @@
+{
+  "snapshotId": "source-20261104T020514Z-677be3cddf17",
+  "draftVerified": true,
+  "private": true,
+  "assets": [
+    {
+      "name": "sources.age",
+      "bytes": 29682952,
+      "sha256": "1c88c0f37af12b8abf32402d862343233466445171ced619bd12ee4eb231e7d0",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "source-transfer.json",
+      "bytes": 784,
+      "sha256": "b22386289debc51521f9431081aa25cc996b464432f14b4905e0bb2226978e9a",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "source-verification.json",
+      "bytes": 2761,
+      "sha256": "c62d6ccabfb6d4500f14a8eb1b00e0ec600dcd6112f96b51a9fdda68dd9bc371",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 165,
+      "sha256": "0c3f860a844922515b8a9bccc7761a13d15621a23dde5d539c74e708b6df8d1c",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "RELEASE-SHA256SUMS",
+      "bytes": 337,
+      "sha256": "20259f33323fa2e796d1029feca9829dfc155698b933365012d5bff2ce4dce65",
+      "freshDownloadMatched": true
+    }
+  ],
+  "fullAgeAuthentication": true,
+  "freshBareRestoresAndFsck": 8,
+  "fullServerCapture": false,
+  "originalAccountDataCaptured": false,
+  "published": true,
+  "url": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/source-20261104T020514Z-677be3cddf17",
+  "privacyRecheckedAfterPublication": true
+}

@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-03",
+  "productionChangedThisFollowup": false,
+  "productionDb": {
+    "revision": "8512e1704e589d24535e08082c3ab9f832d7655d",
+    "publicRevisionConfirmed": true,
+    "normalUserABLiveAcceptance": false
+  },
+  "websiteCandidate": {
+    "revision": "ee62b12d8e5f68362410ae0777e3392de4f882de",
+    "pr": "https://github.com/grimvirusoffical-source/Red-XAIHost-8612/pull/9",
+    "websiteTests": 59,
+    "completionTests": 8,
+    "nativeCmsRoundTripRestartOfflineRestore": true,
+    "ci": 41707193149,
+    "ciConclusion": "success",
+    "deployed": false
+  },
+  "accountCandidate": {
+    "revision": "5982eafa7bffe3a554c05fe0b727fa7facbd6875",
+    "pr": "https://github.com/grimvirusoffical-source/red-xai-accounts/pull/9",
+    "stagingOnly": true,
+    "productionCredentialMigrationReady": false,
+    "nativeStoreIntegration": "passed_actual_native_engine_restart_and_offline_restore",
+    "deployed": false,
+    "ci": 41707409997,
+    "ciConclusion": "success",
+    "realSmtpVerified": false,
+    "existingCredentialMigrationVerified": false
+  },
+  "cloudPcCandidate": {
+    "revision": "64e48f844fb5a35793c37c62d1ef53297fc335c8",
+    "pr": "https://github.com/grimvirusoffical-source/red-xai-vortex/pull/15",
+    "canonicalIds": true,
+    "privilegedOwnerProof": true,
+    "localTests": 39,
+    "linuxCi": 41707034932,
+    "linuxCiConclusion": "success",
+    "duplicateCookieFollowup": "passed",
+    "deployed": false,
+    "desktopRegression": "passed",
+    "desktopCI": 41707034978
+  },
+  "cliCandidate": {
+    "revision": "1543cbfa36743a4e8e3f5f9ad2748b6538ab0eec",
+    "payloadRevision": "27102affa25c3d8136f5497957e250cf497f6fbb",
+    "ci": 41704716235,
+    "ciConclusion": "success_three_platforms",
+    "nativeCoreLifecycle": {
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "receiptFiles": 14,
+      "guardedMutations": 93,
+      "realProfileChanged": false,
+      "pathRegistryChanged": false,
+      "installedCliOrGuiExecuted": false
+    },
+    "release": "https://github.com/grimvirusoffical-source/red-xai-installers/releases/tag/cli-v0.4.0-candidate.1",
+    "releasePrivate": true,
+    "assetsFreshlyDownloadedAndHashMatched": 7,
+    "stableReleaseUnchanged": true,
+    "nativeGuiAcceptance": false
+  },
+  "engineCodeChanged": false,
+  "boxqlOrFormatsChanged": false,
+  "existingQuickLoginOrSecretsProtocolsChanged": false,
+  "credentialIncident": {
+    "name": "RXH_TOKEN",
+    "kind": "Host node enrollment token per source; exact owning record not verified",
+    "credentialLookingOccurrencesConfirmed": 1,
+    "location": "local failed test tool transcript",
+    "committedOrUploaded": false,
+    "environmentDumpAssertionFixed": true,
+    "rotationCompleted": false,
+    "doNotIncludeFailedTranscriptInArtifacts": true
+  },
+  "liveControl": "Computer control stopped because Edge URL could not be verified; user reconnecting; no SSH requested",
+  "fullVpsAccountRecovery": "still_incomplete",
+  "sourceRecoveryFollowup": {
+    "snapshotId": "source-20261103T195342Z-922e6cab61ea",
+    "repositoryCount": 4,
+    "ciphertextSHA256": "365bbdc989a5ceb23608d92db14a701c4003fa67886c53a72d47aee50129f1fc",
+    "transferSHA256": "08f440e069bde6c2167d4ff84b2e9a23c3de0333e7e06dd8ee64630a391f6564",
+    "fullAgeAuthentication": true,
+    "freshBareRestoreAndFsck": "passed_all_four",
+    "release": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/source-20261103T195342Z-922e6cab61ea",
+    "private": true,
+    "assetsFreshlyDownloadedAndHashMatched": 4,
+    "applicationDataCaptured": false,
+    "fullServerCapture": false
+  }
+}

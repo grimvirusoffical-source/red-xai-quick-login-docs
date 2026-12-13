@@ -1,0 +1,45 @@
+# Red-XAI Kamatera recovery
+
+Private recovery repository for the owner of Red-XAI. This repository must remain private.
+
+## Current state
+
+The latest [encrypted committed-source release](https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/source-20261104T025232Z-7d60f25af043) captures all selected committed refs and HEADs of **eight repositories**: website/Host, Accounts, Quick Login, native RedX integration, CLI installers, Vortex, Bridge and Red-SecretsXAI. It includes website `ce44086`, Quick Login `601f3b3`, and the public CLI preview tag in Bridge history. Full age authentication, strict archive checks, fresh bare restores, exact HEAD/ref comparison and Git fsck passed for all eight. All five draft assets were freshly downloaded and matched by size/hash/GitHub digest under checked private ACLs before publication; repository privacy was rechecked afterward. See [source coverage](docs/SOURCE-SNAPSHOTS.md), [verification](manifests/source-verification-20261104T025232Z.json) and [release transfer](manifests/source-release-transfer-20261104T025232Z.json). This preserves committed source only, not working files or server/account data. The [previous eight-repository release](https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/source-20261104T020514Z-677be3cddf17) and its receipts remain unchanged.
+
+The latest data recovery point is the [paired CMS/website-DB release](https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/cms-pair-20261103T233919Z), captured at **2026-11-03 23:39:19 UTC**. It pairs all **five** native databases, including `fl_studio_db` and `website_cms`, with the complete CMS media/support/audit tree at capture time. A real isolated Kamatera application restore matched CMS state, draft/preferences/WebP and full support/audit, used the original native binary and same scoped key, shut down gracefully, and left seven monitored customer-service baselines unchanged. The encrypted pair was then authenticated fully off-server; its pinned pair hash, both complete archives/CRC checks and every support/audit hash matched. This proves that recovery scope, not a replacement-host or whole-VPS recovery.
+
+The paired release contains exactly `pair.age` (**10,440 bytes**, SHA-256 `b185969aae2b325b6ede942adafed864ed2203b09aedee6ed8e80b35bf6171d0`), redacted verification JSON and checksums. All three draft assets were freshly downloaded with matching sizes/hashes and protected ACLs before publication; repository privacy was rechecked. The transport coordinator reported a failure after the one actual ciphertext write, so its complete-checks status remains **false**. The private CMS was resumed healthy; the ciphertext was recovered through the existing normal owner-authenticated native API without repeating the PUT. Independent owner readback matched unchanged CMS revision 4. See the [paired recovery scope and limits](docs/PAIRED-CMS-RECOVERY-20261103.md), [verification receipt](manifests/cms-pair-verification-20261103T233919Z.json) and [transfer receipt](manifests/cms-pair-release-transfer-20261103T233919Z.json). No plaintext, service key or age identity is in Git or release assets.
+
+The [base source release](https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/source-20261103T042832Z-27309df09080), [updated DB/CLI source release](https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/source-20261103T054218Z-ab69e8801de6), [earlier three-DB release](https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/website-db-20261103T053255Z), and [earlier five-DB native-only release](https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/website-db-20261103T215951Z) remain private historical recovery points. The 21:59 native-only archive predates the CMS writes/support and must not be used as their backup; the 23:39 paired capture closes that specific coverage gap.
+
+The full server archive and the original account/session data backup have NOT been captured or restore-verified. See [recovery status](manifests/recovery-status.json), [source verification](manifests/source-verification-20261103T042832Z.json), and [known deployment notes](manifests/known-deployments.json). Repository creation and source recovery alone are not a full server backup.
+
+The prepared [capture and restore runbook](docs/CAPTURE-AND-RESTORE.md) and `scripts/` implement reviewed mount inventory, Linux tar-to-age encryption before transfer, bounded encrypted release chunks, trusted SHA-256 verification, and optional offline full decryption/tar checks. They do not perform server operations or uploads by themselves. Synthetic tests do not establish server recoverability.
+
+## Recovery layout
+
+- Source and deployment manifests identify the exact deployed revisions and binaries.
+- Redacted configuration templates and restore runbooks can be committed here.
+- Full filesystem capture tooling encrypts on Kamatera before transfer. The separately documented native website-DB export uses the existing authenticated HTTPS download and immediate encryption in the private owner-local directory before GitHub upload.
+- Archive SHA-256 manifests detect incomplete transfers; restore checks establish actual recoverability.
+- Decryption identity stays OFF the Kamatera server and OUT of this repository and its release assets.
+
+Do not commit plaintext credentials, live environment files, databases, SSH keys, Cloudflare tunnel credentials, account/session stores or unencrypted archives, even though this repository is private.
+
+## Restore priorities
+
+1. Verify archive hashes and decrypt on an owner-controlled replacement host.
+2. Restore application data, original account-authority binaries/configuration and file ownership before starting services.
+3. Restore the existing API routes and account identity contracts before reconnecting CLI, Quick Login, Secrets, Host or DB clients.
+4. Verify normal A/B isolation, owner authorization and account registration before public traffic.
+5. Reconnect the owner-controlled cloudflared tunnel using its normal authenticated administration flow.
+
+The running legacy account authority currently has no matching source in connected repositories. Preserving its exact executable and encrypted configuration/data is critical; a modern account repository is not a substitute.
+
+The November 3 follow-up adds verified encrypted committed histories for the updated website, account compatibility, CLI and Vortex/Cloud PC candidates in release `source-20261103T195342Z-922e6cab61ea`. All four fresh bare restores/fsck and full age authentication passed; all four uploaded assets were freshly downloaded and hash matched. Current validation/deployment limits are in `docs/IMPLEMENTATION-CHECKPOINT.md` and `manifests/followup-validation-20261103.json`. This adds source recovery coverage; original account data and full VPS recovery remain incomplete.
+
+The [production repair checkpoint](docs/PRODUCTION-PROGRESS-20261103.md) distinguishes the latest live/private/source status from earlier evidence. Encrypted source release `source-20261103T204629Z-9cf9472ca804` preserves the four candidate histories and UI repair helpers as they stood at 20:46 UTC. Full age/fresh bare restore/fsck and fresh download verification passed. Full VPS/original-account data recovery remains incomplete.
+
+The Host frontend c443 is live with matched public assets and a real owner Host → DB click without an additional DB login/key prompt. The public unified Hub has **not** been switched. Corrected UI installer f950d1a passed all 18 Linux CI tests; Kamatera retesting/staging/public cutover remains pending. Accounts `5045f05` and Quick Login `601f3b3` are covered by the latest eight-repository source snapshot; they remain undeployed with readiness guards. Fresh manual login compatibility, normal-user A/B, real mail delivery and optional production MFA remain unverified. Website `ce44086`, including the newer CLI preview links, is source coverage only and is not the live c443 UI.
+
+The latest [production checkpoint](docs/PRODUCTION-PROGRESS-20261103.md) records the bounded source search, accepted factual PTR follow-up, strict relay STARTTLS rejection of its self-signed certificate, and remaining deployment gates. The owner handles their Terms/AUP acknowledgment; PTR completion and inbox delivery are not established. The existing regular Shadow PC Bridge plugin was updated to `0.1.7` without changing its identity/OAuth/permissions; user pairing is reported approved, but authenticated tools have not loaded in this chat. Both Bridge plugins are kept. The [free CLI manual preview](https://github.com/grimvirusoffical-source/RedXDexAiBridge/releases/tag/redxai-cli-v0.4.0-candidate.1) is published as a separate opt-in prerelease, with seven anonymous download/hash checks; it does not replace stable Bridge/CLI or establish GUI/device acceptance.

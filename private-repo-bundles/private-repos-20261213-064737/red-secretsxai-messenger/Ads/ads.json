@@ -1,0 +1,14 @@
+{
+  "_doc": "Edit with Scripts/ads.py (list | add | remove | extend | deploy). 'ads' are paid; 'house' show when no paid ad is active.",
+  "ads": [],
+  "house": [
+    {"id": "house-vortex", "title": "Red-XAI Vortex", "subtitle": "Native desktop app for Windows, macOS and Linux",
+     "image": "https://rs.red-xai.com/ads/img/house-vortex.png", "link": "https://github.com/grimvirusoffical-source/red-xai-vortex/releases/latest", "house": true},
+    {"id": "house-portal", "title": "Red Secrets Portal", "subtitle": "Seal and open messages from any browser",
+     "image": "https://rs.red-xai.com/ads/img/house-portal.png", "link": "https://rs.red-xai.com/", "house": true},
+    {"id": "house-infectednation", "title": "InfectedNation", "subtitle": "Where independent artists get heard",
+     "image": "https://rs.red-xai.com/ads/img/house-infectednation.png", "link": "https://infected-nation.com/", "house": true},
+    {"id": "house-frequency", "title": "Infected Frequency", "subtitle": "GRIM-VIRUS 24/7 radio and community",
+     "image": "https://rs.red-xai.com/ads/img/house-frequency.png", "link": "https://infectedfrequency.red-xai.com/", "house": true}
+  ]
+}

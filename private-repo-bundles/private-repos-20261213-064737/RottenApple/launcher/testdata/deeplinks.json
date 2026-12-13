@@ -1,0 +1,336 @@
+{
+ "_note": "Shared by the web UI (webui/static/js/lib/deeplink.js), the browser extension and the Go launcher. Each must give the same answer for every line. 'want' is null when the link must be refused.",
+ "vectors": [
+  {
+   "name": "install from an https store",
+   "link": "rottenapple://install?app=com.acme.star-drift&store=https%3A%2F%2Fstore.example.com",
+   "want": {
+    "action": "install",
+    "app": "com.acme.star-drift",
+    "store": "https://store.example.com"
+   }
+  },
+  {
+   "name": "install from a store on this machine",
+   "link": "rottenapple://install?app=com.acme.game&store=http%3A%2F%2F127.0.0.1%3A8080",
+   "want": {
+    "action": "install",
+    "app": "com.acme.game",
+    "store": "http://127.0.0.1:8080"
+   }
+  },
+  {
+   "name": "install from localhost",
+   "link": "rottenapple://install?app=com.acme.game&store=http%3A%2F%2Flocalhost%3A9000",
+   "want": {
+    "action": "install",
+    "app": "com.acme.game",
+    "store": "http://localhost:9000"
+   }
+  },
+  {
+   "name": "parameters in the other order",
+   "link": "rottenapple://install?store=https%3A%2F%2Fstore.example.com&app=com.acme.game",
+   "want": {
+    "action": "install",
+    "app": "com.acme.game",
+    "store": "https://store.example.com"
+   }
+  },
+  {
+   "name": "open an installed app",
+   "link": "rottenapple://open?app=com.acme.game",
+   "want": {
+    "action": "open",
+    "app": "com.acme.game",
+    "store": ""
+   }
+  },
+  {
+   "name": "plain http store on the internet",
+   "link": "rottenapple://install?app=com.acme.game&store=http%3A%2F%2Fstore.example.com",
+   "want": null
+  },
+  {
+   "name": "store with a path",
+   "link": "rottenapple://install?app=com.acme.game&store=https%3A%2F%2Fstore.example.com%2Fx",
+   "want": null
+  },
+  {
+   "name": "store with a trailing slash",
+   "link": "rottenapple://install?app=com.acme.game&store=https%3A%2F%2Fstore.example.com%2F",
+   "want": null
+  },
+  {
+   "name": "store with credentials",
+   "link": "rottenapple://install?app=com.acme.game&store=https%3A%2F%2Fu%3Ap%40store.example.com",
+   "want": null
+  },
+  {
+   "name": "store with a query",
+   "link": "rottenapple://install?app=com.acme.game&store=https%3A%2F%2Fstore.example.com%3Fa%3D1",
+   "want": null
+  },
+  {
+   "name": "store missing",
+   "link": "rottenapple://install?app=com.acme.game",
+   "want": null
+  },
+  {
+   "name": "app missing",
+   "link": "rottenapple://install?store=https%3A%2F%2Fstore.example.com",
+   "want": null
+  },
+  {
+   "name": "app with capitals",
+   "link": "rottenapple://open?app=Com.Acme.Game",
+   "want": null
+  },
+  {
+   "name": "app with one label",
+   "link": "rottenapple://open?app=game",
+   "want": null
+  },
+  {
+   "name": "app with a slash",
+   "link": "rottenapple://open?app=com.acme%2Fgame",
+   "want": null
+  },
+  {
+   "name": "app with a path traversal",
+   "link": "rottenapple://open?app=com.acme..game",
+   "want": null
+  },
+  {
+   "name": "repeated app",
+   "link": "rottenapple://open?app=com.acme.game&app=com.evil.game",
+   "want": null
+  },
+  {
+   "name": "unknown parameter",
+   "link": "rottenapple://open?app=com.acme.game&run=1",
+   "want": null
+  },
+  {
+   "name": "install parameter on open",
+   "link": "rottenapple://open?app=com.acme.game&store=https%3A%2F%2Fstore.example.com",
+   "want": null
+  },
+  {
+   "name": "unknown action",
+   "link": "rottenapple://uninstall?app=com.acme.game",
+   "want": null
+  },
+  {
+   "name": "another scheme",
+   "link": "https://install?app=com.acme.game",
+   "want": null
+  },
+  {
+   "name": "wrong case scheme",
+   "link": "RottenApple://open?app=com.acme.game",
+   "want": null
+  },
+  {
+   "name": "space inside",
+   "link": "rottenapple://open?app=com.acme.game ",
+   "want": null
+  },
+  {
+   "name": "newline inside",
+   "link": "rottenapple://open?app=com.acme.game\n",
+   "want": null
+  },
+  {
+   "name": "no query",
+   "link": "rottenapple://open",
+   "want": null
+  },
+  {
+   "name": "empty value",
+   "link": "rottenapple://open?app=",
+   "want": null
+  },
+  {
+   "name": "bad percent escape",
+   "link": "rottenapple://open?app=com.acme.%zz",
+   "want": null
+  },
+  {
+   "name": "fragment",
+   "link": "rottenapple://open?app=com.acme.game#x",
+   "want": null
+  },
+  {
+   "name": "far too long",
+   "link": "rottenapple://open?app=com.acme.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "want": null
+  },
+  {
+   "name": "connect redx",
+   "link": "rottenapple://connect?service=redx",
+   "want": {
+    "action": "connect",
+    "service": "redx"
+   }
+  },
+  {
+   "name": "connect gendragoon",
+   "link": "rottenapple://connect?service=gendragoon",
+   "want": {
+    "action": "connect",
+    "service": "gendragoon"
+   }
+  },
+  {
+   "name": "connect resume a request",
+   "link": "rottenapple://connect?service=redx&request=Ab12Cd34Ef56",
+   "want": {
+    "action": "connect",
+    "service": "redx",
+    "request": "Ab12Cd34Ef56"
+   }
+  },
+  {
+   "name": "connect from a service invite",
+   "link": "rottenapple://connect?service=redx&host=https%3A%2F%2Fredx.example.com%3A7777&invite=inv_Ab12Cd34",
+   "want": {
+    "action": "connect",
+    "service": "redx",
+    "host": "https://redx.example.com:7777",
+    "invite": "inv_Ab12Cd34"
+   }
+  },
+  {
+   "name": "connect with a pinned host",
+   "link": "rottenapple://connect?service=redx&host=https%3A%2F%2Fredx.example.com%3A7777&pin=abababababababababababababababababababababababababababababababab",
+   "want": {
+    "action": "connect",
+    "service": "redx",
+    "host": "https://redx.example.com:7777",
+    "pin": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "connect to a host on this machine",
+   "link": "rottenapple://connect?service=redx&host=http%3A%2F%2F127.0.0.1%3A7777",
+   "want": {
+    "action": "connect",
+    "service": "redx",
+    "host": "http://127.0.0.1:7777"
+   }
+  },
+  {
+   "name": "connect unknown service",
+   "link": "rottenapple://connect?service=infectednation",
+   "want": null
+  },
+  {
+   "name": "connect service missing",
+   "link": "rottenapple://connect?request=Ab12Cd34Ef56",
+   "want": null
+  },
+  {
+   "name": "connect with an app id",
+   "link": "rottenapple://connect?service=redx&app=com.acme.game",
+   "want": null
+  },
+  {
+   "name": "connect with plain http host",
+   "link": "rottenapple://connect?service=redx&host=http%3A%2F%2Fredx.example.com",
+   "want": null
+  },
+  {
+   "name": "connect pin without host",
+   "link": "rottenapple://connect?service=redx&pin=abababababababababababababababababababababababababababababababab",
+   "want": null
+  },
+  {
+   "name": "connect pin not hex",
+   "link": "rottenapple://connect?service=redx&host=https%3A%2F%2Fredx.example.com%3A7777&pin=zz",
+   "want": null
+  },
+  {
+   "name": "connect invite without host",
+   "link": "rottenapple://connect?service=redx&invite=inv_Ab12Cd34",
+   "want": null
+  },
+  {
+   "name": "connect invite and request together",
+   "link": "rottenapple://connect?service=redx&host=https%3A%2F%2Fredx.example.com%3A7777&invite=inv_Ab12Cd34&request=Ab12Cd34Ef56",
+   "want": null
+  },
+  {
+   "name": "connect short request id",
+   "link": "rottenapple://connect?service=redx&request=abc",
+   "want": null
+  },
+  {
+   "name": "connect repeated service",
+   "link": "rottenapple://connect?service=redx&service=gendragoon",
+   "want": null
+  },
+  {
+   "name": "redx callback",
+   "link": "rottenapple://redx-callback?code=RX-7K2QF-9HXMD&state=kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz",
+   "want": {
+    "action": "callback",
+    "service": "redx",
+    "code": "RX-7K2QF-9HXMD",
+    "state": "kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz"
+   }
+  },
+  {
+   "name": "redx callback with host and pin",
+   "link": "rottenapple://redx-callback?code=RX-7K2QF-9HXMD&state=kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz&host=https%3A%2F%2Fredx.example.com%3A7777&pin=abababababababababababababababababababababababababababababababab",
+   "want": {
+    "action": "callback",
+    "service": "redx",
+    "code": "RX-7K2QF-9HXMD",
+    "state": "kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz",
+    "host": "https://redx.example.com:7777",
+    "pin": "abababababababababababababababababababababababababababababababab"
+   }
+  },
+  {
+   "name": "gendragoon callback",
+   "link": "rottenapple://gendragoon-callback?code=GD-ABCDEF123&state=kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz",
+   "want": {
+    "action": "callback",
+    "service": "gendragoon",
+    "code": "GD-ABCDEF123",
+    "state": "kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz"
+   }
+  },
+  {
+   "name": "callback without state",
+   "link": "rottenapple://redx-callback?code=RX-7K2QF-9HXMD",
+   "want": null
+  },
+  {
+   "name": "callback with short state",
+   "link": "rottenapple://redx-callback?code=RX-7K2QF-9HXMD&state=abc",
+   "want": null
+  },
+  {
+   "name": "callback with an unknown parameter",
+   "link": "rottenapple://redx-callback?code=RX-7K2QF-9HXMD&state=kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz&next=x",
+   "want": null
+  },
+  {
+   "name": "callback with a path in the code",
+   "link": "rottenapple://redx-callback?code=..%2Fx&state=kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz",
+   "want": null
+  },
+  {
+   "name": "callback pin without host",
+   "link": "rottenapple://redx-callback?code=RX-7K2QF-9HXMD&state=kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz&pin=abababababababababababababababababababababababababababababababab",
+   "want": null
+  },
+  {
+   "name": "callback for an unknown service",
+   "link": "rottenapple://infectednation-callback?code=RX-7K2QF-9HXMD&state=kZ3p9Qw1xT7vB2nM5rD8aF0cH4jL6sUe_Y-GiOb1Xyz",
+   "want": null
+  }
+ ]
+}

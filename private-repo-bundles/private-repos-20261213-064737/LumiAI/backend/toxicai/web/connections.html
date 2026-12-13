@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connections — Lumi AI</title>
+<link rel="stylesheet" href="/ui/tokens.css?v20261018btn">
+<link rel="stylesheet" href="/ui/vtuber/reviews.css?v20261018btn">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;padding:8px 28px 28px}.card .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 18px}
+.card h3{margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+
+.card input{width:100%;margin:4px 0}.card details{margin-top:8px}.err{color:#ff8aa8;font-size:13px;margin-top:6px}
+.feat{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 28px 0}
+.bar select{min-width:220px}#findBox{margin:12px 28px 0;max-width:980px}
+#findBox .it{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--border)}
+#findBox .it b{min-width:110px}#findBox .st{color:var(--muted);font-size:13px;flex:1}
+.prog{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--accent);transition:width .4s}
+</style></head><body>
+<header class="top"><b>Connections</b><small>where Lumi AI streams, posts and reads chat</small>
+  </header>
+<p class="hint" style="padding:16px 28px 0;max-width:980px">Two ways in: <b>Connect (API)</b> uses the platform's official API with your own developer app (setup steps in docs/SOCIAL_SETUP.md, redirect URI <code id="redir"></code>). <b>Manual login</b> opens the real login page in a private window of your Mac's default browser (or Lumi's own window if you ask for that); you type your password there yourself. <b>Find my socials</b> runs each platform's sign-in in that private window and asks you to confirm the account before saving. Lumi AI never reads browser cookies or saved passwords. Lumi AI never buys, deletes or logs out anything.</p>
+<div class="bar">
+  <label class="hint" for="browserSel">Choose browser</label><select id="browserSel"></select><span id="browserMsg" class="hint"></span>
+  <button id="findBtn" type="button">🔎 Find my socials</button>
+</div>
+<p class="hint" style="padding:4px 28px 0;max-width:980px">Sign-in opens a private window of the default browser, not an account that is already signed in. Safari has no private-window flag, so that sign-in stays in a temporary in-app window. Lumi only opens the page; it never reads cookies or saved passwords.</p>
+<section class="card" id="findBox" hidden><h3>Find my socials <small id="findStep" class="hint"></small></h3><div class="prog"><i id="findProg" style="width:0%"></i></div><div id="findItems"></div></section>
+<div class="grid" id="grid"></div>
+<script src="/ui/vtuber/progress.js"></script>
+<script type="module" src="/ui/vtuber/connections.js"></script>
+<script src="/ui/vtuber/nav.js?v20261015b"></script>
+</body></html>

@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; Red-SecretsXAI — associate .Red_SecretXAI with redsecrets decrypt-file
+; Adjust InstallDir to your install path before importing.
+
+[HKEY_CURRENT_USER\Software\Classes\.Red_SecretXAI]
+@="RedSecretsXAI.File"
+"Content Type"="application/x-red-secretsxai"
+
+[HKEY_CURRENT_USER\Software\Classes\RedSecretsXAI.File]
+@="Red-SecretsXAI sealed file"
+
+[HKEY_CURRENT_USER\Software\Classes\RedSecretsXAI.File\DefaultIcon]
+@="C:\\Program Files\\Red-SecretsXAI\\assets\\red_x.ico,0"
+
+[HKEY_CURRENT_USER\Software\Classes\RedSecretsXAI.File\shell\open\command]
+@="\"C:\\Program Files\\Red-SecretsXAI\\redsecrets.exe\" decrypt-file -i \"%1\""

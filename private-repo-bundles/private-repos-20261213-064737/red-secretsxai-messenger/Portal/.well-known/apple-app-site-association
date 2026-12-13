@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["NZPU8H843J.com.redxai.secretsxai"],
+        "components": [
+          { "/": "/m", "comment": "Lite message (data in #fragment, never sent to the server)" },
+          { "/": "/pair" },
+          { "/": "/qr" }
+        ]
+      }
+    ]
+  }
+}

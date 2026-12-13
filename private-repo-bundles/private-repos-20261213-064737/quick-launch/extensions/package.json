@@ -1,0 +1,7 @@
+{
+  "name": "quicklaunch-extensions",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "build": "python3 scripts/build.py", "test": "node test/extension.test.js" },
+  "devDependencies": { "puppeteer-core": "24.10.0" }
+}

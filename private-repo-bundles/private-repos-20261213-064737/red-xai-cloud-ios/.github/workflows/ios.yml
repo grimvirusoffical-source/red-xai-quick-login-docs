@@ -1,0 +1,44 @@
+name: iOS simulator build
+# Builds Red-XAI Cloud unsigned for the iOS Simulator. No signing, no secrets, no upload.
+# Same runner/Xcode approach as the Red-SecretsXAI messenger workflow.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'Design/**', 'docs/**']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app || sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+      - name: Tools
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate --spec project.yml
+      - name: Build for iOS Simulator (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project RedXAICloud.xcodeproj -scheme RedXAICloud -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee build.log \
+            | grep -E "error:|warning: .*(deprecated|Sendable)|BUILD (SUCCEEDED|FAILED)" || true
+          if ! grep -q "BUILD SUCCEEDED" build.log; then
+            echo "::group::errors with context"; grep -n -B2 -A6 "error:" build.log | head -400; echo "::endgroup::"; exit 1
+          fi
+      - name: Verify the app bundle
+        run: |
+          APP=$(find DerivedData/Build/Products -maxdepth 2 -name "RedXAICloud.app" | head -1)
+          test -n "$APP" && echo "Built: $APP" && /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          # Guard: do not add ITSAppUsesNonExemptEncryption (it caused upload error 90592 on the messenger app). Export compliance is answered per build in App Store Connect.
+          ! /usr/libexec/PlistBuddy -c "Print :ITSAppUsesNonExemptEncryption" "$APP/Info.plist" 2>/dev/null

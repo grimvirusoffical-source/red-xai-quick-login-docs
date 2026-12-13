@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickLaunch</title>
+<link rel="stylesheet" href="popup.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header>
+  <img src="icons/icon-32.png" width="24" height="24" alt="">
+  <strong>QuickLaunch</strong>
+  <label class="theme">Theme
+    <select id="theme" aria-label="Theme">
+      <option value="dark">Dark</option><option value="system">System</option><option value="light">Light</option>
+    </select>
+  </label>
+</header>
+<nav role="tablist">
+  <button role="tab" data-mode="local" id="tab-local">This computer</button>
+  <button role="tab" data-mode="store" id="tab-store">Store key</button>
+  <button role="tab" data-mode="about" id="tab-about">About</button>
+</nav>
+<main id="main" aria-live="polite"></main>
+<footer><a id="open-tab" href="#">Open in a tab</a> · <span class="muted" id="ver"></span></footer>
+<script src="popup.js"></script>
+</body>
+</html>

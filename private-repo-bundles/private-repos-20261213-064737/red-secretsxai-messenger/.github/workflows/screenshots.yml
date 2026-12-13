@@ -1,0 +1,93 @@
+name: App Store screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      devices:
+        description: "iphone69, ipad13 or both"
+        default: both
+      scenes:
+        description: "Scenes to capture (plus = Red Secrets Plus paywall, saved as <device>-paywall.png)"
+        default: "home chat full files read plus"
+permissions:
+  contents: write
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app || sudo xcode-select -s /Applications/Xcode.app
+      - name: Tools
+        run: brew install xcodegen
+      - name: Cache Python downloads
+        uses: actions/cache@v4
+        with:
+          path: Vendor/downloads
+          key: pydl-${{ hashFiles('Scripts/fetch-python.sh') }}
+      - name: Build RSXCore.xcframework (rsx copy, unmodified)
+        run: Scripts/build-rsx-xcframework.sh
+      - name: Fetch embedded Python
+        run: Scripts/fetch-python.sh
+      - name: Generate project
+        run: xcodegen generate --spec project.yml
+      - name: Build for iOS Simulator (Debug)
+        run: |
+          set -o pipefail
+          xcodebuild -project RedSecretsXAI.xcodeproj -scheme RedSecretsXAI -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee sim.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" sim.log || { grep -n -B2 -A6 "error:" sim.log | head -200; exit 1; }
+      - name: Capture screenshots
+        run: |
+          set -euo pipefail
+          APP=$(find DerivedData/Build/Products/Debug-iphonesimulator -maxdepth 1 -name 'RedSecretsXAI.app' | head -1)
+          xcrun simctl list devices available
+          pick() { xcrun simctl list devices available -j | python3 -c "
+          import json,sys,re
+          d=json.load(sys.stdin)['devices']; pat=re.compile(sys.argv[1]); best=None
+          for rt,devs in d.items():
+              if 'iOS' not in rt: continue
+              for x in devs:
+                  if pat.search(x['name']): best=(rt,x['name'],x['udid']) if best is None or (rt,x['name'])>best[:2] else best
+          print(best[2] if best else '')" "$1"; }
+          mkdir -p AppStore/screenshots
+          shoot() { # udid label
+            local U="$1" L="$2"
+            xcrun simctl boot "$U" || true
+            xcrun simctl bootstatus "$U" -b
+            xcrun simctl ui "$U" appearance dark || true
+            xcrun simctl status_bar "$U" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+              --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+            xcrun simctl install "$U" "$APP"
+            # Warm-up launch: lets first-boot system banners (e.g. setup notices) appear and clear before capturing.
+            xcrun simctl launch "$U" com.redxai.secretsxai -RSXScreenshotScene home; sleep 45
+            i=1
+            for scene in ${{ inputs.scenes || 'home chat full files read plus' }}; do
+              xcrun simctl terminate "$U" com.redxai.secretsxai 2>/dev/null || true
+              xcrun simctl launch "$U" com.redxai.secretsxai -RSXScreenshotScene "$scene"
+              sleep 12
+              if [ "$scene" = plus ]; then
+                xcrun simctl io "$U" screenshot --type=png "AppStore/screenshots/${L}-paywall.png"; continue
+              fi
+              xcrun simctl io "$U" screenshot --type=png "AppStore/screenshots/${L}-${i}-${scene}.png"
+              i=$((i+1))
+            done
+            xcrun simctl shutdown "$U" || true
+          }
+          IPHONE=$(pick 'iPhone (17|16) Pro Max'); IPAD=$(pick 'iPad Pro 13-inch')
+          echo "iPhone=$IPHONE iPad=$IPAD"
+          D="${{ inputs.devices || 'both' }}"
+          if [ -n "$IPHONE" ] && [ "$D" != ipad13 ]; then shoot "$IPHONE" iphone69; fi
+          if [ -n "$IPAD" ] && [ "$D" != iphone69 ]; then shoot "$IPAD" ipad13; fi
+          for f in AppStore/screenshots/*.png; do echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{printf "%s ",$2}')"; done
+      - name: Commit screenshots
+        run: |
+          git config user.name "red-xai-ci"; git config user.email "ci@red-xai.com"
+          git stash -u -q -- . ":(exclude)AppStore/screenshots" || true
+          git add AppStore/screenshots
+          git commit -m "App Store screenshots [skip ci]" || exit 0
+          git pull -q --rebase origin main && git push origin HEAD:main

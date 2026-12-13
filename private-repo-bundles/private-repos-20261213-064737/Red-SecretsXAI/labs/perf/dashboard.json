@@ -1,0 +1,16 @@
+{
+  "stages_ms": {
+    "session_open_argon2_ms": 350.349,
+    "seal3_0_ms": 0.113,
+    "open3_0_ms": 0.058,
+    "seal3_1024_ms": 0.03,
+    "open3_1024_ms": 0.02,
+    "seal3_65536_ms": 0.184,
+    "open3_65536_ms": 0.083,
+    "seal3_200000_ms": 0.495,
+    "open3_200000_ms": 0.254,
+    "image_encode_ms": 98.238,
+    "image_decode_ms": 50.564
+  },
+  "note": "low Argon2 for lab; not production cost"
+}

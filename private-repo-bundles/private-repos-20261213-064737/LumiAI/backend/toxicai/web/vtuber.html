@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LumiAI VTuber — Lumi AI</title>
+<link rel="stylesheet" href="ui/vtuber/vtuber.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./ui/vtuber/vendor/three.module.min.js",
+  "three/addons/": "./ui/vtuber/vendor/addons/",
+  "@pixiv/three-vrm": "./ui/vtuber/vendor/three-vrm.module.min.js"
+} }
+</script>
+</head>
+<body class="theme-goth">
+<canvas id="stage"></canvas>
+<!-- streaming box: the page Lumi AI is browsing / reviewing (webview in the desktop app, iframe or snapshot in a browser) -->
+<section id="box" hidden>
+  <header><span class="dot"></span><span id="boxTitle">streaming box</span><button id="boxMode" type="button" title="live page / snapshot">⇄</button><button id="boxClose" type="button">✕</button></header>
+  <div id="boxView"><img id="boxShot" alt=""><iframe id="boxFrame" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe></div>
+  <div id="boxCaption"></div>
+</section>
+<div id="score" hidden><b id="scoreNum">0</b><span>/10</span><small id="scoreVerdict"></small></div>
+<div id="moodTag"></div>
+<div id="caption" aria-live="polite"></div>
+
+<nav id="side">
+  <div class="brand"><span class="sig">✠</span><div><b>Lumi AI</b><small>LumiAI · VTuber</small></div></div>
+  <button type="button" onclick="location.href='/#dashboard'">⌂ LumiAI home</button>
+  <button data-tab="dash" class="on">◈ Dashboard</button>
+  <button data-tab="talk">✎ Talk &amp; co-host</button>
+  <button data-tab="review">▣ Reviewer</button>
+  <button type="button" onclick="location.href='/vtuber/reviews'">▶ LumiAI Reviews (full site + YouTube)</button>
+  <button type="button" onclick="location.href='/vtuber/looks'">☗ Her looks &amp; voice</button>
+  <button type="button" onclick="location.href='/vtuber/training'">▲ Training</button>
+  <button type="button" onclick="location.href='/vtuber/connections'">⌁ Connections</button>
+  <button data-tab="persona">☾ Personality</button>
+  <button data-tab="learn">✦ Learning</button>
+  <button data-tab="vts">⌁ VTube Studio</button>
+  <button data-tab="stage">☗ Model &amp; collab</button>
+  <label class="evil"><input type="checkbox" id="evil"> <span>Evil Lumi</span></label>
+</nav>
+
+<aside id="panel">
+  <section data-pane="dash" class="on">
+    <h2>Streaming dashboard</h2>
+    <div class="cards">
+      <div class="card"><small>Mood</small><b id="cMood">–</b></div>
+      <div class="card"><small>Mode</small><b id="cMode">–</b></div>
+      <div class="card"><small>Learning</small><b id="cLearn">–</b></div>
+      <div class="card"><small>Chat queue</small><b id="cQueue">–</b></div>
+      <div class="card"><small>VTube Studio</small><b id="cVts">–</b></div>
+      <div class="card"><small>RTMP</small><b id="cRtmp">off</b></div>
+    </div>
+    <fieldset><legend>Live chat (read-only)</legend>
+      <div class="row"><input id="twitch" placeholder="Twitch channel"><button id="twitchGo" type="button">Listen</button></div>
+      <div class="row"><input id="ytVideo" placeholder="YouTube video id"><input id="ytKey" placeholder="Data API key" type="password"><button id="ytGo" type="button">Listen</button></div>
+      <button id="chatStop" type="button">Stop listening</button>
+    </fieldset>
+    <fieldset><legend>Go live</legend>
+      <p class="hint">OBS (recommended): Browser Source <code id="obsUrl"></code> (transparent) or Window Capture of this window.</p>
+      <p class="hint">Uses the Twitch stream key saved once under <a href="/vtuber/connections">Connections → Twitch</a>. Fill these only to stream somewhere else.</p>
+      <details><summary class="hint">Other RTMP server</summary><div class="row"><input id="rtmpServer" placeholder="rtmp://live.twitch.tv/app"><input id="rtmpKey" type="password" placeholder="stream key (blank = saved Twitch key)"></div></details>
+      <div class="row"><button id="rtmpGo" type="button">Start RTMP (no OBS)</button><button id="rtmpStop" type="button">Stop</button></div>
+    </fieldset>
+    <pre id="status"></pre>
+  </section>
+
+  <section data-pane="talk">
+    <h2>Talk</h2>
+    <form id="talk"><input id="msg" placeholder="Say something to Lumi AI…" autocomplete="off"><button>Send</button></form>
+    <div class="row"><button id="mic" type="button">🎙 Hold to talk</button><span id="micState"></span></div>
+    <fieldset><legend>Co-host mode</legend>
+      <label class="sw"><input type="checkbox" id="cohost"> Hands-free: she hears your mic (STT) and talks with you</label>
+      <label>Mic sensitivity <input type="range" id="vadThr" min="0.005" max="0.08" step="0.005" value="0.02"></label>
+      <span id="cohostState" class="hint"></span>
+    </fieldset>
+  </section>
+
+  <section data-pane="review">
+    <h2>Reviewer</h2>
+    <div class="row"><input id="revUrl" placeholder="https://… product, app or site"><select id="revKind"><option>website</option><option>product</option><option>app</option><option>game</option><option>video</option></select></div>
+    <div class="row"><button id="revGo" type="button">Review live</button><button id="revVideo" type="button">Make YouTube video</button></div>
+    <label class="sw"><input type="checkbox" id="revCut" checked> Auto-cut dead air</label>
+    <div id="revOut" class="hint"></div>
+  </section>
+
+  <section data-pane="persona">
+    <h2>Personality</h2>
+    <div class="row"><select id="moodSel"><option>curious</option><option>giddy</option><option>mischievous</option><option>eerie</option><option>sulky</option><option>irritated</option><option>sleepy</option></select><button id="moodSet" type="button">Set mood</button></div>
+    <p class="hint">Mood drifts with chat sentiment and events, persists between sessions and shifts her pitch, speed and expressions.</p>
+    <label>tentari.json <small>(name, style, persona, evil block, your filter — the safety floor is fixed)</small>
+      <textarea id="cfg" rows="14" spellcheck="false"></textarea></label>
+    <div class="row"><button id="cfgSave" type="button">Save config</button><span id="cfgState" class="hint"></span></div>
+  </section>
+
+  <section data-pane="learn">
+    <h2>Learning</h2>
+    <label class="sw"><input type="checkbox" id="learnOn"> Learn from chat &amp; explorations (flip off after stream to train)</label>
+    <div class="row"><input type="file" id="learnFiles" multiple><button id="learnUp" type="button">Teach files</button></div>
+    <div class="row"><select id="learnConn"></select><button id="learnCloud" type="button">Learn from cloud</button></div>
+    <div class="row"><button id="learnTrain" type="button">Train adapter now (QLoRA)</button></div>
+    <div id="learnOut" class="hint"></div>
+  </section>
+
+  <section data-pane="vts">
+    <h2>VTube Studio</h2>
+    <p class="hint">Enable the API in VTube Studio (port 8001), press Connect and click <b>Allow</b> in VTS. Lip sync and expression hotkeys then drive whatever model VTS has loaded.</p>
+    <div class="row"><input id="vtsUrl" value="ws://127.0.0.1:8001"><button id="vtsGo" type="button">Connect</button><button id="vtsOff" type="button">Disconnect</button></div>
+    <pre id="vtsOut"></pre>
+  </section>
+
+  <section data-pane="stage">
+    <h2>Model &amp; outfit</h2>
+    <select id="model"><option value="Tentari.vrm">Lumi AI (v1, procedural)</option><option value="Tentari_v2.vrm">Lumi AI v2 (Tripo, PBR)</option><option value="Tentari_v2_toon.vrm">Lumi AI v2 (toon / MToon)</option></select>
+    <select id="bottom"><option value="skirt">Layered skirt</option><option value="shorts">Shorts</option></select>
+    <select id="footwear"><option value="boots">Gothic boots</option><option value="socks">Socks only</option><option value="barefoot">Bare feet</option></select>
+    <fieldset><legend>Collab</legend>
+      <p class="hint">Load a second VRM (yours) next to Lumi AI.</p>
+      <div class="row"><input type="file" id="collabFile" accept=".vrm"><button id="collabUp" type="button">Load</button></div>
+      <button id="collabOff" type="button">Remove collab model</button>
+    </fieldset>
+  </section>
+</aside>
+<script src="ui/vtuber/progress.js"></script>
+<script type="module" src="ui/vtuber/vtuber.js"></script>
+</body>
+</html>

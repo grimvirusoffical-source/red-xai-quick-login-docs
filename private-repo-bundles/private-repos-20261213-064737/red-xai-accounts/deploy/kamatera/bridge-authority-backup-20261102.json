@@ -1,0 +1,57 @@
+{
+  "schema": "redxai.deployment-backup.sanitized.v1",
+  "verifiedAtUTC": "2026-11-02T11:39:03Z",
+  "host": "redx-host-01",
+  "backupDirectory": "/srv/red-xai/backups/account-authority-20261102",
+  "directoryMode": "0700",
+  "archive": {
+    "name": "deployed.tgz",
+    "bytes": 44525314,
+    "mode": "0600",
+    "sha256": "ebfc0c1b2cd09a8094ef9630f7373d0d38f9539fced6559ecded3334c94d87fc",
+    "members": 41,
+    "readVerification": "tar -tzf deployed.tgz > /dev/null passed"
+  },
+  "files": [
+    {
+      "path": "/opt/redx/bin/redxd",
+      "sha256": "5a87d86c52824a883dd20b10a49be5490a4db6bcea7094ed42d6cafd3b6014fb"
+    },
+    {
+      "path": "/opt/redx/bin/redx-panel",
+      "sha256": "e16250255844995fa9c5b374815abb4b128f1887c14cc603c89291edfb1a78e3"
+    }
+  ],
+  "preserved": [
+    "/opt/redx/lib/panel-dist",
+    "/opt/redx/lib/panel-drizzle",
+    "/opt/redx/libexec",
+    "/opt/redx/etc",
+    "/etc/systemd/system/redx-panel.service",
+    "/etc/systemd/system/redx-redxd.service"
+  ],
+  "records": [
+    {
+      "name": "manifest.txt",
+      "bytes": 385,
+      "mode": "0600"
+    },
+    {
+      "name": "sha256sums.txt",
+      "bytes": 256,
+      "mode": "0600"
+    },
+    {
+      "name": "archive-files.txt",
+      "bytes": 1548,
+      "mode": "0600"
+    }
+  ],
+  "runningProcesses": {
+    "panel": 306441,
+    "redxd": 32275
+  },
+  "sourceStatus": "Deployed binary artifacts preserved. Matching deployed source revision remains unavailable; binary backup is not source.",
+  "confidentialArchive": "Archive stays protected on the server; it includes configuration and service files. This sanitized metadata contains no configuration values or credentials.",
+  "productionChanges": "Only the new protected backup directory and its archive/records were created. No service restart, account/database/session extraction or mutation."
+}

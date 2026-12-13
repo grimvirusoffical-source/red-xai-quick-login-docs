@@ -1,0 +1,4 @@
+/* Settings → Remote access. One action, status underneath. */
+#lumiRemote label{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-weight:600}
+#cfHost,#cfTeam,#cfAud,#cfEmail{max-width:520px}
+#cfLogin{margin-left:8px}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/docs</loc></url>
+  <url><loc>https://example.com/docs/start/</loc></url>
+  <url><loc>https://www.example.com/docs/start?utm_source=newsletter</loc></url>
+  <url><loc>https://example.com/docs/guides/v2/auth</loc></url>
+  <url><loc>https://example.com/logout</loc></url>
+  <url><loc>https://example.com/account/delete</loc></url>
+  <url><loc>https://example.com/checkout</loc></url>
+  <url><loc>https://evil.com/phish</loc></url>
+  <url><loc>https://example.com/brochure.pdf</loc></url>
+</urlset>

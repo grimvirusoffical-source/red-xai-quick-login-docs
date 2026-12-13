@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-style="poison">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotten Apple</title>
+<link rel="icon" type="image/png" href="icons/rotten-apple-32.png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="chrome.css">
+</head>
+<body>
+<!--
+  Window chrome (SPEC 10.3). The close control is the top-left CORNER of the window, shaped like a scythe
+  pommel; minimize, maximize/fullscreen and settings are stacked below it. The rail's outline flows into the
+  window frame through the SVG silhouette. All four are real buttons with labels and 44px hit areas.
+-->
+<div id="win">
+  <svg id="silhouette" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
+    <defs><linearGradient id="railfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg-raised)"/><stop offset="1" stop-color="var(--bg-surface)"/></linearGradient></defs>
+  </svg>
+  <nav id="rail" aria-label="Window controls">
+    <button id="btn-close" class="rail-btn corner" data-kind="exit" aria-label="Close (⌘W)" title="Close">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4 H34 C 44 4, 44 16, 34 20 L 20 34 C 16 44, 4 44, 4 34 Z" class="pommel"/><path d="M14 14 L30 30 M30 14 L14 30" class="glyph"/></svg>
+    </button>
+    <button id="btn-min" class="rail-btn" data-kind="minimize" aria-label="Minimize (⌘M)" title="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 H19" class="glyph"/></svg></button>
+    <button id="btn-max" class="rail-btn" data-kind="fullscreen" aria-label="Full screen (⌃⌘F)" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 V5 H9 M15 5 H19 V9 M19 15 V19 H15 M9 19 H5 V15" class="glyph"/></svg></button>
+    <button id="btn-settings" class="rail-btn" data-kind="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" class="glyph"/><path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.7 7.7 M16.3 16.3 L18.4 18.4 M18.4 5.6 L16.3 7.7 M7.7 16.3 L5.6 18.4" class="glyph"/></svg></button>
+    <img id="avatar" class="avatar hidden" alt="" width="32" height="32">
+  </nav>
+  <header id="drag" data-drag><span id="title">Rotten Apple</span><span id="status" class="muted small" role="status"></span></header>
+  <main id="content"><iframe id="frame" title="App" src="library.html"></iframe></main>
+  <div id="force" class="dialog hidden" role="alertdialog" aria-labelledby="force-t" aria-describedby="force-d">
+    <h2 id="force-t">This app isn't responding</h2>
+    <p id="force-d" class="muted">It didn't answer within 5 seconds. You can wait, or do it anyway.</p>
+    <div class="row"><button id="force-wait" class="btn">Wait</button><button id="force-go" class="btn primary">Force it</button></div>
+  </div>
+</div>
+<script src="theme.js"></script>
+<script src="chrome.js"></script>
+</body>
+</html>

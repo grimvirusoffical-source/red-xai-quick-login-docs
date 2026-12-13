@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "scope": "last-verified-deployment-notes; not a captured server image",
+  "freshFullInventoryVerified": false,
+  "infrastructure": {
+    "provider": "existing Kamatera VPS",
+    "server": "redx-host-01",
+    "publicIngress": "existing cloudflared tunnel",
+    "tunnelConfiguration": "/etc/cloudflared/config.yml",
+    "lastObservedNode": "20.20.2",
+    "lastObservedDisk": "148 GiB root filesystem; approximately 125 GiB available",
+    "otherHostingPlatformIntroduced": false
+  },
+  "services": [
+    {
+      "name": "redx-panel.service",
+      "port": 4200,
+      "role": "primary legacy website/account integration",
+      "entryPoint": "/opt/redx/libexec/run-panel.sh",
+      "workingDirectory": "/opt/redx/var",
+      "staticDirectory": "/opt/redx/lib/panel-dist",
+      "currentAccountAsset": "assets/index-native-navigation-8144e37d5067.js",
+      "currentAccountAssetSha256": "8144e37d5067e1bd3a4b7807bc34c9963ec4eef9adb2053bb3a5ec7403052b7b",
+      "previousAccountAsset": "assets/index-customers-console-81b28895ccc8.js",
+      "frontendOnlyRepair": "exact native-service-root Link navigation; original registration/account completion unchanged",
+      "rollback": "/srv/red-xai/backups/native-navigation-20261103"
+    },
+    {
+      "name": "redx-redxd.service",
+      "port": 7790,
+      "role": "original native account authority",
+      "binary": "/opt/redx/bin/redxd",
+      "buildRevision": "bcc6c62a2f119bd833ba083c12a3799ca622b980",
+      "matchingSourceRecovered": false,
+      "configuration": "/opt/redx/etc/redx.toml",
+      "dataDirectory": "/opt/redx/var/data",
+      "nativeBackupVerified": false,
+      "blocker": "separate GenDragoon bind-mapped writer dependency is identified, but coordinated native backup/drain contract and original identity/schema mappings remain unverified; no forced copy or permissions bypass"
+    },
+    {
+      "name": "redx-hub.service",
+      "port": 4210,
+      "binary": "/usr/local/bin/redx-hub-gate"
+    },
+    {
+      "name": "redx-host-website.service",
+      "port": 14202,
+      "mount": "/host",
+      "runtimeDirectory": "/opt/redx/staging-host-8f60582c",
+      "lastDeployedSourceRevision": "bbfb77d3880e8fbed6a7ecbfa593ec4306daa11c",
+      "frontendOnlyRepair": {
+        "source": "c443ce7eb01c0a33261c049bc7071dbc90fd46d4",
+        "asset": "packages/web/dist/assets/index-amJkAgmM.js",
+        "sha256": "3ff28dcd4b718fddc57a61c6971aae515b2bd50b034f2e6b22380d0cd0e516a0",
+        "stylesheet": "packages/web/dist/assets/index-Cc6VrOll.css",
+        "stylesheetSha256": "b2c89925b797ecdd585bfc0066df42ea917c660c33e966f8639c1fa63eacae1e",
+        "publicAssetsMatched": true,
+        "generatedArtifactVendorMarkerMatches": 0,
+        "quickLoginScriptPreserved": true,
+        "oldAssetsRetainedForRollback": true,
+        "realOwnerHostToDbNoAdditionalLoginOrKeyPassed": true,
+        "backendChanged": false,
+        "allOldOriginVendorBytesRemoved": false,
+        "normalUserABVerified": false
+      },
+      "historicalVendorRepair": {
+        "asset": "packages/web/dist/assets/index-no-vendor-dc980958bb5f.js",
+        "sha256": "dc980958bb5f1fdb4691033bfaddb7e0e5b86cfcb84e3f13fd94fef60c3cd9f8",
+        "visibleBadgeRemoved": true,
+        "vendorAnalyticsLoaderRemoved": true,
+        "quickLoginScriptPreserved": true,
+        "allUnusedVendorBytesRemoved": false,
+        "backendChanged": false,
+        "rollback": "/srv/red-xai/backups/host-vendor-20261103"
+      }
+    },
+    {
+      "name": "redx-db-website.service",
+      "port": 17790,
+      "runtimeDirectory": "/opt/redx-db-website-ec6e9798",
+      "lastDeployedSourceRevision": "8512e1704e589d24535e08082c3ab9f832d7655d",
+      "lastSourceBuildDirectory": "/opt/redx-db-assets-8512e17",
+      "engineAndCustomFormatsReplaced": false,
+      "nativeBackup": {
+        "directory": "/srv/red-xai/backups/db-console-d9da1a3-20261103",
+        "archive": "native-before.tgz",
+        "archiveBytes": 1039,
+        "archiveSha256": "1eb85a3055dfbd91fa2d58b410a31f76f28ac6b6697df1ae915bdb9b928eb9b0",
+        "rollbackArtifactChecksums": "SHA256SUMS; eight artifact hashes verified on server",
+        "method": "documented native redx backup --offline; running daemon write-quiescent snapshot",
+        "isolatedRestoreDirectory": "restore-check",
+        "engineOpenCheck": "passed",
+        "restoredDatabasesOpened": 3,
+        "syntheticAccessRecordMatched": true,
+        "liveDataOpenedByVerifier": false,
+        "remoteVerifierSha256": "1686a6bd2480b54bbacdd5ee589000e4949d5cc44994d48350327a462e43e61d",
+        "offServerCopy": "separate authenticated native backup encrypted and fresh Windows restore verified; private release uploaded and fresh download hash matched",
+        "fullApplicationRecovery": "not-verified"
+      },
+      "currentExecutable": "/opt/redx-db-website-ec6e9798/redxd-8512e17",
+      "executableOnlyOverride": "/etc/systemd/system/redx-db-website.service.d/90-db-console-d9da1a3.conf",
+      "uiRevision": "7291166284bdf7785738325cdf7d93143ab616df730834fc60616e0772c0dbaa",
+      "latestCmsPairedRecovery": {
+        "captureUtc": "2026-11-03T23:39:19Z",
+        "releaseUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/cms-pair-20261103T233919Z",
+        "pairSha256": "41002e46e56ac9176650dcc056950216f7942b812fa1719979092ca4424ed571",
+        "databaseCount": 5,
+        "fullSupportAndAuditIncluded": true,
+        "isolatedOnServerApplicationRestorePassed": true,
+        "offServerAgeAndPayloadVerificationPassed": true,
+        "fullVpsOrOriginalAccountRecovery": false
+      }
+    },
+    {
+      "role": "existing Quick Login service",
+      "port": 17774,
+      "preservedPrefixes": [
+        "/redxai-connect",
+        "/redxai-connectx"
+      ],
+      "deploymentRevisionVerifiedInThisManifest": false
+    },
+    {
+      "name": "redx-site-private-stage.service",
+      "port": 14210,
+      "bind": "127.0.0.1",
+      "source": "ee62b12d8e5f68362410ae0777e3392de4f882de",
+      "runtimeDirectory": "/opt/redx-site-ee62b12/website/red-xai.com",
+      "dynamicUser": true,
+      "observedUid": 64760,
+      "transient": true,
+      "publicIngress": false,
+      "cmsConfigured": false,
+      "serverTestsPassed": 59,
+      "historicalSupersededObservation": true,
+      "supersededBy": "redx-site-cms-private.service"
+    },
+    {
+      "name": "redx-mailrelay.service",
+      "port": 587,
+      "bind": "127.0.0.1",
+      "binary": "/usr/local/bin/redx-mailrelay",
+      "user": "redxmail",
+      "buildRevision": "62516086a3821b5ea5d84cbed2968353903de7d4",
+      "matchingSourceRecovered": false,
+      "inboxDeliveryVerified": false,
+      "configurationChanged": false,
+      "retainedMainSourceLocated": false,
+      "lastNoEmailProbe": "loopback EHLO250 AUTH+STARTTLS; Gmail MX port25 EHLO250 STARTTLS; no AUTH/MAIL/RCPT/DATA or email",
+      "ptrSupportTicket": 36478976,
+      "ptrTicketLastReportedStatus": "staff requested evidence and owner Terms/AUP acknowledgment; approved factual follow-up accepted; PTR completion unverified",
+      "ownerWillHandleTermsAupAcknowledgment": true,
+      "ptrFactualFollowupAcceptedProviderTime": "2026-11-03 20:27:02",
+      "strictStarttlsSystemTrustResult": "self-signed certificate rejected for expected server name mail.red-xai.com; no AUTH or mail; original account application trust/route remains unverified"
+    },
+    {
+      "name": "redx-site-cms-private.service",
+      "port": 14210,
+      "bind": "127.0.0.1",
+      "source": "c443ce7eb01c0a33261c049bc7071dbc90fd46d4",
+      "user": "redx-site",
+      "dynamicUser": false,
+      "publicIngress": false,
+      "cmsConfigured": true,
+      "serverTestsPassed": 61,
+      "lastReportedHealthyPid": 1105139,
+      "maintenancePersistenceRestartAndPairedRestorePassed": true,
+      "liveOwnerCmsApiPublishingVerified": false,
+      "normalUserABVerified": false
+    }
+  ],
+  "undeployedCandidates": {
+    "publicUnifiedHub": "not cut over; c443 CMS remains private loopback only",
+    "freshAccounts": "https://github.com/grimvirusoffical-source/red-xai-accounts/pull/10",
+    "freshQuickLoginServer": "https://github.com/grimvirusoffical-source/red-xai-quick-login/pull/4",
+    "hostPersistentRealmConsumers": "https://github.com/grimvirusoffical-source/Red-XAIHost-8612/pull/10",
+    "runtimeActivationGuardsRetained": true,
+    "scopedHubUi": "f950d1a: exact service-directory/descriptor guards passed all18LinuxCI tests; Kamatera retest/staging/public switch pending; not deployed",
+    "freshAccountSource": "5045f05b0c54f41f99d40ed2366cbcb8c58ec54f",
+    "freshQuickLoginSource": "8aadd88579e2429307acd3801b2bc99f89f9d0cd"
+  },
+  "recoveryStatus": {
+    "fullServerArchive": "not-captured",
+    "applicationRestore": "not-verified",
+    "sourceSnapshots": "latest private eight-repository source-20261104T020514Z-677be3cddf17: fullage/strict tar/exact refs/fresh bare restores/fsck all8 passed; five uploaded assets fresh-download/hash/size/GitHub-digest/ACL verified; fullVPS/originalaccount data still absent",
+    "privateEncryptionIdentity": "created-off-server; never include in Git or archive assets",
+    "scopedWebsiteCmsRecovery": "actual isolated on-server application restore and off-server crypto/archive/support verification passed; replacement-host application restore not run",
+    "latestSourceManifest": "manifests/source-verification-20261104T020514Z.json"
+  },
+  "latestFrontendRepairSource": "c443ce7eb01c0a33261c049bc7071dbc90fd46d4",
+  "currentPublicUnifiedHubDeployed": false,
+  "fullLiveTenantABAcceptance": false,
+  "latestCheckpointManifest": "manifests/production-recovery-checkpoint-20261103.json",
+  "previousFrontendRepairSource": "861b0b52abcf641b962263674f2cfea661d7bff5",
+  "latestFrontendRepairSourceScope": "live Host public frontend only; backend unchanged by this frontend repair",
+  "historicalUndeployedCandidates": {
+    "hubAndHost": "bb6aabb64d6ee07e4f9bebf9f1f1d0de0e282495",
+    "hubAndHostReview": "https://github.com/grimvirusoffical-source/Red-XAIHost-8612/pull/9",
+    "accountCompletionAssetSha256": "f531bead2e2fd314ea1fc5a05e19ae248695d603d57bc1a985eb04018832c327"
+  },
+  "cliManualPreview": {
+    "release": "https://github.com/grimvirusoffical-source/RedXDexAiBridge/releases/tag/redxai-cli-v0.4.0-candidate.1",
+    "prerelease": true,
+    "stableBridgeLatestUnchanged": {
+      "id": 433268453,
+      "tag_name": "v0.10.20"
+    },
+    "guiIncluded": false,
+    "nativeDeviceAcceptance": false
+  }
+}

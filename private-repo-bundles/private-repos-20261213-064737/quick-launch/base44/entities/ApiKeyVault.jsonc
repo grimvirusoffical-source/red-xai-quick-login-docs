@@ -1,0 +1,77 @@
+{
+  "name": "ApiKeyVault",
+  "type": "object",
+  "properties": {
+    "var_name": {
+      "type": "string",
+      "description": "Environment variable name (e.g. OPENAI_API_KEY)"
+    },
+    "value": {
+      "type": "string",
+      "description": "Secret key or environment variable value"
+    },
+    "env_type": {
+      "type": "string",
+      "enum": [
+        "secret",
+        "variable"
+      ],
+      "default": "secret",
+      "description": "GitHub-style environment type: secret (masked) or variable (visible)"
+    },
+    "category": {
+      "type": "string",
+      "default": "General",
+      "description": "Category for organizing keys (e.g. AI, Payments, Cloud, Stores)"
+    },
+    "note": {
+      "type": "string",
+      "description": "Optional short note about which service or account this belongs to"
+    }
+  },
+  "required": [
+    "var_name",
+    "value"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

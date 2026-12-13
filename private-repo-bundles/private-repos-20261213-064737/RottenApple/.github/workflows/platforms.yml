@@ -1,0 +1,76 @@
+# Manual build and test on Windows and macOS (Apple silicon), including the native launcher shells.
+# Run it from the Actions tab ("Run workflow"). It needs the RedX source next to this repository
+# (go.mod: replace redx => ../redx). Add a repository secret REDX_READ_TOKEN with read access to the
+# RedX repository; see docs/NEEDS_JOSH.md.
+name: platforms
+
+on:
+  workflow_dispatch:
+    inputs:
+      redx_repo:
+        description: RedX source repository
+        default: grimvirusoffical-source/RedX
+      redx_ref:
+        description: RedX branch, tag or commit
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rotten-apple
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.redx_repo }}
+          ref: ${{ inputs.redx_ref }}
+          token: ${{ secrets.REDX_READ_TOKEN }}
+          path: redx
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache-dependency-path: rotten-apple/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build
+        working-directory: rotten-apple
+        run: go build ./... && go vet ./...
+      - name: Test
+        working-directory: rotten-apple
+        # -race needs cgo, which the hosted runners have; the real-redxd tests build RedX from ../redx.
+        run: go test -count=1 ./...
+      - name: Node tests
+        working-directory: rotten-apple
+        run: node --test webui/test/*.test.mjs extension/test/
+
+      - name: Compile the macOS shell (Swift)
+        if: runner.os == 'macOS'
+        working-directory: rotten-apple/launcher/shells/macos
+        run: |
+          uname -m
+          mkdir -p build
+          swiftc -O -target arm64-apple-macos13.0 -framework Cocoa -framework WebKit -o build/RottenAppleLauncher Sources/main.swift
+          file build/RottenAppleLauncher
+
+      - name: Compile the Windows shell (C#)
+        if: runner.os == 'Windows'
+        working-directory: rotten-apple/launcher/shells/windows
+        run: |
+          dotnet --info | head -20
+          dotnet build RottenAppleLauncher.csproj -c Release
+
+      - name: Launcher binary for this platform
+        working-directory: rotten-apple
+        run: go build -o build/ ./cmd/ra-launcher && ls -l build

@@ -1,0 +1,30 @@
+/* Rotten Apple launcher UI tokens (SPEC Appendix A). Five app styles from SPEC 10.4 override the accents. */
+:root, :root[data-theme="dark"] {
+  --bg-base: #0b0710; --bg-surface: #15101c; --bg-raised: #1d1626; --bg-input: #0f0a15;
+  --poison: #8b3dff; --poison-glow: #b26bff; --apple: #d7263d; --apple-bright: #ff3b4e;
+  --text: #f2eaf7; --text-muted: #a394b3; --line: #2b2138; --ok: #4cd07d; --warn: #e8b04a; --error: #ff5c6c;
+  --accent: var(--poison); --accent2: var(--apple); --on-accent: #fff; color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg-base: #faf6f4; --bg-surface: #ffffff; --bg-raised: #f4ece7; --bg-input: #ffffff;
+  --poison: #6c2bd9; --poison-glow: #8b3dff; --apple: #c21e34; --apple-bright: #d7263d;
+  --text: #1b1220; --text-muted: #6b5c78; --line: #e2d6cd; --ok: #1e9e53; --warn: #b97a12; --error: #c21e34;
+  color-scheme: light;
+}
+/* the five built-in styles pick the accent pair; they never change text/background contrast */
+:root[data-style="poison"] { --accent: #8b3dff; --accent2: #b26bff; }
+:root[data-style="core"]   { --accent: #d7263d; --accent2: #ff3b4e; }
+:root[data-style="rot"]    { --accent: #b8863b; --accent2: #8b3dff; }
+:root[data-style="bruise"] { --accent: #6a3fa0; --accent2: #8a5a3c; }
+:root[data-style="spore"]  { --accent: #7a4fd0; --accent2: #d7263d; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg-base); color: var(--text); font: 15px/1.5 -apple-system, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--poison-glow); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--text-muted); } .small { font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+[data-large-text] body { font-size: 18px; }
+[data-reduce-motion] *, [data-reduce-motion] *::before { animation: none !important; transition: none !important; }

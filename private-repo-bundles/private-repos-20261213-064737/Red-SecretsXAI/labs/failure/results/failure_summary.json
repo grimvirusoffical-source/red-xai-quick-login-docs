@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "case": "bitflip_mid",
+      "rejected": true
+    },
+    {
+      "case": "truncate_16",
+      "rejected": true
+    },
+    {
+      "case": "trailing_byte",
+      "rejected": true
+    },
+    {
+      "case": "ver3_downgrade",
+      "rejected": true
+    },
+    {
+      "case": "bad_magic",
+      "rejected": true
+    },
+    {
+      "case": "empty",
+      "rejected": true
+    }
+  ],
+  "all_rejected": true
+}

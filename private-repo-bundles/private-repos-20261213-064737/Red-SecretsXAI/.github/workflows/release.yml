@@ -1,0 +1,151 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build & package
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
+
+  publish:
+    name: Publish packages
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-packages
+          path: dist
+
+      - name: Show dist layout
+        run: find dist -type f | sort
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: https://registry.npmjs.org
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Publish to PyPI (trusted publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/python/
+          skip-existing: true
+
+      - name: Publish to npm
+        working-directory: packages/npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          # Refresh prebuilds from dist if pack tarball present; publish from package dir
+          if [[ -f ../../dist/js/red-xai-encrypt-*.tgz ]]; then
+            # Prefer publishing the packed tarball with provenance
+            npm publish ../../dist/js/red-xai-encrypt-*.tgz --provenance --access public
+          else
+            npm publish --provenance --access public
+          fi
+
+      - name: Publish to NuGet
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          NUPKG=$(ls dist/csharp/RedXAI.Encrypt.*.nupkg | head -1)
+          dotnet nuget push "$NUPKG" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
+
+      # Maven Central is skipped for now: CI publishes to PyPI, npm and NuGet only.
+      - name: Publish to Maven Central (JReleaser)
+        if: false
+        env:
+          JRELEASER_MAVENCENTRAL_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+          JRELEASER_MAVENCENTRAL_TOKEN: ${{ secrets.MAVEN_PASSWORD }}
+          JRELEASER_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          JRELEASER_GPG_SECRET_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          JRELEASER_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Stage Maven artifacts for JReleaser
+          mkdir -p staging/com/redxai/red-xai-encrypt/0.3.1
+          VERSION="${GITHUB_REF_NAME#v}"
+          JAR=$(ls dist/java/red-xai-encrypt-*.jar | head -1)
+          cp "$JAR" "staging/com/redxai/red-xai-encrypt/${VERSION}/red-xai-encrypt-${VERSION}.jar"
+          cp packages/maven/pom.xml "staging/com/redxai/red-xai-encrypt/${VERSION}/red-xai-encrypt-${VERSION}.pom"
+          # Rewrite pom version if needed
+          sed -i "s/<version>0.3.1</<version>${VERSION}</" \
+            "staging/com/redxai/red-xai-encrypt/${VERSION}/red-xai-encrypt-${VERSION}.pom" || true
+          curl -sL https://github.com/jreleaser/jreleaser/releases/download/v1.16.0/jreleaser-1.16.0.zip -o /tmp/jreleaser.zip
+          sudo apt-get install -y unzip >/dev/null
+          unzip -q /tmp/jreleaser.zip -d /tmp
+          # Minimal jreleaser.toml
+          cat > jreleaser.toml << TOML
+          [project]
+          name = "red-xai-encrypt"
+          version = "${VERSION}"
+          description = "Beginner-easy file and text encryption for Red-XAI"
+          authors = ["Red-XAI LLC"]
+          license = "Apache-2.0"
+          links.homepage = "https://github.com/grimvirusoffical-source/Red-SecretsXAI"
+
+          [release.github]
+          skipRelease = true
+
+          [deploy.maven.mavenCentral]
+          active = "ALWAYS"
+          url = "https://central.sonatype.com/api/v1/publisher"
+          authorization = "BEARER"
+          stagingRepository = "staging"
+          TOML
+          /tmp/jreleaser-1.16.0/bin/jreleaser deploy --full-changelog || {
+            echo "JReleaser deploy failed — falling back to mvn deploy if configured"
+            if command -v mvn >/dev/null && [[ -n "${JRELEASER_MAVENCENTRAL_USERNAME}" ]]; then
+              (cd packages/maven && mvn -q -DskipTests deploy) || echo "mvn deploy also failed; check secrets"
+            fi
+          }
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Red-SecretsXAI ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/python/*
+            dist/js/*
+            dist/csharp/*
+            dist/java/*
+            dist/cpp/install/lib/*
+            dist/cpp/install/include/redxai/*
+          fail_on_unmatched_files: false

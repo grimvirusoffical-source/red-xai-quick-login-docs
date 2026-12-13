@@ -1,0 +1,22 @@
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: interest-cohort=()
+
+/rsx/*
+  Cache-Control: public, max-age=3600
+
+/py/*
+  Cache-Control: public, max-age=86400
+
+/ads/feed.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/ads/img/*
+  Cache-Control: public, max-age=86400

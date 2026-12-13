@@ -1,0 +1,9 @@
+# /etc/redx/redx.toml — RedX host for the Red-XAI Accounts DB (redxai_accounts) and the Rotten Apple store DB (ra).
+# Loopback only: nothing outside this server can reach RedX (ufw also allows only 22/80/443).
+data_dir = "/var/lib/redx"
+listen = "127.0.0.1:7777"
+tls = "off"
+role = "leader"
+bootstrap = "off"          # keys are made offline by install.sh; nothing secret goes to the journal
+default_db = "default"
+log_level = "info"

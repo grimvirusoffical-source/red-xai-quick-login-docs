@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "payload_sha256": "53271a79dd7f830ef2a795d186bb570ab576df8747b444fef8c48c7a86f491f7",
+  "results": [
+    {
+      "damage": "resize",
+      "seed": 42,
+      "path": "seed42_resize.png",
+      "status": "decode_ok",
+      "detail": ""
+    },
+    {
+      "damage": "crop",
+      "seed": 42,
+      "path": "seed42_crop.png",
+      "status": "decode_ok",
+      "detail": ""
+    },
+    {
+      "damage": "blur",
+      "seed": 42,
+      "path": "seed42_blur.png",
+      "status": "decode_ok",
+      "detail": ""
+    },
+    {
+      "damage": "rotate",
+      "seed": 42,
+      "path": "seed42_rotate.png",
+      "status": "decode_ok",
+      "detail": ""
+    },
+    {
+      "damage": "scratch",
+      "seed": 42,
+      "path": "seed42_scratch.png",
+      "status": "decode_ok",
+      "detail": ""
+    }
+  ]
+}

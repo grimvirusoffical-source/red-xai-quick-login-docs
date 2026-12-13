@@ -1,0 +1,16 @@
+const fs = require('fs'), assert = require('assert');
+const R = require('red-xai-encrypt'); const N = require('red-xai-encrypt/lib/native');
+process.env.RSX_PORT_PATH = require('path').resolve('.red-xai-port');
+fs.writeFileSync('notes.txt', 'secret notes');
+const out = R.encryptFile('notes.txt', 'password', { onSetupPrompt: () => true });
+fs.unlinkSync('notes.txt');
+assert.throws(() => R.decryptFile(out, 'wrong'), 'wrong password accepted');
+assert.strictEqual(fs.readFileSync(R.decryptFile(out, 'password'), 'utf8'), 'secret notes');
+assert.strictEqual(R.decryptText(R.encryptText('hello', 'password', { mode: 'password' }), 'password'), 'hello');
+fs.mkdirSync('dir/sub', { recursive: true }); fs.writeFileSync('dir/sub/a.txt', 'A'); fs.writeFileSync('dir/b.txt', 'B');
+R.encryptFolder('dir', 'password', 'dir.Red_SecretXAI');
+R.decryptFolder('dir.Red_SecretXAI', 'password', 'restored');
+assert.strictEqual(fs.readFileSync('restored/sub/a.txt', 'utf8'), 'A');
+assert.strictEqual(fs.readFileSync('restored/b.txt', 'utf8'), 'B');
+const h = N.hwTokenEx(); assert.strictEqual(h.token.length, 32); assert.ok(N.hwProviderName());
+console.log('JS_SMOKE_OK');

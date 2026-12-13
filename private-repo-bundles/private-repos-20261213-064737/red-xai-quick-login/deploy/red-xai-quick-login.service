@@ -1,0 +1,28 @@
+[Unit]
+Description=Red-XAI Quick Login shared account authorization
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=redx-quick-login
+Group=redx-quick-login
+WorkingDirectory=/opt/red-xai-quick-login
+ExecStart=/usr/bin/node /opt/red-xai-quick-login/server.cjs
+Environment=NODE_ENV=production
+Environment=REDXAI_QUICK_PORT=17774
+Environment=REDXAI_QUICK_STATE=/var/lib/red-xai-quick-login/state.json
+StateDirectory=red-xai-quick-login
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

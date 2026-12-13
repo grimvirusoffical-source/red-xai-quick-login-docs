@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-}" in
+  Install) exec bash "$(dirname "${BASH_SOURCE[0]}")/../scripts/install-posix.sh" gdssd ;;
+  Install-CloudCLI) echo "CloudCLI requires an active Red-XAI issuer and verified account-scoped Receiver API; not available yet." >&2; exit 3 ;;
+  *) echo 'Usage: GDSSD Install | GDSSD Install-CloudCLI'; exit 2 ;;
+esac

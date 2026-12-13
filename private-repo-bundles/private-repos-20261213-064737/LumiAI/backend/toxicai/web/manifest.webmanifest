@@ -1,0 +1,12 @@
+{
+  "name": "LumiAI",
+  "short_name": "LumiAI",
+  "description": "Local multimodal creative studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07060f",
+  "theme_color": "#07060f",
+  "icons": [
+    { "src": "ui/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,19 @@
+/* Rotten Apple checkout theme: poison purple + apple red on near-black, rot spots, a bitten-apple glow. */
+:root {
+  --co-bg: #0b0710; --co-card: #15101c; --co-summary-bg: radial-gradient(120% 90% at 0% 0%, rgba(139, 61, 255, .22), transparent 60%), radial-gradient(90% 80% at 100% 100%, rgba(215, 38, 61, .18), transparent 60%), #120c18;
+  --co-panel: #15101c; --co-input: #0f0a15; --co-line: #2b2138; --co-text: #f2eaf7; --co-muted: #a394b3; --co-placeholder: #6d5d80;
+  --co-accent: #8b3dff; --co-accent-grad: linear-gradient(135deg, #8b3dff 0%, #b26bff 45%, #ff3b4e 100%); --co-on-accent: #fff; --co-glow: rgba(139, 61, 255, .45);
+  --co-danger: #ff5c6c; --co-link: #b26bff; --co-radius: 12px; --co-radius-lg: 22px; --co-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(178, 107, 255, .06);
+  --co-font: -apple-system, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif; --co-display: "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif;
+}
+body {
+  background-color: var(--co-bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(59, 42, 32, .22) 0 120px, transparent 121px),
+    radial-gradient(circle at 86% 72%, rgba(42, 30, 24, .2) 0 180px, transparent 181px),
+    radial-gradient(circle at 60% 6%, rgba(139, 61, 255, .14) 0 220px, transparent 221px),
+    radial-gradient(circle at 20% 95%, rgba(215, 38, 61, .12) 0 200px, transparent 201px);
+}
+.co-summary::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 59, 78, .35), rgba(139, 61, 255, .12) 55%, transparent 70%); pointer-events: none; }
+.co-appname { background: linear-gradient(90deg, #f2eaf7, #b26bff); -webkit-background-clip: text; background-clip: text; color: transparent; }

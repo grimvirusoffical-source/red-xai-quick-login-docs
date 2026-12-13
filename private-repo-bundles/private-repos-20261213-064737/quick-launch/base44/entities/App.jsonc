@@ -1,0 +1,90 @@
+{
+  "name": "App",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "ai_description": {
+      "type": "string",
+      "description": "Pasted AI description of the app and what it does, used when generating store listings and screenshots"
+    },
+    "category": {
+      "type": "string"
+    },
+    "accent": {
+      "type": "string"
+    },
+    "google_play_package": {
+      "type": "string"
+    },
+    "enabled_stores": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of store platform keys enabled for this app"
+    },
+    "custom_stores": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Custom stores added by the user ({ key, label })"
+    },
+    "cloud_links": {
+      "type": "object",
+      "description": "Cloud storage and Gen Dragoon Cloud SSD links"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

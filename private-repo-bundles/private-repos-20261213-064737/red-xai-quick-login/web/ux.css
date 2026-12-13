@@ -1,0 +1,18 @@
+/* Optional, reusable Red-X Quick Login website prompts. Accessible/reduced-motion. */
+#rxql-mascot-consents{position:fixed;bottom:1rem;right:1rem;z-index:2147483100;max-width:min(420px,calc(100vw - 2rem));display:flex;align-items:flex-end;gap:.75rem;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8f8fa;filter:drop-shadow(0 12px 26px #0008);animation:rxql-enter .48s cubic-bezier(.18,.86,.3,1.26) both}
+#rxql-mascot-consents *{box-sizing:border-box}
+#rxql-mascot-consents .rxql-mascot{width:70px;height:77px;flex:none;display:grid;place-items:center;transform-origin:bottom;animation:rxql-bob 3s ease-in-out infinite}
+#rxql-mascot-consents .rxql-red-x{display:block;font-size:100px;line-height:.85;font-weight:950;font-family:system-ui,sans-serif;color:#e71b2c;text-shadow:2px 3px 0 #7b0710,-2px -2px 0 #ff5b62;position:relative;transform:rotate(-8deg)}
+#rxql-mascot-consents .rxql-red-x::after{content:"•  •";position:absolute;top:32px;left:33px;font-size:14px;letter-spacing:3px;color:white;text-shadow:0 1px 1px black;transform:rotate(8deg)}
+#rxql-mascot-consents .rxql-speech{position:relative;flex:1;border:2px solid #e33341;background:linear-gradient(148deg,#301119,#120b12);border-radius:22px 22px 22px 6px;padding:15px 15px 14px;min-width:0}
+#rxql-mascot-consents .rxql-speech::before{content:"";position:absolute;left:-12px;bottom:13px;border-top:13px solid transparent;border-right:13px solid #e33341;border-bottom:2px solid transparent}
+#rxql-mascot-consents strong{display:block;font-size:1rem;line-height:1.3;color:#fff}
+#rxql-mascot-consents p{font-size:.875rem;line-height:1.45;color:#e8ccd4;margin:8px 0 12px}
+#rxql-mascot-consents .rxql-choices{display:flex;flex-wrap:wrap;gap:.5rem}
+#rxql-mascot-consents button{font:inherit;font-weight:650;padding:9px 11px;border-radius:10px;border:1px solid #c25060;background:transparent;color:white;cursor:pointer}
+#rxql-mascot-consents button.rxql-primary{background:#d92636;border-color:#d92636}
+#rxql-mascot-consents button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes rxql-enter{from{transform:translateY(55px) scale(.85);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes rxql-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:480px){#rxql-mascot-consents .rxql-mascot{width:48px}#rxql-mascot-consents .rxql-red-x{font-size:76px}#rxql-mascot-consents .rxql-red-x::after{top:25px;left:24px;font-size:11px}#rxql-mascot-consents .rxql-speech{padding:12px}}
+@media(prefers-reduced-motion:reduce){#rxql-mascot-consents,#rxql-mascot-consents .rxql-mascot{animation:none!important}}

@@ -1,0 +1,11 @@
+node_modules/
+test/
+*.md
+!README.md
+.git/
+../../NOTES-*.md
+../../SPEC.md
+../../ROADMAP-*.md
+../../REVIEW-*.md
+../../PROJECT-EXPLAINED.md
+../../image-team/

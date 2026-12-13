@@ -1,0 +1,10 @@
+const $ = id => document.getElementById(id);
+const fmt = s => { if (s == null) return "estimating…"; s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return (h ? h + "h " : "") + (h || m ? m + "m " : "") + (s % 60) + "s"; };
+window.toxic.on("progress", p => { $("bar").style.width = p.percent.toFixed(1) + "%"; $("step").textContent = `${p.step} - ${p.percent.toFixed(0)}%`;
+  $("detail").textContent = (p.detail || "") + (p.eta !== undefined && p.percent < 100 ? ` - ETA ${fmt(p.eta)}` : ""); });
+window.toxic.on("gpu", g => { $("gpu").textContent = g ? `GPU: ${g.name} (${g.vramGb} GB)` : "No NVIDIA GPU detected - CPU mode (slow). You can use the Cloud backend in Settings."; });
+window.toxic.on("log", l => { const el = $("log"); el.textContent += l + "\n"; if (el.textContent.length > 60000) el.textContent = el.textContent.slice(-40000); el.scrollTop = el.scrollHeight; });
+window.toxic.on("failed", e => { $("err").textContent = "Setup failed: " + e; $("retry").hidden = false; });
+$("logs").onclick = () => window.toxic.openLogs();
+$("retry").onclick = () => window.toxic.retry();

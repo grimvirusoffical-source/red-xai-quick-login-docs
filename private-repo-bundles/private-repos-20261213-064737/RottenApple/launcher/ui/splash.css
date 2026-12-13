@@ -1,0 +1,13 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0710; }
+body.splash { display: grid; place-items: stretch; }
+#stage { width: 100vw; height: 100vh; }
+#art { width: 100%; height: 100%; display: block; }
+.letter { fill: #f2eaf7; paint-order: stroke; stroke: #0b0710; stroke-width: 6px; opacity: 0; }
+.letter.red { fill: #d7263d; }
+.fallback { position: absolute; inset: 0; display: grid; place-items: center; color: #f2eaf7; font: 900 96px Impact, sans-serif; margin: 0; }
+/* reduced motion and the finished state: a still frame, nothing moves */
+body[data-state="reduced"] #art { animation: still-fade var(--reduced-ms, 600ms) ease-out both; }
+@keyframes still-fade { from { opacity: 0; } to { opacity: 1; } }
+body[data-state="done"] #art { opacity: 0; transition: opacity .3s ease; }
+.custom-splash { width: 100%; height: 100%; object-fit: contain; display: block; }
+body[data-state="done"] .custom-splash { opacity: 0; transition: opacity .3s ease; }

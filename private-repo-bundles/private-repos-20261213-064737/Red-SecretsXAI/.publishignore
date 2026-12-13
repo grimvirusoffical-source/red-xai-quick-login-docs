@@ -1,0 +1,19 @@
+# Internal working files — never published to GitHub or package registries
+NOTES-*.md
+SPEC.md
+ROADMAP-*.md
+REVIEW-*.md
+PROJECT-EXPLAINED.md
+image-team/
+labs/**/notes*
+scripts/check_shipped_language.py
+tools/check_public_terms.py
+tests/test_public_terms.py
+tools/public_terms.txt
+tools/public_terms_allow.txt
+NOTES.md
+docs/format.md
+stress/
+
+# Internal format reference (moved out of docs/)
+internal/

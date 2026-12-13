@@ -1,0 +1,44 @@
+{
+  "snapshotId": "source-20261104T025232Z-7d60f25af043",
+  "url": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/source-20261104T025232Z-7d60f25af043",
+  "published": true,
+  "private": true,
+  "privacyRecheckedAfterPublication": true,
+  "assets": [
+    {
+      "name": "sources.age",
+      "bytes": 29682952,
+      "sha256": "b537af66fc0836d256276d0123b291673da4f42db700adf9a24ccb008cbe9696",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "source-transfer.json",
+      "bytes": 784,
+      "sha256": "488c33b2d661312a25bcf470de0e4a83d3dcab45d46f5ce999c3c65733b66945",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "source-verification.json",
+      "bytes": 2761,
+      "sha256": "5b5d4051971169caf233bf3a339f8fe9eccb23eb0b247e291556b27ebb7a008e",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 165,
+      "sha256": "7cd4ca8a8d7d7da607dc5a29b44ff5c1f29a92b48a53d2a07ad349cf770a77c6",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "RELEASE-SHA256SUMS",
+      "bytes": 337,
+      "sha256": "f7d32610fb34cab22bb5c5df75b1107149622cc179f7731c50c63e156e196e6c",
+      "freshDownloadMatched": true
+    }
+  ],
+  "fullAgeAuthentication": true,
+  "freshBareRestoresAndFsck": 8,
+  "fullServerCapture": false,
+  "originalAccountDataCaptured": false,
+  "privateDownloadDirectoryVerified": true
+}

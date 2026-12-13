@@ -1,0 +1,21 @@
+# PRIVATE repo only: it contains byte-identical rsx copies (Vendor/rsx-core, Python/app_packages,
+# the two headers). Never push this project to a public remote.
+.secrets/
+Vendor/downloads/
+Vendor/python/
+Vendor/host/
+Vendor/rsx-objs/
+Vendor/RSXCore.xcframework/
+Packages/RSXKit/.build/
+.build/
+.build-archive/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcarchive
+*.ipa
+__pycache__/
+*.pyc
+
+# Portal build output and private beta-portal source (never publish)
+Portal-public/
+Portal-source/

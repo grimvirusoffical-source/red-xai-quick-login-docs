@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Red Secrets Portal</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0a0c;color:#eee;font:17px -apple-system,system-ui,sans-serif;text-align:center}
+  main{max-width:26rem;padding:2rem}
+  .x{font-size:5rem;color:#db121f;font-weight:900;line-height:1}
+  a.btn{display:block;margin:1.5rem 0 .75rem;padding:1rem;border-radius:14px;background:#db121f;color:#fff;text-decoration:none;font-weight:600}
+  p{color:#aaa;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <div class="x">✕</div>
+  <h1>Red Secrets Portal</h1>
+  <p id="msg">Encrypted texting with Red-SecretsXAI.</p>
+  <a class="btn" id="get" href="https://testflight.apple.com/join/XAtxvb7V">Install Red-SecretsXAI</a>
+  <p>Tap Install, then allow TestFlight. After it's installed, open Messages and tap the Red-SecretsXAI button.</p>
+  <p><a href="/privacy" style="color:#ff5a64">Privacy</a> · <a href="/support" style="color:#ff5a64">Support</a> · <a href="/advertise" style="color:#ff5a64">Advertise</a></p>
+  <p id="have" hidden>Already installed? Long-press the link you were sent and choose “Open in Red-SecretsXAI”.</p>
+</main>
+<script>
+  // Message links carry their data after "#", which never reaches this server. This page never reads it.
+  if (location.pathname !== "/" ) document.getElementById("have").hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Runtime deps (torch is installed separately by the installer with the right CUDA build)
+# llama-cpp-python ships only an sdist on PyPI (needs MSVC+CMake on Windows); use the prebuilt CPU wheels.
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+diffusers>=0.32,<0.36
+transformers>=4.44,<5
+accelerate>=0.33
+peft>=0.13
+safetensors>=0.4
+huggingface_hub>=0.24,<1.0
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+requests>=2.31
+pillow>=10
+numpy>=1.26,<3
+imageio[pyav]>=2.34
+imageio-ffmpeg>=0.5
+onnxruntime-gpu>=1.18; sys_platform != "darwin"
+onnxruntime>=1.18; sys_platform == "darwin"
+bitsandbytes>=0.43; sys_platform != "darwin"
+# LumiAI multimodal (large; downloaded on first use / setup)
+# macOS: 0.3.35's Metal wheel is corrupt (extract fails) -> pin 0.3.16 (Metal wheel on the metal index). If that wheel
+# is unavailable the desktop bootstrap rebuilds it from source with CMAKE_ARGS=-DGGML_METAL=on.
+llama-cpp-python>=0.2.90,!=0.3.35; sys_platform != "darwin"
+llama-cpp-python==0.3.16; sys_platform == "darwin"
+# sentence-transformers optional for richer RAG; hash embed works without it
+# VTuber mode (0.3.0): local TTS + optional speech input. These pull the CPU `onnxruntime` wheel, which would clobber
+# `onnxruntime-gpu` on Windows/Linux, so they are only auto-installed on macOS (where onnxruntime is the CPU/CoreML
+# build anyway). Elsewhere VTuber mode falls back to text-timed lip sync until a voice engine is installed.
+piper-tts>=1.2; sys_platform == "darwin"
+kokoro-onnx>=0.4; sys_platform == "darwin"
+faster-whisper>=1.0; sys_platform == "darwin"
+# OS keychain for connection secrets, YouTube token, Tripo/xAI keys (was missing on macOS -> "Secret storage unavailable")
+keyring>=25
+# LumiAI Reviews: private in-app browser for the site reviewer (runtime dependency; Chromium fetched by the bootstrap)
+playwright>=1.47
+httpx>=0.27
+google-auth>=2.20
+# Lumi Connect: signed OAuth identity, Keychain token storage, legacy session migration, refresh locking
+PyJWT[crypto]>=2.10,<3
+cryptography>=43
+filelock>=3.16

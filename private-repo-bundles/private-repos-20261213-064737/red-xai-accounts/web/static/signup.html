@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Create your Red-XAI Account · Red-XAI Accounts</title>
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/signup.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><span class="brand">Red-XAI <span>Accounts</span></span></header>
+<main id="main">
+<div class="card">
+<h1>Create your Red-XAI Account</h1>
+<p class="sub">One account for every Red-XAI app<span id="app-name"></span>.</p>
+<div class="warn" role="note" id="false-info-warning">Enter true information. If you give false information, your account cannot be recovered.</div>
+<div class="error" id="form-error" role="alert" hidden></div>
+<form id="signup" novalidate>
+<fieldset>
+<legend>Username</legend>
+<label for="username">Username</label>
+<input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="username-reqs username-status">
+<ul class="reqs" id="username-reqs" aria-live="polite">
+<li class="bad" data-req="length">8 to 32 characters</li>
+<li class="bad" data-req="chars">Only letters, numbers, underscore (_), dot (.) and hyphen (-)</li>
+<li class="bad" data-req="letters">At least 3 letters</li>
+<li class="bad" data-req="edges">Does not start or end with _ - or .</li>
+</ul>
+<p class="status" id="username-status" aria-live="polite"></p>
+</fieldset>
+
+<fieldset>
+<legend>Email</legend>
+<div class="pair">
+<div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="email-status"></div>
+<span></span>
+</div>
+<p class="status" id="email-status" aria-live="polite"></p>
+<div class="pair">
+<div><label for="emailConfirm">Confirm email address</label><input id="emailConfirm" name="emailConfirm" type="email" autocomplete="email" required aria-describedby="email-match"></div>
+<button type="button" class="copy-arrow" id="copy-email" aria-label="Copy the email address into the confirm field" title="Copy email into the confirm field">&#8645;</button>
+</div>
+<p class="status" id="email-match" aria-live="polite"></p>
+</fieldset>
+
+<fieldset>
+<legend>Password</legend>
+<label for="password">Password</label>
+<input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-reqs">
+<ul class="reqs" id="password-reqs" aria-live="polite">
+<li class="bad" data-req="length">12 to 665 characters</li>
+<li class="bad" data-req="upper">An uppercase letter</li>
+<li class="bad" data-req="lower">A lowercase letter</li>
+<li class="bad" data-req="digit">A number</li>
+<li class="bad" data-req="special">A special character: <span class="safe">! # $ % &amp; ( ) * + , - . / : ; = ? @ [ ] ^ _ { | } ~</span></li>
+<li class="bad" data-req="chars">No spaces, quotes, backslashes, backticks or angle brackets</li>
+</ul>
+<div class="pair">
+<div><label for="passwordConfirm">Confirm password</label><input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" required aria-describedby="password-match"></div>
+<button type="button" class="copy-arrow" id="copy-password" aria-label="Copy the password into the confirm field" title="Copy password into the confirm field">&#8645;</button>
+</div>
+<p class="status" id="password-match" aria-live="polite"></p>
+</fieldset>
+
+<fieldset>
+<legend>Date of birth</legend>
+<label for="dob">Date of birth (MM/DD/YYYY)</label>
+<div class="row">
+<input id="dob" name="dob" type="text" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="bday" required aria-describedby="dob-status">
+<input id="dob-picker" type="date" aria-label="Pick your date of birth from a calendar">
+</div>
+<p class="status" id="dob-status" aria-live="polite"></p>
+</fieldset>
+
+<fieldset>
+<legend>Two-factor authentication</legend>
+<label class="choice"><input type="radio" name="twoFactor" value="app" checked> <span>Authenticator app <span class="muted small">(Google Authenticator, Authy, 1Password…)</span></span></label>
+<label class="choice"><input type="radio" name="twoFactor" value="phone"> <span>Phone (text message)</span></label>
+<div id="phone-wrap" hidden><label for="phone">Phone number (international, e.g. +15555550123)</label><input id="phone" type="tel" autocomplete="tel"></div>
+<label class="choice disabled"><input type="radio" name="twoFactor" value="redxai_auth" disabled aria-describedby="redxai-soon"> <span>Red-XAI Auth <span class="badge" id="redxai-soon">Coming soon</span></span></label>
+<label class="choice"><input type="radio" name="twoFactor" value="none"> <span>No 2FA</span></label>
+<div id="no2fa-wrap" hidden>
+<div class="warn" role="note" id="no2fa-warning">Without two-factor authentication your account is protected only by your password. Red-XAI LLC is not responsible if your account is compromised.</div>
+<label class="choice"><input type="checkbox" id="acceptNo2faRisk"> <span>I understand and accept this risk.</span></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Terms of Service</legend>
+<p class="small muted">Scroll to the bottom of the Terms, click <strong>Read ToS</strong>, then <strong>Agree to ToS</strong>.</p>
+<div class="tos-box" id="tos-box" tabindex="0" role="region" aria-label="Terms of Service text">Loading…</div>
+<div class="tos-actions">
+<button type="button" class="secondary" id="tos-read" disabled>Read ToS</button>
+<button type="button" class="secondary" id="tos-agree" disabled>Agree to ToS</button>
+</div>
+<p class="status" id="tos-status" aria-live="polite">Scroll to the bottom of the Terms to continue.</p>
+</fieldset>
+
+<label class="choice"><input type="checkbox" id="acknowledgeFalseInfo"> <span>My information is true. I understand false information means my account cannot be recovered.</span></label>
+<p><button type="submit" class="primary" id="create" disabled>Create account</button></p>
+<p class="small">Already have a Red-XAI Account? <a id="signin-link" href="/signin">Sign in</a></p>
+</form>
+
+<section id="after" hidden aria-live="polite">
+<h2>Finish two-factor setup</h2>
+<div id="totp-setup" hidden>
+<p>Add this key to your authenticator app, then enter the 6-digit code it shows.</p>
+<code class="secret" id="totp-secret"></code>
+<p class="small muted">Or open: <a id="totp-uri" href="#">otpauth link</a></p>
+</div>
+<p id="sms-setup" hidden>We sent a code to <span id="phone-masked"></span>. <button type="button" class="secondary" id="resend-sms">Send a new code</button></p>
+<label for="code">Code</label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+<p><button type="button" class="primary" id="confirm-code">Confirm</button></p>
+<p class="status" id="code-status" aria-live="polite"></p>
+</section>
+</div>
+<footer>Red-XAI Accounts is a product of Red-XAI LLC · <a href="/tos">Terms</a> · <a href="/privacy">Privacy</a> · <a href="mailto:support@infected-nation.com">support@infected-nation.com</a></footer>
+</main>
+</body>
+</html>

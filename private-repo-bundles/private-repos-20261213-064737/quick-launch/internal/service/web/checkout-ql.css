@@ -1,0 +1,23 @@
+/* QuickLaunch checkout: robot blue + purple on night black, a soft scanline grid and circuit glow. */
+:root {
+  --co-bg: #07070d; --co-card: #11111c; --co-panel: #11111c; --co-input: #0b0b14; --co-line: #2a2945;
+  --co-summary-bg: linear-gradient(160deg, rgba(61, 139, 255, .20), transparent 55%), linear-gradient(330deg, rgba(139, 92, 246, .22), transparent 55%), #0e0e19;
+  --co-text: #e8e6ff; --co-muted: #9a97c4; --co-placeholder: #5f5c8a;
+  --co-accent: #3d8bff; --co-accent-grad: linear-gradient(135deg, #3d8bff 0%, #6a6cff 50%, #8b5cf6 100%); --co-on-accent: #fff; --co-glow: rgba(61, 139, 255, .45);
+  --co-danger: #f87171; --co-link: #a78bfa; --co-radius: 10px; --co-radius-lg: 18px; --co-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 0 1px rgba(61, 139, 255, .08);
+  --co-font: system-ui, -apple-system, "Segoe UI", sans-serif; --co-display: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --co-case: uppercase; --co-tracking: .14em;
+}
+body {
+  background-color: var(--co-bg);
+  background-image:
+    radial-gradient(60% 50% at 15% 10%, rgba(61, 139, 255, .16), transparent 70%),
+    radial-gradient(50% 50% at 90% 90%, rgba(139, 92, 246, .18), transparent 70%),
+    linear-gradient(rgba(61, 139, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, .05) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+.co-logo img { border-radius: 10px; }
+.co-appname { background: var(--co-accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.co-summary::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 4px); pointer-events: none; }
+.co-tick { border-radius: 6px; }

@@ -1,0 +1,10 @@
+{
+  "_comment": "Red-XAI Accounts client registrations for the Kamatera deploy (upserted at start). gendragoon/gendragoon-backend are seeded built in; redx is seeded once REDXAI_REDX_ADVERTISE is set.",
+  "apps": [
+    {"id": "rotten-apple", "name": "Rotten Apple", "public": true, "firstParty": true, "minAge": 13,
+     "redirectUris": ["https://rottenapplestore.org/oauth2/callback", "https://api.rottenapplestore.org/oauth2/callback", "http://127.0.0.1/oauth2/callback"]},
+    {"id": "rotten-apple-backend", "name": "Rotten Apple backend", "public": false, "firstParty": true, "minAge": 13, "redirectUris": []},
+    {"id": "quicklaunch", "name": "QuickLaunch", "public": true, "firstParty": true, "minAge": 13,
+     "redirectUris": ["com.redxai.quicklaunch:/oauth2/callback", "http://127.0.0.1/oauth2/callback"]}
+  ]
+}

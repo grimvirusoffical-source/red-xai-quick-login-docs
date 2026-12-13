@@ -1,0 +1,21 @@
+{
+  "pluginId": "plugins_6ae66e64c8348191a42e1be2877c7301",
+  "pluginUrl": "https://chatgpt.com/plugins/plugins_6ae66e64c8348191a42e1be2877c7301",
+  "releaseId": "pluginrel_6aea926c3bc48191bda4cdbfe6b301f0",
+  "version": "0.1.7",
+  "scope": "USER",
+  "visibility": "PRIVATE",
+  "endpoint": "https://friendly-lesson-promoting-minolta.trycloudflare.com/mcp",
+  "identityPreserved": true,
+  "oauthConfigurationPreserved": true,
+  "otherConfigurationAndSkillPreserved": true,
+  "protectedResourceMatchesEndpoint": true,
+  "authorizationServerMetadataVerified": true,
+  "pkceS256Advertised": true,
+  "publicSchemaDiscoveryResponds": true,
+  "computerStatusWithoutCredential": 401,
+  "authenticatedToolsAvailableInThisChat": false,
+  "oldOriginGrantsNeedReauthorization": true,
+  "duplicateCreated": false,
+  "devBridgeChanged": false
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rotten Apple</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img src="icons/icon32.png" alt="" width="24" height="24"><h1>Rotten Apple</h1><a id="opts" href="options.html" target="_blank" class="small">Store settings</a></header>
+<p id="msg" class="msg hidden" role="status"></p>
+<form id="search" class="hidden"><input name="q" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off"><button class="btn">Search</button></form>
+<div id="results" aria-live="polite"></div>
+<p class="small muted foot" data-testid="age-note">This list shows apps for all ages. Apps rated 13+ or 18+ appear only when you are signed in to the store with a matching age group.</p>
+<p class="small muted foot">Install links open the Rotten Apple launcher, which asks you to confirm before anything is installed.</p>
+<p class="small muted foot" data-testid="help-links"><a id="terms" href="#" target="_blank" rel="noopener" class="hidden">Terms and Privacy</a> <a href="mailto:support@infected-nation.com">support@infected-nation.com</a> · <a href="https://discord.gg/8ESRPHcu2" target="_blank" rel="noopener noreferrer">Discord</a></p>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

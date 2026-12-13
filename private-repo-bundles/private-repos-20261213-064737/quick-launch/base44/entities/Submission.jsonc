@@ -1,0 +1,99 @@
+{
+  "name": "Submission",
+  "type": "object",
+  "properties": {
+    "app": {
+      "type": "string",
+      "description": "Reference to the App entity"
+    },
+    "platform": {
+      "type": "string",
+      "description": "Store platform identifier (built-in or custom store key)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "listing": {
+      "type": "object"
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_mode": {
+      "type": "string",
+      "enum": [
+        "project",
+        "build_version"
+      ]
+    },
+    "project_path": {
+      "type": "string"
+    },
+    "build_version": {
+      "type": "string"
+    },
+    "build_file_uri": {
+      "type": "string"
+    },
+    "build_file_name": {
+      "type": "string"
+    },
+    "build_ready": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "app",
+    "platform"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

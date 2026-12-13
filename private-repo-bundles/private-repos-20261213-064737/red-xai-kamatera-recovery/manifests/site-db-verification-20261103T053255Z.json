@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "verifiedUtc": "2026-11-03T05:38:07.5692152Z",
+  "scope": "native website DB data only; excludes full server and original accounts",
+  "exportMethod": "existing owner-authenticated HTTPS backup endpoint; no new endpoint, port, credential or SSH access",
+  "sourceUiRevision": "d9da1a371dffbbdab2d79f8dceb3eb7a191f8592",
+  "nativeBackupBytes": 1034,
+  "nativeBackupSha256": "b74abfe22cbb6bca0b3f28f9fe12f4d85e28bb4e2b8cfa264ea4e67a125b3408",
+  "encryptedArchive": "site-db-20261103T053255Z.age",
+  "encryptedArchiveSha256": "4db497c0e57cb72e6b52c7c375a75e98d83210ea776d6d864a66b5e21bf29a40",
+  "recipientSha256": "ef920d04b29fee0aef0b6b40cac5fbc588d13c0fe250bd305bb205c2f2b92367",
+  "fullAgeAuthentication": "passed; full decrypt exit 0 and plaintext SHA256 matched",
+  "freshNativeCliRestore": "passed into new private Windows directory",
+  "nativeEngineOpen": {
+    "ok": true,
+    "liveDataOpened": false,
+    "restoredDatabasesOpened": 3,
+    "syntheticAccessRecordMatched": true
+  },
+  "verifierSha256": "f21907d12ab328b6f19d865baeb330dc484285f2a487e3be4bf2e772d7cf8d27",
+  "engineAndFormatsChanged": false,
+  "plaintextProtection": "owner and SYSTEM ACL; outside Git; encrypted before GitHub upload",
+  "fullServerCaptured": false,
+  "originalAccountDataCaptured": false,
+  "configurationAndTlsCaptured": false,
+  "masterKeyOrKeystorePassphraseCaptured": false,
+  "privateIdentityUploaded": false,
+  "offServerReleaseUpload": "pending"
+}

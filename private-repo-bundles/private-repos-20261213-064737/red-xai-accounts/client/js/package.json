@@ -1,0 +1,11 @@
+{
+  "name": "@red-xai/accounts",
+  "version": "1.1.0",
+  "description": "Red-XAI Accounts client (OIDC + PKCE, sign-up API)",
+  "type": "module",
+  "main": "redxai-accounts.mjs",
+  "exports": "./redxai-accounts.mjs",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": { "test": "node --test test/" }
+}

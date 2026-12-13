@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(rsx_sdk_cpp LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_executable(run_vectors run_vectors.cpp)
+target_include_directories(run_vectors PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../core/include)
+target_link_directories(run_vectors PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../core/build)
+target_link_libraries(run_vectors PRIVATE rsx)

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-11-03T05:51:02.4904313Z",
+  "db": {
+    "source": "8512e1704e589d24535e08082c3ab9f832d7655d",
+    "nativeIntegrationCi": 41584833836,
+    "nativeIntegrationResult": "success",
+    "fivePlatformCi": 41584833873,
+    "fivePlatformResult": "success",
+    "nodeUiTests": 47,
+    "localBrowserFixtures": "17 pages in both themes, account flows, conditional DOM text, toolbar1440/1026/390",
+    "liveOwnerKeyFreeEntry": "passed",
+    "liveNativeSyntheticRecord": "read via Data Explorer",
+    "liveTwoNormalUsers": "not-run",
+    "engineAndBoxQLChanged": false
+  },
+  "cli": {
+    "source": "5a116fd8c69beed82a694841692276c738d4689c",
+    "threeOsCi": 41584518734,
+    "threeOsResult": "success",
+    "localTests": 17,
+    "windowsPortableSha256": "04cb63a7d73b475aece001a7121716c0204628c2bd4efec70b553fd5f247be42",
+    "artifactStatus": "unsigned static-verified review build; unrun",
+    "stableReleaseChanged": false,
+    "windowsCoreLifecycle": {
+      "result": "passed-in-guarded-disposable-fixture",
+      "receiptHashes": 14,
+      "modifiedAndExtraFiles": "preserved-and-removal-refused",
+      "cleanUninstall": "passed",
+      "configSentinel": "preserved",
+      "writeAndRemovalOperations": 89,
+      "allOperationsConfinedToFixture": true,
+      "realProfileChanged": false,
+      "pathOrRegistryChanged": false,
+      "guiExecuted": false,
+      "installedCliExecuted": false,
+      "networkUsed": false
+    }
+  },
+  "remaining": {
+    "originalAccountSource": "missing",
+    "normalOptionalMfa": "not-fixed",
+    "emailActivationRecovery": "not-fixed",
+    "fullHubHostRewrite": "source-only-not-deployed",
+    "cloudPcIntegration": "blocked-on-auth-resource-helpers",
+    "fullServerRecovery": "incomplete"
+  },
+  "historicalSupersededRecord": true,
+  "currentCheckpoint": "manifests/production-recovery-checkpoint-20261103.json",
+  "historicalArtifactWarning": "Old unsigned GUI hash records are not a current download/install acceptance; current public preview contains only selected manual toolkits and canonical CLI payload"
+}

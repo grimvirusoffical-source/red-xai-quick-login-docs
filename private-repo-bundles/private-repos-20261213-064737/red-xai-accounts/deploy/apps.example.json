@@ -1,0 +1,16 @@
+{
+  "_comment": "Example app registrations. Copy to apps.json, set real redirect URIs, and pass --apps apps.json. Entries are upserted at start (secrets are kept). Issue a confidential client's secret with: redxai-accounts app-secret <id>.",
+  "apps": [
+    {"id": "rotten-apple", "name": "Rotten Apple", "public": true, "firstParty": true, "minAge": 13,
+     "redirectUris": ["https://rotten-apple.example/oauth2/callback", "http://127.0.0.1/oauth2/callback"]},
+    {"id": "quicklaunch", "name": "QuickLaunch", "public": true, "firstParty": true, "minAge": 13,
+     "redirectUris": ["com.redxai.quicklaunch:/oauth2/callback", "http://127.0.0.1/oauth2/callback"]},
+    {"id": "redx", "name": "RedX", "public": true, "firstParty": true, "minAge": 13,
+     "redirectUris": ["https://redx.example/oauth2/callback", "http://127.0.0.1/oauth2/callback"]},
+    {"id": "gendragoon", "name": "Gendragoon", "public": true, "firstParty": true, "minAge": 13,
+     "redirectUris": ["http://127.0.0.1/oauth2/callback", "gendragoon://oauth2/callback",
+                      "https://EXTENSION-ID.chromiumapp.org/oauth2", "https://EXTENSION-UUID.extensions.allizom.org/oauth2"],
+     "tosVersion": "gendragoon-tos-2026-10-19", "tosTitle": "Gendragoon Terms of Service", "tosFile": "/path/to/GENDRAGOON_TOS.md"},
+    {"id": "gendragoon-backend", "name": "Gendragoon backend", "public": false, "firstParty": true, "minAge": 13, "redirectUris": []}
+  ]
+}

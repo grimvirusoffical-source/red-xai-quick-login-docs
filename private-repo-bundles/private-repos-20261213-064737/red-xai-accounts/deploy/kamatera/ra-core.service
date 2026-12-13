@@ -1,0 +1,43 @@
+[Unit]
+Description=Rotten Apple store API (ra-core) https://api.rottenapplestore.org
+After=network-online.target redxd.service
+Wants=network-online.target
+Requires=redxd.service
+
+[Service]
+Type=simple
+User=racore
+Group=racore
+# Root-owned 0600 env file: RA_REDX_KEY, SUPPORT_EMAIL_PASSWORD, STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PORTAL_CONFIG (live billing ON).
+EnvironmentFile=/etc/ra-core/ra-core.env
+# Root-owned 0600 key files in /etc/ra-core are copied (as root, "+") into a 0700 tmpfs runtime dir owned by
+# racore at each start, mode 0600 (ra-core refuses group/other-readable key files, so LoadCredential's 0440 won't do).
+RuntimeDirectory=ra-core
+RuntimeDirectoryMode=0700
+ExecStartPre=+/usr/bin/install -m 600 -o racore -g racore /etc/ra-core/secrets.json /etc/ra-core/store.key /run/ra-core/
+ExecStart=/opt/redxai/bin/ra-core serve --production --stripe --stripe-live --ui \
+  --secrets /run/ra-core/secrets.json --store-key /run/ra-core/store.key \
+  --redx-url http://127.0.0.1:7777 --redx-db ra \
+  --listen 127.0.0.1:8443 --client-ip-header X-Forwarded-For \
+  --public-url https://api.rottenapplestore.org --api-url https://api.rottenapplestore.org \
+  --staging /var/lib/ra-core/staging --notify-outbox /var/lib/ra-core/outbox \
+  --smtp-host smtp.gmail.com --smtp-log /var/lib/ra-core/smtp.log
+WorkingDirectory=/var/lib/ra-core
+StateDirectory=ra-core
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

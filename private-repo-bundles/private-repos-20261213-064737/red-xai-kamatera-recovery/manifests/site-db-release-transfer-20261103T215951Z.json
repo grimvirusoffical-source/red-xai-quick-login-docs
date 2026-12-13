@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "verifiedUtc": "2026-11-03T22:09:55.339552+00:00",
+  "repository": "grimvirusoffical-source/red-xai-kamatera-recovery",
+  "releaseTag": "website-db-20261103T215951Z",
+  "draftReleaseId": "RE_kwDOVg3W-M4Z0zB2",
+  "draftReleaseUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/untagged-e6fe67b41a1d95325d53",
+  "releaseUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/website-db-20261103T215951Z",
+  "draftDownloadCheckedBeforePublication": true,
+  "assets": [
+    {
+      "name": "site-db-20261103T215951Z.age",
+      "bytes": 1628,
+      "sha256": "4ad11f5be69132d39f2fd868b4536d6fdc47d43ac3d2d9b818b59b8822227c9f",
+      "assetApiUrl": "https://api.github.com/repos/grimvirusoffical-source/red-xai-kamatera-recovery/releases/assets/707267898",
+      "freshDownloadSha256Matched": true,
+      "freshDownloadSizeMatched": true,
+      "publishedAssetUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/download/website-db-20261103T215951Z/site-db-20261103T215951Z.age"
+    },
+    {
+      "name": "site-db-verification-20261103T215951Z.json",
+      "bytes": 2365,
+      "sha256": "7c999dbe089f8d6a88ed8acc7e8155b90c94b407072ce956263482831a4107ee",
+      "assetApiUrl": "https://api.github.com/repos/grimvirusoffical-source/red-xai-kamatera-recovery/releases/assets/707267899",
+      "freshDownloadSha256Matched": true,
+      "freshDownloadSizeMatched": true,
+      "publishedAssetUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/download/website-db-20261103T215951Z/site-db-verification-20261103T215951Z.json"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 204,
+      "sha256": "7da2cae1a36221dd9c4860bb8d775e50a77f04cafe1fc4d68bab9ab8b1dfe95a",
+      "assetApiUrl": "https://api.github.com/repos/grimvirusoffical-source/red-xai-kamatera-recovery/releases/assets/707267903",
+      "freshDownloadSha256Matched": true,
+      "freshDownloadSizeMatched": true,
+      "publishedAssetUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/download/website-db-20261103T215951Z/SHA256SUMS"
+    }
+  ],
+  "privateIdentityUploaded": false,
+  "plaintextUploaded": false,
+  "originalFullAgeAuthentication": "passed in local native-restore receipt; downloaded ciphertext byte-identical",
+  "published": true,
+  "fullServerCaptured": false,
+  "originalAccountDataCaptured": false,
+  "laterCmsPostsAndSupportCaptured": false,
+  "publishedUtc": "2026-11-03T22:10:16Z",
+  "publicationReadbackVerifiedUtc": "2026-11-03T22:11:00.793276+00:00",
+  "repositoryPrivateVerified": true,
+  "repositoryId": 1443747576,
+  "repositoryPrivacyRecheckedAfterPublication": true,
+  "downloadDirectoryProtection": "new private Windows directory; owner/SYSTEM-only ACL verified for four entries",
+  "websiteSourceCapturePerformed": false,
+  "serverOrBrowserAccess": false
+}

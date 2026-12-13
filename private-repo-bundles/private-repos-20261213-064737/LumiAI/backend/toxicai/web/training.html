@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training — Lumi AI</title>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/vtuber/reviews.css">
+<style>
+main.tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;padding:8px 24px 24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px}
+.card h2{margin:0 0 6px;font-size:16px}.lbl{font-size:12.5px;color:var(--muted);margin:10px 0 3px;display:flex;justify-content:space-between}
+.bar{height:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}.bar.ms i{background:#7ee2a8}
+.chk{font-size:13px;margin:2px 0}.chk.ok{color:#7ee2a8}.chk.no{color:var(--muted)}
+svg.trend{width:100%;height:60px;background:var(--bg);border:1px solid var(--border);border-radius:6px}
+.note{font-size:12.5px;color:#ffcf66}
+#cloud{margin:12px 24px 0}.cl-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;border:1px solid var(--border);color:var(--text)}.btn:disabled{opacity:.5;cursor:default}
+.bar.run i{background:linear-gradient(90deg,var(--accent),#ff7ad9)}.bar.ok i{background:#7ee2a8}
+table.ev{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}table.ev td,table.ev th{border-bottom:1px solid var(--border);padding:3px 6px;text-align:left}
+.log{font:11.5px ui-monospace,monospace;color:var(--muted);white-space:pre-wrap;max-height:110px;overflow:auto;margin-top:6px}
+</style></head><body>
+<header style="padding:16px 24px 0"><h1 style="margin:0">Training progress</h1>
+<p class="hint">Real numbers from Lumi's datasets, runs and evals. Refreshes every 10 s (cloud run every 5 s).</p><div id="pk" class="note"></div></header>
+<section class="card" id="cloud"><h2>Train in cloud · LumiChat-v2 (Qwen3-8B)</h2><div class="hint">loading…</div></section>
+<main class="tr" id="grid"></main>
+<script src="/ui/vtuber/nav.js?v20261015b"></script>
+<script>
+const esc = x => String(x ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const bar = (v, t, cls = "") => `<div class="bar ${cls}"><i style="width:${t ? Math.min(100, 100 * v / t).toFixed(1) : 0}%"></i></div>`;
+const fmtS = s => s == null ? "–" : s > 3600 ? (s / 3600).toFixed(1) + " h" : s > 60 ? Math.round(s / 60) + " min" : s + " s";
+function trend(t) {
+  const pts = t.filter(x => x.score != null); if (pts.length < 1) return `<div class="hint">No eval scores yet (no trained versions).</div>`;
+  const ys = pts.map(p => p.score), lo = Math.min(...ys), hi = Math.max(...ys), n = pts.length;
+  const xy = pts.map((p, i) => `${n > 1 ? 10 + i * 280 / (n - 1) : 150},${hi > lo ? 50 - 40 * (p.score - lo) / (hi - lo) : 30}`).join(" ");
+  return `<svg class="trend" viewBox="0 0 300 60"><polyline fill="none" stroke="#b48cff" stroke-width="2" points="${xy}"/></svg><div class="hint">${pts.map(p => esc(p.name) + ": " + (+p.score).toFixed(3)).join(" · ")}</div>`;
+}
+async function load() {
+  const d = await (await fetch("/api/lumi/training/overview")).json();
+  document.getElementById("pk").textContent = d.cloud_packages_waiting.length ? `${d.cloud_packages_waiting.length} cloud training package(s) were exported but never run (no NVIDIA GPU here).` : "";
+  document.getElementById("grid").innerHTML = d.models.map(m => {
+    if (m.missing) return `<section class="card"><h2>${esc(m.family)}</h2><div class="note">${esc(m.note)}</div></section>`;
+    const r = m.current_run, ds = m.dataset, ms = m.milestone;
+    return `<section class="card"><h2>${esc(m.family)}</h2>
+      <div class="hint">Trains: ${esc(m.plan)} (${esc(m.plan_reason)}) · versions: ${m.versions}</div>
+      <div class="lbl"><span>Current run</span><span>${r ? (r.waiting ? "paused: " + esc(r.waiting) : r.total_steps ? `step ${r.step}/${r.total_steps}${r.epoch != null ? " · epoch " + r.epoch : ""} · ETA ${fmtS(r.eta_seconds)}` : "preparing (loading base model)") : "idle"}</span></div>${bar(r ? r.step : 0, r ? r.total_steps : 1)}
+      <div class="lbl"><span>Dataset (${esc(ds.unit)})</span><span>${ds.have} / ${ds.target}</span></div>${bar(ds.have, ds.target)}
+      <div class="lbl"><span>Eval trend</span><span>${m.family === "LumiChat" ? "perplexity, lower = better" : "score, higher = better"}</span></div>${trend(m.trend)}
+      <div class="lbl"><span>To first standalone version</span><span>${ms.done}/${ms.of} criteria</span></div>${bar(ms.done, ms.of, "ms")}
+      ${ms.checks.map(c => `<div class="chk ${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${esc(c.label)}${c.value != null ? ` (${c.value}/${c.target})` : ""}</div>`).join("")}
+      <div class="hint" style="margin-top:6px">Last run: ${m.last_run ? esc(m.last_run.status) + " " + new Date(m.last_run.created * 1000).toLocaleString() + (m.last_run.error ? " – " + esc(m.last_run.error) : "") : "never"}</div>
+    </section>`; }).join("");
+}
+const money = x => x == null ? "–" : "$" + (+x).toFixed(2);
+async function cloudAct(path, body) {
+  const b = document.querySelectorAll("#cloud button"); b.forEach(x => x.disabled = true);
+  try { const r = await fetch("/api/lumi/cloud/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+        if (!r.ok) alert((await r.json()).detail || r.statusText); } finally { loadCloud(); }
+}
+async function loadCloud() {
+  let c; try { c = await (await fetch("/api/lumi/cloud/status")).json(); } catch (e) { return; }
+  const e = c.estimate || {}, k = c.cost || {}, el = document.getElementById("cloud");
+  const stBars = (c.stages || []).map(s => `<div class="lbl"><span>${esc(s.label)}</span><span>${s.pct >= 100 ? "done" : esc(s.detail) || (s.pct ? s.pct + "%" : "–")}</span></div>${bar(s.pct, 100, s.pct >= 100 ? "ok" : "run")}`).join("");
+  const ev = c.eval ? `<table class="ev"><tr><th>model</th><th>held-out ppl ↓</th><th>tool-call exact ↑</th><th>tool name ↑</th><th>identity ↑</th></tr>${Object.entries(c.eval).map(([m, v]) => `<tr><td>${esc(m)}</td><td>${v.perplexity ?? "–"}</td><td>${v.tool_exact_acc}</td><td>${v.tool_name_acc}</td><td>${esc(v.identity_pass)}</td></tr>`).join("")}</table>` : "";
+  const dec = c.decision ? `<div class="chk ${c.decision.promote ? "ok" : "no"}">${c.decision.promote ? "✓ promoted" : "○ not promoted"}: ${esc(c.decision.reason)}${c.installed ? " → " + esc(c.installed) + " is Lumi's brain" : ""}</div>` : "";
+  el.innerHTML = `<div class="cl-top"><h2 style="margin:0">Train in cloud · LumiChat-v2 (Qwen3-8B)</h2><span>
+    ${c.active ? `<button class="btn sec" onclick="if(confirm('Cancel the cloud run? Tokens already trained are still billed.'))cloudAct('cancel')">Cancel</button>`
+               : `<button class="btn" ${e.error ? "disabled" : ""} onclick="if(confirm('Start a cloud run? Estimated ${money(e.total_usd)} (cap ${money(e.max_usd)}).'))cloudAct('train')">Train in cloud</button>`}
+    ${c.can_install ? `<button class="btn sec" onclick="cloudAct('install')">Install again</button>` : ""}</span></div>
+    <div class="hint">Vertex AI tuning of Qwen3-8B on Lumi's stream data + open-licensed instruct / reasoning / tool-calling data (private-only rows never leave the Mac), then a CPU VM exports a Q4_K_M GGUF and evals it against base Qwen3-8B, Qwen2.5-7B and the current LumiChat. Promoted only if better. Hard cap ${c.hard_cap_hours || 4} h per stage.</div>
+    <div class="lbl"><span>${c.run ? "Run " + esc(c.run) + " · " + esc(c.stage) : "No cloud run yet"}</span><span>${e.tokens ? (e.tokens / 1e6).toFixed(2) + "M tokens · est " + money(e.total_usd) : esc(e.error || "")}</span></div>
+    ${stBars}
+    ${k.estimate_usd != null ? `<div class="hint" style="margin-top:6px">Cost: estimated ${money(k.estimate_usd)} · so far ≈ ${money(k.so_far_usd)} (tuning ${money(k.tune_usd)}, VM ${money(k.vm_usd)} / ${k.vm_hours} h) — ${esc(k.note)}</div>` : ""}
+    ${c.error ? `<div class="note">${esc(c.error)}</div>` : ""}${c.net_error ? `<div class="hint">retrying: ${esc(c.net_error)}</div>` : ""}
+    ${ev}${dec}${(c.log || []).length ? `<div class="log">${c.log.map(esc).join("\n")}</div>` : ""}`;
+}
+load(); setInterval(load, 10000); loadCloud(); setInterval(loadCloud, 5000);
+</script></body></html>

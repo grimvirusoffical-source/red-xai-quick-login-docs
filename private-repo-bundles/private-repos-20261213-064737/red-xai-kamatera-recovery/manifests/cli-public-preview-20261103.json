@@ -1,0 +1,118 @@
+{
+  "checkedUtc": "2026-11-04T02:10:39.363056+00:00",
+  "repository": "grimvirusoffical-source/RedXDexAiBridge",
+  "repositoryPrivate": false,
+  "releaseId": 433433009,
+  "tag": "redxai-cli-v0.4.0-candidate.1",
+  "draftUrl": "https://github.com/grimvirusoffical-source/RedXDexAiBridge/releases/tag/untagged-d214f05d0e3ba2eeee12",
+  "expectedPublicUrl": "https://github.com/grimvirusoffical-source/RedXDexAiBridge/releases/tag/redxai-cli-v0.4.0-candidate.1",
+  "draft": false,
+  "prerelease": true,
+  "target": "9b2cb61c920d89bed845d460bb2d5aaddb6d11c7",
+  "published": true,
+  "latestUnchanged": {
+    "id": 433268453,
+    "tag_name": "v0.10.20"
+  },
+  "bodyFile": "outputs/cli-public-preview-draft-notes-20261103.txt",
+  "bodyMatchesUploaded": true,
+  "assets": [
+    {
+      "name": "manual-build-manifest.json",
+      "bytes": 1083,
+      "sha256": "ff1559a9c7abc02b20e3464676ae043b67b86c330da5ba4db8895ceda008402b",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "manual-build-verification.json",
+      "bytes": 1614,
+      "sha256": "2ebca6dd89484b2f0644981a0a6d7e548e41e34793771730b3f97e71cd8530e3",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "Red-XAI-CLI-0.4.0-candidate-linux-manual.tar.gz",
+      "bytes": 25337,
+      "sha256": "69c6c0ba707fc177ca74b7f941c5327dd1caff564e004ef5858c3cea9827fefa",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "Red-XAI-CLI-0.4.0-candidate-macos-manual.tar.gz",
+      "bytes": 25331,
+      "sha256": "1621056a116911cf087bca5a183723cb5aaf3983baa2b4c48ed683a6c662af9c",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "Red-XAI-CLI-0.4.0-candidate-windows-manual.zip",
+      "bytes": 41963,
+      "sha256": "772e5e8c94e2d2e533d206535dac71886bb717c8821cf041662d1d8f86e507e8",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "redxai-cli-0.4.0.tgz",
+      "bytes": 13830,
+      "sha256": "70cde7eba2a66ed41333f9d611e10da0fcdbd83951dd464e9c3d8a479b6ad88b",
+      "freshDownloadMatched": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 521,
+      "sha256": "e31686f45649df167dc48cf2cd4c1c1b20d240748df5ba4671753ac8de92fa7a",
+      "freshDownloadMatched": true
+    }
+  ],
+  "artifactCount": 7,
+  "extraLocalProofUploaded": false,
+  "sourceRepositoryRemainsPrivate": true,
+  "sourceOrStableReleaseChanged": false,
+  "guiOrCliOrInstallerExecuted": false,
+  "realProfileOrPathChanged": false,
+  "guiIncluded": false,
+  "nativeDeviceAcceptance": false,
+  "proposedPublicationCommand": "& 'C:/Program Files/GitHub CLI/gh.exe' release edit redxai-cli-v0.4.0-candidate.1 --repo grimvirusoffical-source/RedXDexAiBridge --draft=false --prerelease --latest=false",
+  "beforePublication": "Recheck exact draft ID/target/body/seven hashes and latest stable, then explicitly authorize publication; do not create another release.",
+  "url": "https://github.com/grimvirusoffical-source/RedXDexAiBridge/releases/tag/redxai-cli-v0.4.0-candidate.1",
+  "anonymousDownloads": [
+    {
+      "name": "manual-build-manifest.json",
+      "bytes": 1083,
+      "sha256": "ff1559a9c7abc02b20e3464676ae043b67b86c330da5ba4db8895ceda008402b",
+      "anonymousDownloadVerified": true
+    },
+    {
+      "name": "manual-build-verification.json",
+      "bytes": 1614,
+      "sha256": "2ebca6dd89484b2f0644981a0a6d7e548e41e34793771730b3f97e71cd8530e3",
+      "anonymousDownloadVerified": true
+    },
+    {
+      "name": "Red-XAI-CLI-0.4.0-candidate-linux-manual.tar.gz",
+      "bytes": 25337,
+      "sha256": "69c6c0ba707fc177ca74b7f941c5327dd1caff564e004ef5858c3cea9827fefa",
+      "anonymousDownloadVerified": true
+    },
+    {
+      "name": "Red-XAI-CLI-0.4.0-candidate-macos-manual.tar.gz",
+      "bytes": 25331,
+      "sha256": "1621056a116911cf087bca5a183723cb5aaf3983baa2b4c48ed683a6c662af9c",
+      "anonymousDownloadVerified": true
+    },
+    {
+      "name": "Red-XAI-CLI-0.4.0-candidate-windows-manual.zip",
+      "bytes": 41963,
+      "sha256": "772e5e8c94e2d2e533d206535dac71886bb717c8821cf041662d1d8f86e507e8",
+      "anonymousDownloadVerified": true
+    },
+    {
+      "name": "redxai-cli-0.4.0.tgz",
+      "bytes": 13830,
+      "sha256": "70cde7eba2a66ed41333f9d611e10da0fcdbd83951dd464e9c3d8a479b6ad88b",
+      "anonymousDownloadVerified": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 521,
+      "sha256": "e31686f45649df167dc48cf2cd4c1c1b20d240748df5ba4671753ac8de92fa7a",
+      "anonymousDownloadVerified": true
+    }
+  ]
+}

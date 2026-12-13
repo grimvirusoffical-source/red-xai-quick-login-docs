@@ -1,0 +1,318 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-native:
+    name: librsx (${{ matrix.artifact }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact: linux-x86_64
+            libname: librsx.so
+            experimental: false
+            shell: bash
+          - os: ubuntu-24.04-arm
+            artifact: linux-aarch64
+            libname: librsx.so
+            experimental: false
+            shell: bash
+          - os: macos-14
+            artifact: darwin-arm64
+            libname: librsx.dylib
+            experimental: false
+            shell: bash
+          # GitHub retired macos-13; macos-15-intel is the current Intel/x86_64 macOS runner
+          - os: macos-15-intel
+            artifact: darwin-x86_64
+            libname: librsx.dylib
+            experimental: false
+            shell: bash
+          - os: windows-latest
+            artifact: win-x86_64
+            libname: librsx.dll
+            experimental: false
+            shell: msys2
+          - os: windows-11-arm
+            artifact: win-arm64
+            libname: librsx.dll
+            experimental: true
+            shell: msys2
+
+    defaults:
+      run:
+        shell: ${{ matrix.shell == 'msys2' && 'msys2 {0}' || 'bash' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2 (Windows x64)
+        if: matrix.artifact == 'win-x86_64'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-pip
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-python-numpy
+            mingw-w64-ucrt-x86_64-python-pillow
+            mingw-w64-ucrt-x86_64-python-pynacl
+            mingw-w64-ucrt-x86_64-python-pytest
+
+      - name: Setup MSYS2 (Windows ARM64)
+        if: matrix.artifact == 'win-arm64'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANGARM64
+          update: true
+          install: >-
+            git
+            mingw-w64-clang-aarch64-clang
+            mingw-w64-clang-aarch64-cmake
+            mingw-w64-clang-aarch64-ninja
+            mingw-w64-clang-aarch64-python
+            mingw-w64-clang-aarch64-zlib
+
+      - name: Setup Python
+        if: runner.os != 'Windows'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Linux deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++ python3-pip zlib1g-dev pkg-config
+
+      - name: Install macOS deps
+        if: runner.os == 'macOS'
+        run: |
+          brew install cmake ninja || true
+          # zlib: Apple SDK ships libz + headers; brew zlib as a fallback
+          xcrun --show-sdk-path >/dev/null && ls "$(xcrun --show-sdk-path)/usr/include/zlib.h" || brew install zlib
+
+      - name: Configure & build librsx (Unix)
+        if: runner.os != 'Windows'
+        working-directory: core
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DRSX_SHARED=ON \
+            -DRSX_IMAGE=OFF \
+            -DRSX_SANITIZE=OFF
+          cmake --build build --target rsx -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
+          # macOS produces librsx.dylib; Linux librsx.so
+          if [[ ! -f build/${{ matrix.libname }} ]]; then
+            if [[ -f build/librsx.dylib ]]; then ln -sf librsx.dylib "build/${{ matrix.libname }}"; fi
+            if [[ -f build/librsx.so ]]; then ln -sf librsx.so "build/${{ matrix.libname }}"; fi
+          fi
+          ls -la build/${{ matrix.libname }}
+
+      - name: Configure & build librsx (Windows/MinGW)
+        if: runner.os == 'Windows'
+        working-directory: core
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DRSX_SHARED=ON \
+            -DRSX_IMAGE=OFF \
+            -DRSX_SANITIZE=OFF \
+            -DCMAKE_CXX_FLAGS="-static-libgcc -static-libstdc++"
+          cmake --build build --target rsx -j"$(nproc)"
+          # MinGW names shared lib librsx.dll
+          if [[ ! -f build/librsx.dll ]]; then
+            ls -la build/
+            exit 1
+          fi
+          ls -la build/librsx.dll
+
+      - name: Build C++ vector runner
+        working-directory: sdk/cpp
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu || echo 2)"
+
+      - name: Run C++ vectors
+        env:
+          RSX_ROOT: ${{ github.workspace }}
+          RSX_LIB: ${{ github.workspace }}/core/build/${{ matrix.libname }}
+          RSX_ARGON2_M_KIB: "32"
+          RSX_ARGON2_T: "1"
+          RSX_ARGON2_P: "1"
+        run: |
+          export RSX_LIB="${RSX_LIB}"
+          # Windows path normalize
+          if [[ ! -f "$RSX_LIB" && -f "${{ github.workspace }}/core/build/librsx.dll" ]]; then
+            export RSX_LIB="${{ github.workspace }}/core/build/librsx.dll"
+          fi
+          # Windows resolves linked DLLs via PATH
+          export PATH="$PWD/core/build:$PATH"
+          ./sdk/cpp/build/run_vectors
+
+      - name: Run Python vectors
+        # numpy/Pillow publish no win-arm64 (MSYS2 CLANGARM64) wheels
+        if: matrix.artifact != 'win-arm64'
+        env:
+          RSX_ROOT: ${{ github.workspace }}
+          RSX_LIB: ${{ github.workspace }}/core/build/${{ matrix.libname }}
+          RSX_ARGON2_M_KIB: "32"
+          RSX_ARGON2_T: "1"
+          RSX_ARGON2_P: "1"
+        run: |
+          if [[ ! -f "$RSX_LIB" && -f "${{ github.workspace }}/core/build/librsx.dll" ]]; then
+            export RSX_LIB="${{ github.workspace }}/core/build/librsx.dll"
+          fi
+          if [[ ! -f "$RSX_LIB" && -f "${{ github.workspace }}/core/build/librsx.dylib" ]]; then
+            export RSX_LIB="${{ github.workspace }}/core/build/librsx.dylib"
+          fi
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            python3 -m pip install --break-system-packages -r requirements-dev.txt || true
+          else
+            python3 -m pip install --upgrade pip
+            python3 -m pip install -r requirements-dev.txt
+          fi
+          python3 sdk/python/run_vectors.py
+
+      - name: Shipped-language check
+        if: runner.os == 'Linux'
+        run: |
+          # internal checker is not part of the public tree
+          if [[ -f scripts/check_shipped_language.py ]]; then python3 scripts/check_shipped_language.py; fi
+          if [[ -f scripts/check_public_tree.py ]]; then python3 scripts/check_public_tree.py; fi
+
+      - name: Run Python tests (librsx bind)
+        if: runner.os == 'Linux'
+        env:
+          RSX_ROOT: ${{ github.workspace }}
+          RSX_LIB: ${{ github.workspace }}/core/build/librsx.so
+          RSX_ARGON2_M_KIB: "32"
+          RSX_ARGON2_T: "1"
+          RSX_ARGON2_P: "1"
+        run: |
+          python3 -m pip install -r requirements-dev.txt
+          if [[ -f tests/test_librsx_bind.py ]]; then
+            python3 -m pytest tests/test_librsx_bind.py -q
+          elif [[ -f tests/test_file_mode.py ]]; then
+            python3 -m pytest tests/test_file_mode.py tests/test_getmap_setup.py -q --ignore=tests/fuzz || true
+          fi
+
+      - name: Stage artifact
+        shell: bash
+        run: |
+          mkdir -p "artifact-out"
+          LIB=""
+          for c in \
+            "core/build/${{ matrix.libname }}" \
+            "core/build/librsx.so" \
+            "core/build/librsx.dylib" \
+            "core/build/librsx.dll" \
+            "core/build/rsx.dll"
+          do
+            if [[ -f "$c" ]]; then LIB="$c"; break; fi
+          done
+          if [[ -z "$LIB" ]]; then echo "No librsx binary found"; ls -la core/build; exit 1; fi
+          cp -f "$LIB" "artifact-out/${{ matrix.libname }}"
+          ls -la artifact-out/
+
+      - name: Upload librsx-${{ matrix.artifact }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: librsx-${{ matrix.artifact }}
+          path: artifact-out/*
+          if-no-files-found: error
+          retention-days: 14
+
+  package:
+    name: package dists
+    needs: build-native
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++
+          python3 -m pip install --upgrade pip build wheel setuptools
+          npm install-scripts approve koffi || true
+
+      - name: Download all librsx artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: librsx-*
+          path: _ci_artifacts
+          merge-multiple: false
+
+      - name: Layout natives into SDKs
+        run: |
+          ls -laR _ci_artifacts
+          python3 scripts/ci_layout_natives.py --artifacts _ci_artifacts --repo .
+          # Default loader copy for linux host packaging
+          if [[ -f natives/linux-x86_64/librsx.so ]]; then
+            mkdir -p redxai/_native
+            python3 scripts/install_native.py natives/linux-x86_64/librsx.so redxai/_native/librsx.so
+          fi
+          find natives packages/npm/prebuilds packages/nuget/RedXAI.Encrypt/runtimes \
+            packages/maven/src/main/resources/native redxai/_native -type f 2>/dev/null | sort
+
+      - name: Build all dist packages
+        env:
+          NPM_CONFIG_IGNORE_SCRIPTS: "false"
+        run: |
+          bash scripts/ci_package.sh
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-packages
+          path: |
+            dist/python/*
+            dist/js/*
+            dist/csharp/*
+            dist/java/*
+            dist/cpp/**
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LumiAI - setting up</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<style>
+body{margin:0;background:radial-gradient(900px 500px at 70% -10%,#0f2a0f,transparent 60%),#050805;color:#d8f5d0;font:14px "Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}
+.box{width:min(720px,90vw)}h1{letter-spacing:6px;margin:0 0 4px}h1 b{color:#39ff14;text-shadow:0 0 14px #39ff14}
+.bar{height:16px;border:1px solid #1c3a1c;border-radius:9px;overflow:hidden;background:#020402;margin:18px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fbf00,#39ff14);box-shadow:0 0 14px #39ff14;transition:width .5s}
+.m{color:#7a9a7a;font-size:12px}#log{height:180px;overflow:auto;background:#020402;border:1px solid #1c3a1c;border-radius:8px;padding:8px;font:11px Consolas,monospace;color:#7a9a7a;white-space:pre-wrap;margin-top:14px}
+button{background:#0f1f0f;color:#d8f5d0;border:1px solid #1c3a1c;border-radius:8px;padding:8px 14px;margin:10px 6px 0 0;cursor:pointer}.err{color:#ff4d6d}
+</style></head><body><div class="box">
+<h1>LUMI<b>AI</b></h1><div class="m">First launch: installing the private AI runtime (one time, several GB). Later launches start in seconds.</div>
+<div class="bar"><i id="bar"></i></div>
+<div id="step">Preparing…</div><div class="m" id="detail"></div><div class="m" id="gpu"></div>
+<div id="err" class="err"></div>
+<div id="log"></div>
+<button id="logs">Open log folder</button><button id="retry" hidden>Retry</button>
+</div><script src="bootstrap.js"></script></body></html>

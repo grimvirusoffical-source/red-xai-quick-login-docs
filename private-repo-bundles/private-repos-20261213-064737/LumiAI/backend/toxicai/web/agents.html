@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agents — Lumi AI</title>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/vtuber/reviews.css">
+<style>
+main.ag{display:grid;grid-template-columns:minmax(320px,380px) 1fr;gap:16px;padding:8px 24px 24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:16px}.hint{font-size:12.5px;color:var(--muted)}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 3px}
+input[type=text],input[type=number],textarea,select{width:100%;background:var(--bg);color:inherit;border:1px solid var(--border);border-radius:8px;padding:8px;font:inherit;box-sizing:border-box}
+textarea{min-height:70px;resize:vertical}
+.tools{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px}
+.tools label{display:flex;gap:4px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:3px 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.row > *{flex:0 0 auto}.grow{flex:1}
+.agent{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:var(--bg);cursor:pointer}
+.agent:hover,.agent.on{border-color:var(--accent)}
+.agent .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.agent b{font-size:14px}.pill{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--border)}
+.pill.running{background:#7ee2a822;color:#7ee2a8;border-color:#7ee2a855}
+.pill.queued{background:#ffcf6622;color:#ffcf66;border-color:#ffcf6655}
+.pill.error,.pill.stopped{background:#ff7a9a22;color:#ff7a9a;border-color:#ff7a9a55}
+.pill.idle{color:var(--muted)}
+.log{font:12px/1.45 ui-monospace,Menlo,monospace;background:#0a0710;border:1px solid var(--border);border-radius:8px;padding:10px;max-height:420px;overflow:auto;white-space:pre-wrap}
+.log .t{color:#7ee2a8}.log .tool{color:#b48cff}.log .err{color:#ff7a9a}.log .ap{color:#ffcf66}
+.card.ap{border-color:#ffcf66}.card.ap h2{color:#ffcf66}
+.kill.on{background:#c0123c;border-color:#c0123c;color:#fff}
+.banner{padding:10px 14px;border-radius:10px;background:#2a1b10;border:1px solid #ffcf6655;color:#ffcf66;margin-bottom:12px;font-size:13px}
+/* 0.5.0 Socials / Outreach / Approvals. No fade-in anywhere: panels paint at full opacity on the first frame. */
+main.ag[hidden],.view[hidden],#paneLog[hidden],#paneSocials[hidden]{display:none}
+nav.subnav{display:flex;gap:6px;padding:10px 24px 0}
+nav.subnav button,.dtabs button{margin:0;opacity:1;visibility:visible;animation:none}
+nav.subnav button.on,.dtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#apcount:not(:empty){display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:#ffcf66;color:#1a1020;font-size:11px}
+.view{padding:8px 24px 24px;opacity:1;animation:none}
+.view .grid2,#view-outreach>.grid2{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:16px;align-items:start}
+.dtabs{display:flex;gap:6px;margin:10px 0 4px}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.site{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.site.on{border-color:var(--accent)}
+.site .row{margin-top:4px}.site .row button{padding:5px 9px;font-size:12px;margin:4px 4px 0 0}
+label.sw{display:flex;gap:6px;align-items:center}
+.ortable{width:100%;border-collapse:collapse;font-size:13px}
+.ortable th{text-align:left;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--border)}
+.ortable td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+.ortable a{color:var(--accent-2,#d6a8ff)}
+.ortable .acts button{padding:5px 9px;font-size:12px;margin:2px 4px 2px 0}
+.pill.music{background:#b48cff22;color:#b48cff;border-color:#b48cff55}
+.rules{font-size:12.5px;color:var(--muted);margin:6px 0 0 16px;padding:0}
+</style></head><body>
+<header style="padding:16px 24px 0">
+  <h1 style="margin:0">Lumi Agents <span class="hint">agents she creates &amp; runs on her local models</span></h1>
+  <p class="hint">Lumi can also create agents when you say «make an agent that…» in chat or Lumi Private. Risky actions ask you first.</p>
+</header>
+<nav class="subnav" id="viewtabs" aria-label="Agents sections">
+  <button type="button" data-view="agents" class="on">Agents</button>
+  <button type="button" data-view="outreach" id="tabOutreach">Outreach</button>
+  <button type="button" data-view="approvals" id="tabApprovals">Approvals<span id="apcount"></span></button>
+</nav>
+<main class="ag">
+<div>
+  <section class="card" id="killcard">
+    <div class="row"><h2 style="margin:0;flex:1">Controls</h2>
+      <button id="kill" class="kill">Kill switch — stop all</button></div>
+    <div class="row"><button id="switchLocal" type="button">Switch all agents to Lumi's model</button>
+      <a class="hint" href="/#settings" style="margin-left:8px">AI Providers &amp; keys →</a></div>
+    <div class="row"><label><input type="checkbox" id="pc"> PC control (mouse / keyboard / screenshots)</label></div>
+    <div class="row"><label><input type="checkbox" id="pauselive" checked> Pause agents while she's live</label></div>
+    <label class="f">Default model for new agents</label>
+    <select id="model"></select>
+    <div class="hint" id="stline" style="margin-top:8px">…</div>
+  </section>
+
+  <section class="card" id="approvals" hidden>
+    <h2>Needs your approval</h2>
+    <div id="aplist"></div>
+  </section>
+
+  <section class="card">
+    <h2>New agent</h2>
+    <label class="f">Name</label><input type="text" id="name" placeholder="Twitch trends">
+    <label class="f">Goal / what it should do</label><textarea id="goal" placeholder="Check what's trending on Twitch and summarize the top 5 games for me"></textarea>
+    <label class="f">Extra instructions (optional)</label><textarea id="instr" placeholder="Keep it short. Save the summary as trends.md in your workspace."></textarea>
+    <label class="f">Allowed tools</label><div class="tools" id="tools"></div>
+    <label class="f">Schedule</label>
+    <div class="row">
+      <select id="skind" style="flex:1">
+        <option value="once">Run once</option>
+        <option value="manual">Manual only</option>
+        <option value="interval">Every N minutes</option>
+        <option value="daily">Daily</option>
+        <option value="trigger">On a trigger</option>
+      </select>
+      <input type="number" id="every" min="1" value="60" title="minutes" style="width:90px" hidden>
+      <input type="text" id="at" value="09:00" style="width:90px" hidden>
+      <select id="trig" hidden><option value="private_message">Private message</option>
+        <option value="stream_start">Stream starts</option><option value="stream_end">Stream ends</option></select>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="primary" id="create">Create &amp; start</button></div>
+    <div class="hint" id="cmsg"></div>
+  </section>
+</div>
+
+<div>
+  <section class="card">
+    <div class="row"><h2 style="margin:0;flex:1">Your agents</h2><button id="refresh">Refresh</button></div>
+    <div id="alist"><div class="hint">Loading…</div></div>
+  </section>
+  <section class="card" id="detail" hidden>
+    <div class="row"><h2 style="margin:0;flex:1" id="dname">—</h2>
+      <button id="dstart">Start</button><button id="dstop">Stop</button><button id="ddel">Delete</button></div>
+    <div class="hint" id="dmeta"></div>
+    <div class="hint" id="dsum" style="margin:6px 0"></div>
+    <div class="dtabs" role="tablist">
+      <button type="button" data-dtab="log" id="dtabLog" class="on">Log</button>
+      <button type="button" data-dtab="socials" id="dtabSocials">Socials</button>
+    </div>
+    <div id="paneLog">
+      <label class="f">Live log</label>
+      <div class="log" id="dlog"></div>
+      <label class="f">Scratchpad</label>
+      <pre class="log" id="dscratch" style="max-height:160px"></pre>
+    </div>
+    <div id="paneSocials" hidden>
+      <p class="hint">This agent's own accounts. It signs up only on each site's normal page, in a private window that never
+        touches your accounts or browser profile. Logins go to the Keychain. Posts, DMs, going live and every account's first
+        post wait for you in Approvals.</p>
+      <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><label class="f">Display name</label><input type="text" id="spName"></div>
+        <div><label class="f">Handle</label><input type="text" id="spHandle" placeholder="lumi_agent"></div>
+      </div>
+      <label class="f">Bio <span class="hint">(always ends with “AI agent by GRIM-VIRUS”)</span></label>
+      <textarea id="spBio" maxlength="160"></textarea>
+      <label class="f">Avatar <span class="hint">(image file in the agent's workspace)</span></label>
+      <input type="text" id="spAvatar" placeholder="avatar.png">
+      <div class="row"><label class="sw"><input type="checkbox" id="spAuto"> Auto-approve posts and replies</label>
+        <span class="hint">off by default · never covers DMs, going live or a first post</span></div>
+      <label class="f">Sites</label>
+      <div class="sites" id="spSites"></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="spSave" type="button">Save socials</button>
+        <span class="hint" id="spMsg"></span></div>
+      <label class="f">Social activity</label>
+      <div class="log" id="spActivity" style="max-height:200px"></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="view" id="view-outreach" hidden>
+  <div class="grid2">
+    <div>
+      <section class="card">
+        <h2>Outreach settings</h2>
+        <label class="f">Invite link (your site)</label>
+        <input type="text" id="orInvite" placeholder="https://your-site.example/join">
+        <div class="row"><label class="sw"><input type="checkbox" id="orMusicians"> Include musicians</label></div>
+        <label class="f">Daily cap per account <span class="hint">(max 25)</span></label>
+        <input type="number" id="orCap" min="1" max="25" value="10">
+        <div class="row"><label class="sw"><input type="checkbox" id="orFollowups"> Allow one follow-up</label>
+          <span class="hint">off by default</span></div>
+        <div class="row"><button class="primary" id="orSave" type="button">Save outreach settings</button></div>
+        <ul class="rules">
+          <li>You approve each person, then the exact message.</li>
+          <li>One invite per person, ever, across every site.</li>
+          <li>No answer in 14 days, no, stop or a block = never contacted again.</li>
+          <li>Every message says it's from an AI agent and has an opt-out.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Find creators</h2>
+        <p class="hint">Searches public pages for creators who sell subscriptions (Patreon, OnlyFans, Twitch subs, X subs,
+          YouTube memberships, Ko-fi, Buy Me a Coffee). Public info only.</p>
+        <label class="f">Agent</label><select id="orAgent"></select>
+        <div class="row"><button id="orDiscover" type="button">Find creators</button></div>
+        <div class="hint" id="orMsg"></div>
+      </section>
+    </div>
+    <section class="card">
+      <div class="row" style="margin:0"><h2 style="margin:0;flex:1">Review list</h2><span class="hint" id="orStats"></span></div>
+      <div id="orDraft" class="card ap" hidden style="margin-top:10px">
+        <h2>Personal invite</h2>
+        <div class="hint" id="orDraftFor"></div>
+        <label class="f">Send from</label>
+        <select id="orPlatform"><option value="x">X</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option><option value="twitch">Twitch</option><option value="threads">Threads</option>
+          <option value="bluesky">Bluesky</option><option value="reddit">Reddit</option><option value="discord">Discord</option></select>
+        <label class="f">Message <span class="hint">(mention them; the AI disclosure, opt-out and invite link are added)</span></label>
+        <textarea id="orDraftText" style="min-height:110px"></textarea>
+        <div class="row"><button class="primary" id="orDraftSend" type="button">Send to Approvals</button>
+          <button id="orDraftCancel" type="button">Cancel</button></div>
+      </div>
+      <div id="orList" style="margin-top:8px"><div class="hint">Loading…</div></div>
+    </section>
+  </div>
+</section>
+
+<section class="view" id="view-approvals" hidden>
+  <section class="card">
+    <div class="row" style="margin:0"><h2 style="margin:0;flex:1">Approvals</h2><button id="saRefresh" type="button">Refresh</button></div>
+    <p class="hint">Posts, replies, DMs, going live, first posts, outreach invites and anything an agent needs you for.
+      You can edit the text before approving.</p>
+    <div id="saList"></div>
+    <label class="f">Recent</label>
+    <div class="log" id="saRecent" style="max-height:260px"></div>
+  </section>
+</section>
+<script src="/ui/vtuber/nav.js?v20261017a"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = x => String(x ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TOOLS = ["web_search","web_fetch","browser","files","shell","pc_screenshot","pc_mouse","pc_keyboard","generate_image","tts","notify_grim","spawn_agent","request_action","social"];
+const LABELS = {web_search:"Web search",web_fetch:"Fetch page",browser:"Browser",files:"Files (sandbox)",shell:"Shell",
+  pc_screenshot:"Screenshot",pc_mouse:"Mouse",pc_keyboard:"Keyboard",generate_image:"Image gen",tts:"TTS",
+  notify_grim:"Notify me",spawn_agent:"Spawn sub-agent",request_action:"Ask me to approve",social:"Socials (own accounts)"};
+let state = {agents:[], sel:null, tools:[]};
+
+$("#tools").innerHTML = TOOLS.map(t => `<label><input type="checkbox" value="${t}" ${["web_search","web_fetch","files","notify_grim"].includes(t)?"checked":""}> ${LABELS[t]||t}</label>`).join("");
+
+function schedFromForm() {
+  const k = $("#skind").value;
+  if (k === "interval") return {kind:"interval", every_sec: Math.max(60, (+$("#every").value||60)*60)};
+  if (k === "daily") return {kind:"daily", at: $("#at").value || "09:00"};
+  if (k === "trigger") return {kind:"trigger", event: $("#trig").value};
+  return {kind:k};
+}
+$("#skind").onchange = () => {
+  const k = $("#skind").value;
+  $("#every").hidden = k !== "interval";
+  $("#at").hidden = k !== "daily";
+  $("#trig").hidden = k !== "trigger";
+};
+
+async function api(path, opts) {
+  const r = await fetch(path, {cache:"no-store", headers: {"Content-Type":"application/json"}, ...opts});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+
+function renderList() {
+  const list = state.agents;
+  $("#alist").innerHTML = list.length ? list.map(a =>
+    `<div class="agent ${state.sel===a.id?"on":""}" data-id="${esc(a.id)}">
+      <div class="top"><b>${esc(a.name)}</b><span class="pill ${esc(a.status)}">${esc(a.status)}</span></div>
+      <div class="hint">${esc((a.goal||"").slice(0,110))}</div>
+      <div class="hint">${esc(a.status_detail||"")} · ${(a.tools||[]).length} tools · ${esc((a.schedule||{}).kind||"")}</div>
+    </div>`).join("") : `<div class="hint">No agents yet. Create one on the left, or tell Lumi «make an agent that…».</div>`;
+  $$(".agent").forEach(e => e.onclick = () => select(e.dataset.id));
+}
+
+function renderApprovals(pending) {
+  const box = $("#approvals"), list = $("#aplist");
+  if (!pending || !pending.length) { box.hidden = true; return; }
+  box.hidden = false;
+  list.innerHTML = pending.map(c => `<div class="card ap" style="margin:0 0 8px;padding:10px">
+    <div><b>${esc(c.kind_label)}</b> · agent «${esc(c.agent)}»</div>
+    <div>${esc(c.summary)}</div>
+    <pre class="hint" style="white-space:pre-wrap;max-height:80px;overflow:auto">${esc(c.detail||"")}</pre>
+    <div class="row"><button class="primary" data-ap="${c.id}" data-ok="1">Approve</button>
+      <button data-ap="${c.id}" data-ok="0">Deny</button>
+      <span class="hint">card ${esc(c.id)}</span></div></div>`).join("");
+  $$("[data-ap]").forEach(b => b.onclick = async () => {
+    await api(`/api/agents/approvals/${b.dataset.ap}`, {method:"POST", body: JSON.stringify({approve: b.dataset.ok==="1"})});
+    refresh();
+  });
+}
+
+function renderLog(logs) {
+  const el = $("#dlog");
+  el.innerHTML = (logs||[]).map(l => {
+    const t = new Date((l.t||0)*1000).toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});
+    if (l.type === "thought") return `<div><span class="t">${t}</span> 💭 ${esc(l.text)}</div>`;
+    if (l.type === "tool") return `<div><span class="t">${t}</span> <span class="tool">▸ ${esc(l.tool)}</span> ${esc(JSON.stringify(l.args||{}).slice(0,180))}</div>`;
+    if (l.type === "obs") return `<div><span class="t">${t}</span> ↳ ${esc((l.text||"").slice(0,300))}</div>`;
+    if (l.type === "approval") return `<div class="ap"><span class="t">${t}</span> ⚠️ needs approval: ${esc(l.summary)} (${esc(l.kind)})</div>`;
+    if (l.type === "approval_result") return `<div class="ap"><span class="t">${t}</span> approval ${esc(l.status)} by ${esc(l.by)}</div>`;
+    if (l.type === "finish") return `<div><span class="t">${t}</span> ✅ ${esc(l.summary)}</div>`;
+    if (l.type === "error") return `<div class="err"><span class="t">${t}</span> ✖ ${esc(l.error||l.text||"")}</div>`;
+    if (l.type === "status") return `<div class="hint"><span class="t">${t}</span> ${esc(l.text)}</div>`;
+    return `<div class="hint"><span class="t">${t}</span> ${esc(l.type)}</div>`;
+  }).join("") || `<div class="hint">No log yet.</div>`;
+  el.scrollTop = el.scrollHeight;
+}
+
+async function select(id) {
+  state.sel = id;
+  renderList();
+  const d = await api(`/api/agents/${id}`);
+  $("#detail").hidden = false;
+  $("#dname").textContent = d.agent.name;
+  $("#dmeta").textContent = `${d.agent.id} · model ${d.agent.model} · depth ${d.agent.depth||0}` +
+    (d.agent.parent ? ` · parent ${d.agent.parent}` : "") + ` · workspace ${d.workspace}`;
+  $("#dsum").textContent = d.agent.last_summary || d.agent.last_error || d.agent.status_detail || "";
+  renderLog(d.logs);
+  $("#dscratch").textContent = d.scratch || "(empty)";
+  if (!$("#paneSocials").hidden && window.LUMI_SOCIALS && window.LUMI_SOCIALS.loadedFor() !== id) {
+    window.LUMI_SOCIALS.loadSocials(id);
+  }
+}
+window.LUMI_SELECTED = () => state.sel;
+
+async function refresh() {
+  try {
+    const d = await api("/api/agents");
+    state.agents = d.agents || [];
+    const s = d.status || {};
+    $("#kill").classList.toggle("on", !!s.kill);
+    $("#kill").textContent = s.kill ? "Kill switch ON — click to allow agents again" : "Kill switch — stop all";
+    $("#pc").checked = !!s.pc_control;
+    $("#pauselive").checked = s.pause_while_live !== false;
+    const ms = (d.provider_models && d.provider_models.length) ? d.provider_models
+      : (s.models || []).map(m => ({id: m.id.startsWith("local:")||m.id.includes(":") ? m.id : "local:"+m.id, label: m.label, ok: m.ok}));
+    const cur = d.default_model || s.model || "local:auto";
+    if (!$("#model").dataset.ready || $("#model").options.length < 3) {
+      $("#model").innerHTML = ms.map(m => `<option value="${esc(m.id)}" ${m.ok===false?"disabled":""}>${esc(m.label)}${m.ok===false?" (needs key)":""}</option>`).join("");
+      $("#model").value = cur;
+      $("#model").dataset.ready = "1";
+    }
+    $("#stline").textContent = `${s.agents||0} agents · ${s.running||0} running · queue ${s.queue||0}` +
+      (s.kill ? " · KILL SWITCH ON" : "") + (s.pc_control ? " · PC control ON" : "");
+    renderList();
+    renderApprovals(d.approvals || []);
+    if (state.sel) {
+      try { await select(state.sel); } catch (e) { state.sel = null; $("#detail").hidden = true; }
+    }
+  } catch (e) {
+    $("#alist").innerHTML = `<div class="hint" style="color:#ff7a9a">Agents unavailable: ${esc(e.message)}</div>`;
+  }
+}
+
+$("#create").onclick = async () => {
+  $("#cmsg").textContent = "Creating…";
+  try {
+    const tools = $$("#tools input:checked").map(i => i.value);
+    const a = await api("/api/agents", {method:"POST", body: JSON.stringify({
+      name: $("#name").value, goal: $("#goal").value, instructions: $("#instr").value,
+      tools, schedule: schedFromForm(), model: $("#model").value, start: true
+    })});
+    $("#cmsg").textContent = `Created ${a.name} (${a.id})`;
+    $("#goal").value = ""; $("#name").value = "";
+    state.sel = a.id; await refresh();
+  } catch (e) { $("#cmsg").textContent = e.message; }
+};
+$("#switchLocal").onclick = async () => {
+  if (!confirm("Set every agent to the local Lumi/Qwen model?")) return;
+  await api("/api/agents/providers/switch-local", {method:"POST", body: JSON.stringify({model:"local:auto"})});
+  delete $("#model").dataset.ready; refresh();
+};
+$("#refresh").onclick = refresh;
+$("#dstart").onclick = async () => { if (state.sel) { await api(`/api/agents/${state.sel}/start`, {method:"POST"}); refresh(); } };
+$("#dstop").onclick = async () => { if (state.sel) { await api(`/api/agents/${state.sel}/stop`, {method:"POST"}); refresh(); } };
+$("#ddel").onclick = async () => {
+  if (!state.sel || !confirm("Delete this agent and its workspace?")) return;
+  await api(`/api/agents/${state.sel}`, {method:"DELETE"}); state.sel = null; $("#detail").hidden = true; refresh();
+};
+$("#kill").onclick = async () => {
+  const on = !$("#kill").classList.contains("on");
+  if (on && !confirm("Stop every agent and refuse new ones until you turn this off?")) return;
+  await api("/api/agents/kill", {method:"POST", body: JSON.stringify({on})});
+  refresh();
+};
+$("#pc").onchange = async e => {
+  if (e.target.checked && !confirm("Allow agents to control the mouse, keyboard and take screenshots? macOS will still ask for Accessibility / Screen Recording permission, and every PC action asks you first.")) {
+    e.target.checked = false; return;
+  }
+  await api("/api/agents/settings", {method:"POST", body: JSON.stringify({pc_control: e.target.checked})});
+};
+$("#pauselive").onchange = e => api("/api/agents/settings", {method:"POST", body: JSON.stringify({pause_while_live: e.target.checked})});
+$("#model").onchange = e => api("/api/agents/settings", {method:"POST", body: JSON.stringify({model: e.target.value})});
+
+refresh(); setInterval(refresh, 4000);
+</script>
+<script src="/ui/agents-socials.js?v050"></script>
+</body></html>

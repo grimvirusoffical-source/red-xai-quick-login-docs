@@ -1,0 +1,32 @@
+# /etc/caddy/Caddyfile — automatic Let's Encrypt HTTPS for both public hosts; services listen on loopback only.
+{
+	email support@infected-nation.com
+	servers {
+		protocols h1 h2
+	}
+}
+
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+	log {
+		output file /var/log/caddy/access.log {
+			roll_size 50MiB
+			roll_keep 10
+		}
+	}
+}
+
+accounts.rottenapplestore.org {
+	import common
+	reverse_proxy 127.0.0.1:8080
+}
+
+api.rottenapplestore.org {
+	import common
+	reverse_proxy 127.0.0.1:8443
+}

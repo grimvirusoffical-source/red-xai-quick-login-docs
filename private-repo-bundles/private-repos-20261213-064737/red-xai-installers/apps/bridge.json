@@ -1,0 +1,10 @@
+{
+  "id": "bridge",
+  "name": "Red-XAI Bridge",
+  "repository": "grimvirusoffical-source/RedXDexAiBridge",
+  "command": "REDXAI bridge download",
+  "oauthClientId": "bridge",
+  "supportedPublishedPlatforms": ["windows-x64", "linux-x64"],
+  "checksumFiles": ["SHA256SUMS-win32-x64", "SHA256SUMS-linux-x64"],
+  "note": "macOS support requires a separately published signed installer; never substitute another OS package."
+}

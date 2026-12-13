@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "verifiedUtc": "2026-11-03T19:38:00.177101+00:00",
+  "wrapperCommit": "1543cbfa36743a4e8e3f5f9ad2748b6538ab0eec",
+  "artifacts": [
+    {
+      "os": "windows",
+      "filename": "Red-XAI-CLI-0.4.0-candidate-windows-manual.zip",
+      "bytes": 41963,
+      "sha256": "772e5e8c94e2d2e533d206535dac71886bb717c8821cf041662d1d8f86e507e8",
+      "entries": 9,
+      "independentReader": "Python stdlib zipfile",
+      "exactFileSet": true,
+      "allMemberHashesAndModes": true,
+      "trackedWrapperBlobBytes": true,
+      "payloadPinMatched": true
+    },
+    {
+      "os": "macos",
+      "filename": "Red-XAI-CLI-0.4.0-candidate-macos-manual.tar.gz",
+      "bytes": 25331,
+      "sha256": "1621056a116911cf087bca5a183723cb5aaf3983baa2b4c48ed683a6c662af9c",
+      "entries": 9,
+      "independentReader": "Python stdlib tarfile",
+      "exactFileSet": true,
+      "allMemberHashesAndModes": true,
+      "trackedWrapperBlobBytes": true,
+      "payloadPinMatched": true
+    },
+    {
+      "os": "linux",
+      "filename": "Red-XAI-CLI-0.4.0-candidate-linux-manual.tar.gz",
+      "bytes": 25337,
+      "sha256": "69c6c0ba707fc177ca74b7f941c5327dd1caff564e004ef5858c3cea9827fefa",
+      "entries": 9,
+      "independentReader": "Python stdlib tarfile",
+      "exactFileSet": true,
+      "allMemberHashesAndModes": true,
+      "trackedWrapperBlobBytes": true,
+      "payloadPinMatched": true
+    }
+  ],
+  "archiveExtractionPerformed": false,
+  "cliOrGuiOrInstallerExecuted": false,
+  "nativeOsAcceptanceTested": false,
+  "realProfileChanged": false
+}

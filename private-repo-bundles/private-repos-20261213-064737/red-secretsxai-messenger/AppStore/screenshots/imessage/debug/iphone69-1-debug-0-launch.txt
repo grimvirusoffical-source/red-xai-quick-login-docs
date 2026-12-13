@@ -1,0 +1,67 @@
+Attributes: Application, 0x10526f340, pid: 10884, label: 'Messages'
+Element subtree:
+ →Application, 0x10526f340, pid: 10884, label: 'Messages'
+    Window (Main), 0x10526f480, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10526f5c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10526f700, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x10526f840, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x10526f980, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x10526fac0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10526fc00, {{0.0, 0.0}, {440.0, 956.0}}
+                  NavigationBar, 0x10526fd40, {{0.0, 62.0}, {440.0, 106.0}}, identifier: 'Messages'
+                    StaticText, 0x10526fe80, {{20.0, 119.7}, {161.3, 40.7}}, label: 'Messages'
+                  Other, 0x115ac0000, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x115ac0140, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x115ac0280, {{0.0, 0.0}, {440.0, 956.0}}
+                        CollectionView, 0x115ac03c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'ConversationList', label: 'Conversations'
+                          Other, 0x115ac0500, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x115ac0640, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x115ac0780, {{0.0, 0.0}, {440.0, 956.0}}
+                          Cell, 0x115ac08c0, {{0.0, 168.0}, {440.0, 86.7}}, label: '+1 (888) 555-1212, 1/1/01 '
+                            Other, 0x115ac0a00, {{0.0, 168.0}, {440.0, 86.7}}
+                              Other, 0x115ac0b40, {{0.0, 168.0}, {440.0, 86.7}}
+                            Cell, 0x115ac0c80, {{0.0, 168.0}, {440.0, 86.7}}, label: '+1 (888) 555-1212, 1/1/01 '
+                              StaticText, 0x115ac0dc0, {{83.0, 180.0}, {275.7, 20.3}}, label: '+1 (888) 555-1212'
+                              StaticText, 0x115ac0f00, {{360.7, 182.0}, {39.0, 18.0}}, label: '1/1/01 '
+                              Other, 0x115ac1040, {{387.7, 202.3}, {36.0, 20.0}}
+                                Image, 0x115ac1180, {{405.7, 202.3}, {18.0, 20.0}}
+                                Image, 0x115ac12c0, {{387.7, 202.3}, {18.0, 20.0}}
+                              Image, 0x115ac1400, {{409.7, 184.0}, {10.3, 14.0}}, identifier: 'chevron.forward', label: 'Forward'
+                          Cell, 0x115ac1540, {{0.0, 254.7}, {440.0, 86.7}}, label: '+1 (555) 564-8583, 1/1/01 '
+                            Other, 0x115ac1680, {{0.0, 254.7}, {440.0, 86.7}}
+                              Other, 0x115ac17c0, {{0.0, 254.7}, {440.0, 86.7}}
+                            Cell, 0x115ac1900, {{0.0, 254.7}, {440.0, 86.7}}, label: '+1 (555) 564-8583, 1/1/01 '
+                              StaticText, 0x115ac1a40, {{83.0, 266.7}, {275.7, 20.3}}, label: '+1 (555) 564-8583'
+                              StaticText, 0x115ac1b80, {{360.7, 268.7}, {39.0, 18.0}}, label: '1/1/01 '
+                              Other, 0x115ac1cc0, {{387.7, 289.0}, {36.0, 20.0}}
+                                Image, 0x115ac1e00, {{405.7, 289.0}, {18.0, 20.0}}
+                                Image, 0x115ac1f40, {{387.7, 289.0}, {18.0, 20.0}}
+                              Image, 0x115ac2080, {{409.7, 270.7}, {10.3, 14.0}}, identifier: 'chevron.forward', label: 'Forward'
+                          Other, 0x115ac21c0, {{83.0, 253.7}, {341.0, 1.0}}
+                          Other, 0x115ac2300, {{83.0, 340.3}, {341.0, 1.0}}
+                          Other, 0x115ac2440, {{407.0, 116.0}, {30.0, 754.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x115ac2580, {{434.0, 647.7}, {3.0, 219.3}}
+                          Other, 0x115ac26c0, {{407.0, 116.0}, {30.0, 754.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x115ac2800, {{434.0, 647.7}, {3.0, 219.3}}
+                  Other, 0x115ac2940, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x115ac2a80, {{0.0, 0.0}, {440.0, 956.0}}
+                      Toolbar, 0x115ac2bc0, {{0.0, 870.0}, {440.0, 86.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                        Other, 0x115ac2d00, {{28.0, 880.0}, {384.0, 48.0}}
+                          Other, 0x115ac2e40, {{28.0, 880.0}, {384.0, 48.0}}
+                            Other, 0x115ac2f80, {{28.0, 880.0}, {0.0, 0.0}}
+                              Other, 0x115ac30c0, {{28.0, 880.0}, {384.0, 48.0}}
+                                Other, 0x115ac3200, {{28.0, 880.0}, {384.0, 48.0}}
+                                  Other, 0x115ac3340, {{33.0, 885.0}, {374.0, 38.0}}
+                                    SearchField, 0x115ac3480, {{33.0, 885.0}, {374.0, 38.0}}, label: 'Search', placeholderValue: 'Search'
+                                      Button, 0x115ac35c0, {{373.7, 893.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                                      Image, 0x115ac3700, {{46.0, 894.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                                      Button, 0x115ac3840, {{373.7, 893.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+            Other, 0x115ac3980, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x115ac3ac0, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x10526f340, pid: 10884, label: 'Messages'
+Query chain:
+ →Find: Application 'com.apple.MobileSMS'
+  Output: {
+    Application, 0x115ac3c00, pid: 10884, label: 'Messages'
+  }

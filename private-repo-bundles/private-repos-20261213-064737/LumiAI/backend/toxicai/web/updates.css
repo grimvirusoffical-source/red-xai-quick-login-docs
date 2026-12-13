@@ -1,0 +1,16 @@
+/* Settings → Updates. A status line and a Check now link, no install button. */
+.upd-card{margin:18px 0 0;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.upd-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.upd-head h3{margin:0 0 4px}.upd-head p{margin:0;max-width:720px}
+.upd-card label{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-weight:600}
+#updToken{max-width:520px;font-family:var(--mono)}
+.upd-warn{margin:12px 0 0;padding:10px 12px;border-radius:var(--r-md);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.5);color:var(--warn)}
+.upd-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.upd-actions button{margin:0}
+.upd-line{margin:14px 0 0;font-weight:600;min-height:1.2em}
+.upd-notes{white-space:pre-wrap;max-height:180px;overflow:auto;margin:8px 0 0}
+button.upd-link{display:inline-flex;margin:10px 0 0;padding:0;background:none;border:0;box-shadow:none;color:var(--accent-2);
+  font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+button.upd-link:hover{background:none;border-color:transparent;filter:brightness(1.12)}
+button.upd-link:disabled{opacity:.45;text-decoration:none;cursor:not-allowed}
+@media(max-width:760px){.upd-head{flex-direction:column}}

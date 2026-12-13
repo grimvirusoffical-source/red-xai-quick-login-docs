@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a10">
+<title>LumiAI</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="ui/icons/icon-192.png">
+<link rel="apple-touch-icon" href="ui/icons/icon-192.png">
+<link rel="stylesheet" href="ui/style.css?v20261018btn">
+<link rel="stylesheet" href="ui/updates.css?v20261018u3">
+<link rel="stylesheet" href="ui/remote.css?v20261018r">
+</head>
+<body class="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></symbol><symbol id="i-audio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></symbol><symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1.1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></symbol><symbol id="i-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol></defs></svg>
+<aside id="sidebar" class="sidebar">
+  <div class="brand"><img src="ui/icons/icon-192.png" alt=""><div><b>LumiAI</b><small>with Lumi AI</small></div></div>
+  <nav id="tabs" aria-label="Main">
+      <button data-tab="dashboard" class="active"><svg class="ic"><use href="#i-home"/></svg><span>Dashboard</span></button>
+      <div class="navgroup">Create</div>
+      <button data-tab="chat"><svg class="ic"><use href="#i-chat"/></svg><span>Chat</span></button>
+      <button data-tab="image"><svg class="ic"><use href="#i-image"/></svg><span>Image</span></button>
+      <button data-tab="anime"><svg class="ic"><use href="#i-spark"/></svg><span>Anime</span></button>
+      <button data-tab="video"><svg class="ic"><use href="#i-video"/></svg><span>Video</span></button>
+      <button data-tab="audio"><svg class="ic"><use href="#i-audio"/></svg><span>Audio</span></button>
+      <div class="navgroup">Lumi AI</div>
+      <button id="vtuberBtn" type="button" title="Open Lumi AI's stream dashboard in its own window"><svg class="ic"><use href="#i-mic"/></svg><span>VTuber</span></button>
+      <a class="navlink" href="/vtuber/reviews" id="reviewsBtn"><svg class="ic"><use href="#i-play"/></svg><span>Reviews</span></a>
+      <a class="navlink" href="/vtuber/looks"><svg class="ic"><use href="#i-shirt"/></svg><span>Looks &amp; voice</span></a>
+      <a class="navlink" href="/vtuber/agents"><svg class="ic"><use href="#i-chip"/></svg><span>Agents</span></a>
+      <a class="navlink" href="/vtuber/connections"><svg class="ic"><use href="#i-link"/></svg><span>Connections</span></a>
+      <div class="navgroup">Train</div>
+      <button data-tab="crawl"><svg class="ic"><use href="#i-globe"/></svg><span>Datasets &amp; crawl</span></button>
+      <button data-tab="train"><svg class="ic"><use href="#i-train"/></svg><span>Train</span></button>
+      <a class="navlink" href="/vtuber/training"><svg class="ic"><use href="#i-train"/></svg><span>Training</span></a>
+      <button data-tab="models"><svg class="ic"><use href="#i-cube"/></svg><span>Models</span></button>
+      <button data-tab="compare"><svg class="ic"><use href="#i-compare"/></svg><span>Compare</span></button>
+      <div class="navgroup">Data</div>
+      <button data-tab="library"><svg class="ic"><use href="#i-grid"/></svg><span>Library</span></button>
+      <button data-tab="cloud"><svg class="ic"><use href="#i-cloud"/></svg><span>Data &amp; Cloud</span></button>
+      <button data-tab="storage"><svg class="ic"><use href="#i-drive"/></svg><span>Storage</span></button>
+      <div class="navgroup"></div>
+      <button data-tab="settings"><svg class="ic"><use href="#i-gear"/></svg><span>Settings</span></button>
+  </nav>
+  <div class="side-foot"><div id="hwbadge" class="badge" title="">…</div></div>
+</aside>
+<div class="shell">
+<header class="topbar">
+  <button id="navToggle" class="icon-btn" type="button" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="crumb"><span id="pageTitle">Dashboard</span></div>
+  <div class="top-actions"><span id="jobPill" class="pill hidden"></span></div>
+</header>
+<main>
+<section id="connect" class="panel hidden">
+  <h2>Connect to your LumiAI PC</h2>
+  <p class="muted">Phones are thin clients. Enable Settings → LAN access on the PC, then enter its address and token.</p>
+  <label>Server URL <input id="srvUrl" placeholder="http://192.168.1.20:7860"></label>
+  <label>Access token <input id="srvToken"></label>
+  <button class="primary" id="srvSave">Connect</button>
+  <div id="srvMsg" class="muted"></div>
+</section>
+<section id="tab-dashboard" class="panel">
+  <div class="page-head"><div><h2>Welcome back, grim</h2><p class="sub">Everything Lumi AI and LumiAI are doing, at a glance.</p></div>
+    <div class="actions"><button class="primary" type="button" data-go="chat">New chat</button><button type="button" id="dashVtuber">Open VTuber</button></div></div>
+  <div class="stats" id="dashStats">
+    <div class="stat"><span class="k">Engine</span><b id="dEngine"><i class="skel"></i></b><span class="muted" id="dEngineSub"></span></div>
+    <div class="stat"><span class="k">Models ready</span><b id="dModels"><i class="skel"></i></b><span class="muted" id="dModelsSub"></span></div>
+    <div class="stat"><span class="k">Local storage</span><b id="dStorage"><i class="skel"></i></b><span class="muted" id="dStorageSub"></span></div>
+    <div class="stat"><span class="k">Cloud</span><b id="dCloud"><i class="skel"></i></b><span class="muted" id="dCloudSub"></span></div>
+  </div>
+  <div class="grid3">
+    <div class="card-s"><h3>Create</h3><div class="tiles">
+      <button class="tile" data-go="chat"><svg class="ic"><use href="#i-chat"/></svg><b>Chat</b><span>LumiChat + memory</span></button>
+      <button class="tile" data-go="image"><svg class="ic"><use href="#i-image"/></svg><b>Image</b><span>SDXL</span></button>
+      <button class="tile" data-go="anime"><svg class="ic"><use href="#i-spark"/></svg><b>Anime</b><span>Animagine + refs</span></button>
+      <button class="tile" data-go="video"><svg class="ic"><use href="#i-video"/></svg><b>Video</b><span>AnimateDiff</span></button>
+      <button class="tile" data-go="audio"><svg class="ic"><use href="#i-audio"/></svg><b>Audio</b><span>Music, beats, SFX</span></button>
+    </div></div>
+    <div class="card-s"><h3>Lumi AI</h3><div class="tiles">
+      <a class="tile" href="/vtuber/reviews"><svg class="ic"><use href="#i-play"/></svg><b>Reviews</b><span>Whole-site reviews → YouTube</span></a>
+      <a class="tile" href="/vtuber/looks"><svg class="ic"><use href="#i-shirt"/></svg><b>Looks &amp; voice</b><span>Library, Tripo, voice</span></a>
+      <a class="tile" href="/vtuber/connections"><svg class="ic"><use href="#i-link"/></svg><b>Connections</b><span>YouTube, Twitch, X…</span></a>
+    </div></div>
+    <div class="card-s"><h3>Road to standalone <a href="/vtuber/training" style="font-size:12px;font-weight:400">open Training →</a></h3><div id="dashRoad" class="list"><div class="empty">Loading…</div></div></div>
+    <div class="card-s"><h3>Text with Lumi <a href="/vtuber/calls#textingCard" style="font-size:12px;font-weight:400">settings →</a></h3><div data-lumi-texting="compact"></div></div>
+    <div class="card-s"><h3>Recent jobs</h3><div id="dashJobs" class="list"><div class="empty">No jobs yet. Anything you generate, train or download shows up here with progress.</div></div></div>
+  </div>
+</section>
+<section id="tab-chat" class="panel hidden">
+  <div class="page-head"><div><h2>Chat</h2><p class="sub">LumiChat (Qwen2.5 GGUF) with crawled RAG memory.</p></div></div>
+  <div class="switcher" data-sw="chat"></div>
+  <div class="grid2">
+    <div>
+      <div id="chatLog" class="chatlog"></div>
+      <textarea id="chatInput" rows="3" placeholder="Ask LumiAI anything — it can use text Red-XAI-Hunt crawled into local memory."></textarea>
+      <label class="chk"><input type="checkbox" id="chatRag" checked> Use crawled knowledge (RAG)</label>
+      <label class="chk"><input type="checkbox" id="chatConnect" disabled> Use Lumi Connect route</label>
+      <div class="lc-provider"><span id="chatProvider" aria-live="polite">Local Lumi</span><a id="chatManageUsage" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer" hidden>Manage usage</a><a href="#settings" data-go="settings">Lumi Connect settings</a></div>
+      <button class="primary big" id="chatGo">Send</button>
+      <div id="chatJob"></div>
+    </div>
+    <div>
+      <h3>RAG hits</h3>
+      <div id="chatSources" class="muted">Sources appear here after a reply.</div>
+    </div>
+  </div>
+</section>
+<section id="tab-image" class="panel hidden">
+  <div class="page-head"><div><h2>Image</h2><p class="sub">SDXL / LumiImageGen with up to 20 reference images.</p></div></div>
+  <div class="switcher" data-sw="image"></div>
+  <div class="grid2">
+    <div>
+      <label>Prompt<textarea id="imgPrompt" rows="4" placeholder="cinematic portrait, soft light…"></textarea></label>
+      <label>Negative<textarea id="imgNeg" rows="2"></textarea></label>
+      <div id="imgDrop" class="drop"><b>Up to 20 references</b><span class="muted"> (optional)</span>
+        <input type="file" id="imgFiles" multiple accept="image/*,video/*" hidden></div>
+      <div id="imgRefs" class="refs"></div>
+      <div class="row">
+        <label>Count <input id="imgCount" type="number" value="1" min="1" max="8"></label>
+        <label>Steps <input id="imgSteps" type="number" placeholder="auto"></label>
+        <label>Seed <input id="imgSeed" type="number" value="-1"></label>
+      </div>
+      <button class="primary big" id="imgGo">Generate image</button>
+    </div>
+    <div><div id="imgJob"></div><div id="imgResults" class="gallery"></div></div>
+  </div>
+</section>
+<section id="tab-anime" class="panel hidden">
+  <div class="page-head"><div><h2>Anime studio</h2><p class="sub">Animagine XL / LumiImageGen + IP-Adapter + ControlNet sketches.</p></div></div>
+  <div class="switcher" data-sw="anime"></div>
+  <div class="grid2">
+    <div>
+      <label>Describe the character
+        <textarea id="prompt" rows="5" placeholder="1girl, silver hair, toxic green eyes, hooded techwear, character sheet"></textarea>
+      </label>
+      <label>Negative<textarea id="negative" rows="2"></textarea></label>
+      <div id="drop" class="drop">
+        <b>Drop up to 20 references</b><br>
+        <span class="muted">images, drawings/sketches, videos — click to browse</span>
+        <input type="file" id="files" multiple accept="image/*,video/*" hidden>
+      </div>
+      <div id="refs" class="refs"></div>
+      <details open>
+        <summary>Advanced</summary>
+        <div class="row">
+          <label>Seed <input id="seed" type="number" value="-1"></label>
+          <label>Steps <input id="steps" type="number" placeholder="auto"></label>
+          <label>Guidance <input id="guidance" type="number" step="0.5" placeholder="auto"></label>
+          <label>Images <input id="count" type="number" value="2" min="1" max="8"></label>
+        </div>
+        <div class="row">
+          <label>Ref strength <input id="refStrength" type="number" step="0.05" value="0.6"></label>
+          <label>Sketch strength <input id="sketchStrength" type="number" step="0.05" value="0.8"></label>
+        </div>
+      </details>
+      <button class="primary big" id="go">Generate anime</button>
+    </div>
+    <div><div id="createJob"></div><div id="results" class="gallery"></div></div>
+  </div>
+</section>
+<section id="tab-video" class="panel hidden">
+  <div class="page-head"><div><h2>Video</h2><p class="sub">AnimateDiff on the SD 1.5 anime base.</p></div></div>
+  <div class="switcher" data-sw="video"></div>
+  <p class="muted">LumiImageGen versions are SDXL and can't drive the SD 1.5 AnimateDiff motion model, so only the base is listed here.</p>
+  <div class="grid2">
+    <div>
+      <label>Prompt<textarea id="vidPrompt" rows="4" placeholder="anime girl turning, wind in hair, cinematic…"></textarea></label>
+      <label>Negative<textarea id="vidNeg" rows="2"></textarea></label>
+      <div id="vidDrop" class="drop"><b>Optional refs / driving video</b>
+        <input type="file" id="vidFiles" multiple accept="image/*,video/*" hidden></div>
+      <div id="vidRefs" class="refs"></div>
+      <div class="row">
+        <label>Frames <input id="frames" type="number" placeholder="auto"></label>
+        <label>FPS <input id="fps" type="number" placeholder="auto"></label>
+        <label>Motion <input id="motion" type="number" step="0.05" value="0.6"></label>
+        <label>Seed <input id="vidSeed" type="number" value="-1"></label>
+      </div>
+      <button class="primary big" id="vidGo">Generate video</button>
+    </div>
+    <div><div id="vidJob"></div><div id="vidResults" class="gallery"></div></div>
+  </div>
+</section>
+<section id="tab-audio" class="panel hidden">
+  <div class="page-head"><div><h2>Audio</h2><p class="sub">LumiAudio: MusicGen for music &amp; beats, AudioLDM2 / Stable Audio Open for SFX.</p></div></div>
+  <div class="grid2">
+    <div>
+      <div class="seg" id="audioKind">
+        <button data-k="music" class="active">Music</button>
+        <button data-k="beat">Beats</button>
+        <button data-k="sfx">SFX</button>
+      </div>
+      <div class="switcher" data-sw="music" id="swMusic"></div>
+      <div class="switcher hidden" data-sw="sfx" id="swSfx"></div>
+      <label>Prompt<textarea id="audPrompt" rows="4" placeholder="dark phonk beat, cowbell melody, distorted 808 / heavy cinematic boom"></textarea></label>
+      <div class="row">
+        <label>BPM <input id="audBpm" type="number" min="40" max="220" placeholder="auto"></label>
+        <label>Key
+          <select id="audKey"><option value="">any</option></select></label>
+        <label>Duration (s) <input id="audDur" type="number" value="15" min="1" max="120" step="0.5"></label>
+        <label>Seed <input id="audSeed" type="number" value="-1"></label>
+      </div>
+      <div id="audRefDrop" class="drop"><b>Reference / melody audio</b> <span class="muted">(optional — melody models follow its tune; others continue from it)</span>
+        <input type="file" id="audRef" accept="audio/*,video/*" hidden></div>
+      <div id="audRefName" class="muted"></div>
+      <label class="chk"><input type="checkbox" id="audStems"> Export stems (Demucs: drums / bass / vocals / other)</label>
+      <label class="chk"><input type="checkbox" id="audLock"> Lock to BPM (time-stretch)</label>
+      <label class="chk"><input type="checkbox" id="audMp3" checked> Also save MP3</label>
+      <div class="muted" id="audLicense"></div>
+      <button class="primary big" id="audGo">Generate audio</button>
+      <p class="muted">BPM and key are prompt conditioning; the result's measured BPM/key are written to the sidecar.
+        Over 30 s MusicGen continues in windows, so long tracks can drift.</p>
+    </div>
+    <div><div id="audJob"></div><div id="audResults" class="gallery"></div></div>
+  </div>
+</section>
+<section id="tab-crawl" class="panel hidden">
+  <div class="page-head"><div><h2>Datasets &amp; crawl</h2><p class="sub">Red-XAI-Hunt full-site crawler → AI-ready datasets.</p></div></div>
+  <p class="muted">Our custom full-site crawler. Walks every same-origin subpage (configurable), pulls images, video, audio and
+    readable page text into an AI-ready dataset with JSONL manifests + sidecars. Honours robots.txt, crawl-delay, sitemap.xml,
+    retries 429/5xx, dedupes by URL and content hash, resumable on disk. Live progress + ETA below.</p>
+  <div class="grid2">
+    <div>
+      <label>Seed URL (full site start)<input id="huntUrl" placeholder="https://example.com/gallery/"></label>
+      <div class="row">
+        <label>Scope
+          <select id="huntScope">
+            <option value="same-origin">same-origin</option>
+            <option value="subdomain">subdomain</option>
+            <option value="any">any (careful)</option>
+          </select>
+        </label>
+        <label>Max depth <input id="huntDepth" type="number" value="5"></label>
+        <label>Max pages <input id="huntPages" type="number" value="200"></label>
+      </div>
+      <div class="row">
+        <label>Concurrency <input id="huntConc" type="number" value="4"></label>
+        <label>Req/sec/host <input id="huntRate" type="number" step="0.1" value="1"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="huntResume" checked> Resume previous crawl state</label>
+      <label class="chk"><input type="checkbox" id="huntPw"> Use Playwright for JS-heavy sites (optional install)</label>
+      <label class="chk"><input type="checkbox" id="huntTrain"> Mark this crawl for Lumi training <span class="muted">(default comes from Models → Data filters)</span></label>
+      <p class="muted">Crawled items are routed by type: images → LumiImageGen, audio and video soundtracks → LumiAudio clips,
+        page text → LumiChat and RAG memory. Duplicates, near-duplicates, tiny or blurry images, silent or clipped audio and
+        boilerplate text are filtered out first.</p>
+      <button class="primary big" id="huntGo">Start Red-XAI-Hunt</button>
+      <hr>
+      <details>
+        <summary>Legacy library crawl (Wikimedia / Danbooru API)</summary>
+        <label><input type="checkbox" id="srcWiki" checked> Wikimedia Commons</label>
+        <label><input type="checkbox" id="srcDan"> Danbooru (often blocked by robots)</label>
+        <label>Queries<textarea id="crawlQueries" rows="3"></textarea></label>
+        <label>Max images <input id="crawlMax" type="number" value="500"></label>
+        <button id="crawlGo">Legacy crawl</button>
+        <button id="retagGo">Re-tag dataset (WD14)</button>
+      </details>
+    </div>
+    <div>
+      <div id="crawlJob"></div>
+      <h3>Dataset</h3>
+      <div id="dsStats" class="muted"></div>
+      <input id="dsSearch" placeholder="search tags…">
+      <div class="muted">Click an image to include/exclude it from training (green = used).</div>
+      <div id="dsGrid" class="gallery small"></div>
+    </div>
+  </div>
+</section>
+<section id="tab-train" class="panel hidden">
+  <div class="page-head"><div><h2>Train</h2><p class="sub">Add training data and fine-tune LoRAs. Heavier jobs can run on cloud GPUs.</p></div></div>
+  <p class="muted">Image LoRA fine-tune on your own pics + ticked library images. Songs/sounds/video/text are imported with
+    sidecars for dataset use; text is embedded into local RAG. Full foundation-model training is not feasible on a home PC —
+    LoRA + RAG is the honest local path. Free cloud notebooks in <code>cloud/</code> can run heavier jobs on Kaggle/Colab.</p>
+  <div class="grid2">
+    <div>
+      <div class="row">
+        <label>Name <input id="trName" placeholder="auto"></label>
+        <label>Trigger <input id="trTrigger" value="lumistyle"></label>
+      </div>
+      <div class="row">
+        <label>Steps <input id="trSteps" type="number"></label>
+        <label>Rank <input id="trRank" type="number"></label>
+        <label>LR <input id="trLr" type="number" step="0.00001"></label>
+        <label>Res (0=auto) <input id="trRes" type="number"></label>
+      </div>
+      <h3>Image LoRA</h3>
+      <div id="trDrop" class="drop"><b>Add YOUR pics / drawings / audio / video / text</b>
+        <input type="file" id="trFiles" multiple accept="image/*,audio/*,video/*,.txt,.md" hidden></div>
+      <div id="trUpMsg" class="muted"></div>
+      <div id="trInfo" class="muted"></div>
+      <button class="primary big" id="trainGo">Start LoRA training</button>
+    </div>
+    <div class="card-s">
+      <h3>Add training data</h3>
+      <div id="mdDrop" class="drop"><b>Drop songs, beats, sounds, videos, images, .txt / .md / .jsonl chats</b><br>
+        <span class="muted">Audio is sliced into 10–30 s clips and auto-captioned (BPM, key, CLAP tags). Text goes to LumiChat + RAG.</span>
+        <input type="file" id="mdFiles" multiple hidden></div>
+      <div id="mdUpMsg" class="muted"></div>
+      <h3>Import model zip</h3>
+      <p class="muted">Use this for a cloud-notebook result or a version exported from another PC.</p>
+      <input type="file" id="mdImport" accept=".zip"><div id="mdImportMsg" class="muted"></div>
+      <div id="trainJob"></div><h3>Your LoRAs</h3><ul id="loraList"></ul>
+    </div>
+  </div>
+</section>
+<section id="tab-models" class="panel hidden">
+  <div class="page-head"><div><h2>Models</h2><p class="sub">Your Lumi families, versions, downloads and history.</p></div></div>
+  <p class="muted">LumiAudio, LumiImageGen and LumiChat are fine-tunes (LoRA / QLoRA, optional full UNet in the cloud) of open
+    base models on your own data. They aren't trained from scratch. Each training run makes a new version (vN) with its base,
+    dataset manifest, metrics and date. Licences of the base weights still apply.</p>
+  <div id="mdHw" class="muted"></div>
+  <div id="mdFamilies"></div>
+  <div class="grid2">
+    <div>
+      <h3>Merge LoRAs into a checkpoint</h3>
+      <div id="mdMerge"></div>
+      <button id="mdMergeGo">Merge selected</button><div id="mdMergeJob"></div>
+    </div>
+    <div>
+      <h3>Training runs</h3><div id="mdRuns"></div><div id="mdTrainJob"></div>
+      <h3>LumiChat persona</h3>
+      <textarea id="mdPersona" rows="5"></textarea>
+      <h3>Data filters</h3>
+      <div class="row">
+        <label>Text languages <input id="mdLangs" placeholder="en, ja (empty = any)"></label>
+        <label>Min image side <input id="mdMinSide" type="number"></label>
+        <label>Min aesthetic (0 = off) <input id="mdAesth" type="number" step="0.1"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="mdCrawlTrain"> Use crawled media for training by default</label>
+      <div id="mdAuto"></div>
+      <button id="mdSaveCfg">Save</button> <span id="mdCfgMsg" class="muted"></span>
+    </div>
+  </div>
+  <div class="card-s" id="downloadsCard"><h3>Downloads</h3><p class="muted">Every model LumiAI uses, in one list. Files already on disk (or in your cloud bucket) are verified and reused, never downloaded twice.</p>
+      <h4>App models</h4>
+      <div id="modelList"></div>
+      <button class="primary" id="dlAll">Download all missing models</button>
+      <div id="dlJob"></div>
+      <h4>Lumi bases &amp; metric models</h4><div id="mdDownloads"></div><div id="mdDlJob"></div>
+  </div>
+  <h3>History</h3>
+  <div class="row"><label>Family <select id="mdHistFam"><option>LumiAudio</option><option>LumiImageGen</option><option>LumiChat</option></select></label></div>
+  <div id="mdHist"></div>
+</section>
+<section id="tab-compare" class="panel hidden">
+  <div class="page-head"><div><h2>Compare</h2><p class="sub">One prompt, one seed, 2–4 models, scored side by side.</p></div></div>
+  <p class="muted">Runs one prompt with one seed on 2–4 models and saves the outputs, sidecars and scores (CLIP for images,
+    CLAP for audio, held-out perplexity for chat) as a compare record.</p>
+  <div class="grid2">
+    <div>
+      <label>Tab <select id="cmpTab"><option value="image">Image</option><option value="anime">Anime</option>
+        <option value="music">Music</option><option value="sfx">SFX</option><option value="chat">Chat</option></select></label>
+      <div id="cmpModels"></div>
+      <label>Prompt<textarea id="cmpPrompt" rows="3"></textarea></label>
+      <div class="row"><label>Seed <input id="cmpSeed" type="number" value="1234"></label>
+        <label>Duration (audio, s) <input id="cmpDur" type="number" value="8"></label></div>
+      <button class="primary big" id="cmpGo">Compare</button>
+      <div id="cmpJob"></div>
+    </div>
+    <div><div id="cmpResult"></div></div>
+  </div>
+  <h3>Past comparisons</h3><div id="cmpList"></div>
+</section>
+<section id="tab-cloud" class="panel hidden">
+  <div class="page-head"><div><h2>Data &amp; Cloud</h2><p class="sub">Connections for storage, databases, vector stores, Hugging Face and cloud compute.</p></div></div>
+  <p class="muted">Connect your own storage, databases, vector stores or Hugging Face and sync datasets, Lumi model versions
+    and the RAG memory. Keys and tokens are stored in the OS keychain (macOS Keychain / Windows Credential Manager), never in LumiAI's files.
+    OAuth uses your own OAuth client ID, and LumiAI ships no shared credentials.</p>
+  <div id="clKeyring" class="muted"></div>
+  <div class="grid2">
+    <div>
+      <h3>Connect</h3>
+      <div id="clProviders" class="provgrid"></div>
+      <div id="clForm"></div>
+      <h3>Set up a new cloud DB</h3>
+      <div class="seg" id="clSetupSeg"><button data-s="gcp" class="active">Google Cloud (bucket + Firestore)</button><button data-s="supabase">Supabase</button></div>
+      <div id="clSetup"></div><div id="clSetupJob"></div>
+      <div class="card-s">
+      <h3>Cloud compute</h3><p class="muted">Where generation runs. Saved with the button below.</p>
+      <div class="seg" id="computeSeg">
+        <button data-v="local">Local GPU</button><button data-v="cloud">Cloud</button>
+      </div>
+      <div id="cloudBox">
+        <label>Provider
+          <select id="cloudProvider">
+            <option value="runpod">RunPod Serverless</option>
+            <option value="modal">Modal / custom HTTPS</option>
+            <option value="replicate">Replicate</option>
+          </select></label>
+        <label>Endpoint<input id="cloudEndpoint"></label>
+        <label>API key (this PC only)<input id="cloudKey" type="password" autocomplete="off"></label>
+        <p class="muted">Free option: open the Kaggle / Colab notebooks in the <code>cloud/</code> folder of the zip —
+          they run on <em>your</em> free GPU quota and download/upload dataset zips. No credentials are used by LumiAI itself.</p>
+      </div>
+      <button class="primary" id="saveCompute" type="button">Save compute</button> <span id="computeMsg" class="muted"></span>
+      </div>
+    </div>
+    <div>
+      <h3>Connections</h3>
+      <div id="clConns"></div><div id="clJob"></div>
+    </div>
+  </div>
+</section>
+<section id="tab-storage" class="panel hidden">
+  <div class="page-head"><div><h2>Storage</h2><p class="sub">Choose where each kind of data lives. Over a local cap, the least-recently-used items move to your Google Cloud bucket and come back automatically when needed.</p></div>
+    <div class="actions"><button id="stOffload" class="primary" type="button">Offload now</button><button id="stRefresh" type="button">Refresh</button></div></div>
+  <div class="card-s">
+    <div class="row"><label>Cloud bucket connection<select id="stConn"></select></label><div class="muted" id="stDisk" style="align-self:end"></div></div>
+    <div class="usage" id="stUsage"><i class="skel" style="width:100%"></i></div>
+    <div class="legend"><span><i class="sw-local"></i>On this Mac</span><span><i class="sw-cloud"></i>Cloud copy</span></div>
+  </div>
+  <div class="card-s"><table class="vt tiers"><thead><tr><th>Data</th><th>Where</th><th>Local cap (GB)</th><th>On this Mac</th><th>In the cloud</th><th>Bucket folder</th><th></th></tr></thead><tbody id="stRows"><tr><td colspan="7"><i class="skel" style="width:100%"></i></td></tr></tbody></table>
+    <div class="row"><button class="primary" id="stSave" type="button">Save storage settings</button><span id="stMsg" class="muted"></span></div>
+    <p class="muted"><b>Local</b>: stays on this Mac. <b>Both</b>: kept here and backed up to the bucket. <b>Cloud</b>: lives in the bucket, pulled back on demand. Uploads are resumable and checked by SHA-256; files the bucket already has are skipped. Nothing is removed from this Mac until its cloud copy is verified.</p>
+    <div id="stJob"></div></div>
+  <div class="card" id="cfCard"><div class="card-h"><b>Cloud-first models</b>
+    <label class="muted"><input type="checkbox" id="cfOn"> Cloud-first: models, LLM GGUFs, voices &amp; runtime downloads live in your bucket; this Mac keeps a cache</label></div>
+    <div class="actions"><label>Local cache cap <input type="number" id="cfCap" min="0" step="1" placeholder="no cap" style="width:90px"> GB</label>
+      <button id="cfSave" type="button">Save</button><button id="cfMove" class="primary" type="button">Move everything to cloud now</button></div>
+    <p class="muted">Models must be on the Mac to run: picking a cloud-only one downloads it first (resumable, checksum-verified). Over the cap, the least-recently-used models are freed, only after their bucket copy is verified. "Keep on this Mac" pins one.</p>
+    <table class="tbl"><thead><tr><th>Model / item</th><th>Where</th><th>Size</th><th></th></tr></thead><tbody id="cfRows"></tbody></table>
+    <div id="cfJob"></div></div>
+  <div class="page-head sub2"><div><h2>Google Cloud features</h2><p class="sub">Optional and off by default. Each one says what it costs before you turn it on. LumiAI never enables APIs or creates billable resources on your project by itself.</p></div></div>
+  <div id="gcpFeatures" class="feat-grid"><div class="card-s"><i class="skel" style="width:100%"></i></div></div>
+  <p class="muted" id="gcpCreds"></p>
+</section>
+<section id="tab-library" class="panel hidden">
+  <div class="page-head"><div><h2>Library</h2><p class="sub">Every output with its JSON sidecar, plus all jobs.</p></div></div>
+  <p class="muted">Every output has a JSON sidecar so other tools (and LumiAI itself) can read prompts, seeds, models, refs.</p>
+  <div id="library" class="gallery"></div>
+  <h3>Jobs</h3>
+  <div id="jobList"></div>
+</section>
+<section id="tab-settings" class="panel hidden">
+  <div class="page-head"><div><h2>Settings</h2><p class="sub">Hardware, updates, AI providers, phone access and advanced model overrides.</p></div></div>
+  <div class="card lc-card" id="lumiConnect">
+    <div class="lc-heading"><img src="/ui/brand/lumi-connect/icon.svg" width="44" height="44" alt="Lumi Connect red X"><div><h3>Lumi Connect</h3><p class="muted">Use your ChatGPT plan as a backup for main Chat.</p></div></div>
+    <p>Eligible requests use your ChatGPT plan or credits balance and are subject to its limits. Lumi Connect never switches to a separately billed API provider. Sign-in tokens stay in the OS Keychain and are not written to Lumi's files.</p>
+    <p class="muted" id="lcNativeNote">Sign-in and account controls require LumiAI’s native desktop app. Browser and LAN clients cannot connect an account here.</p>
+    <fieldset id="lcControls" disabled>
+      <label>ChatGPT account<select id="lcAccount"><option value="">Add a ChatGPT account…</option></select></label>
+      <div class="lc-actions">
+        <button type="button" id="lcSignIn" class="lc-signin"><img src="/ui/brand/lumi-connect/chatgpt-logo-white.svg" width="20" height="20" alt="">Continue with ChatGPT</button>
+        <button type="button" id="lcCancel" disabled>Cancel sign-in</button>
+        <button type="button" id="lcModels" disabled>Load models</button>
+        <button type="button" id="lcDisconnect" disabled>Disconnect</button>
+      </div>
+      <div class="lc-grid">
+        <label>ChatGPT plan model<select id="lcModel" disabled><option value="">Sign in, then load eligible models</option></select></label>
+        <label>Route<select id="lcMode"><option value="local_only">Local only</option><option value="local_first">Prefer local, use backup if unavailable</option><option value="backup">Use backup now</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="lcCloudConsent"> Allow cloud model requests (current message and system prompt)</label>
+      <label class="chk"><input type="checkbox" id="lcPlanConsent"> Allow Lumi Connect to use my ChatGPT plan or credits for eligible requests</label>
+      <label class="chk"><input type="checkbox" id="lcShareHistory"> Also share recent Lumi chat history with ChatGPT</label>
+      <label class="chk"><input type="checkbox" id="lcShareMemory"> Also share retrieved Lumi memory with ChatGPT</label>
+      <p class="muted">History and retrieved memory are separate opt-ins, off by default. Private ChatGPT conversations are never imported. Backup replies are not used to teach or train Lumi, and this route does not apply to agents, VTuber, calls, or autonomous tasks.</p>
+      <button type="button" id="lcSave" class="primary">Save Lumi Connect settings</button>
+    </fieldset>
+    <div class="lc-footer"><span id="lcStatus" class="muted" role="status">Local only. No account connected.</span><a href="https://chatgpt.com/settings/usage" id="lcManageUsage" target="_blank" rel="noopener noreferrer">Manage usage</a></div>
+  </div>
+  <div class="card" id="aiProviders" style="margin:0 0 18px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)">
+    <h3 style="margin:0 0 6px">AI Providers</h3>
+    <p class="muted">API keys are stored in the macOS Keychain only — never in LumiAI's files or logs. Agents can use any provider, or stay on Lumi's local models. <b>Use outputs for training</b> starts <b>off</b> for every cloud provider (turn it on yourself only when that provider's terms allow it). Local Lumi models stay allowed for training. ChatGPT plan backup is the Lumi Connect card above: it uses Sign in with ChatGPT, not these API keys, and its replies are never training data.</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin:8px 0">
+      <label class="muted">Global default model
+        <select id="provDefault"></select>
+      </label>
+      <label class="muted"><input type="checkbox" id="provFallback" checked> Fall back to local if a key fails</label>
+      <button type="button" id="provSwitchLocal" class="primary">Switch all agents to Lumi's model</button>
+    </div>
+    <div id="provRows" class="list"><div class="empty">Loading…</div></div>
+    <div id="provMsg" class="muted" style="margin-top:8px"></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>Hardware</h3><pre id="hwInfo"></pre>
+      <h3>Storage &amp; Google Cloud</h3>
+      <p class="muted">Local / Cloud / Both per data type, local size caps, and opt-in Google Cloud features live on the <a href="#storage" data-go="storage">Storage</a> page.</p>
+    </div>
+    <div>
+      <h3>Models &amp; LoRA</h3>
+      <details class="adv"><summary>Advanced: model repo overrides</summary>
+      <p class="muted">Normally you pick models with the switcher at the top of each page. These override the repo ids.</p>
+      <label>Anime image model<input id="sImage"></label>
+      <label>General image model<input id="sGeneral"></label>
+      <label>Video base<input id="sVideo"></label>
+      <label>Active LoRA<input id="sLora"></label>
+      <label>LoRA strength<input id="sLoraScale" type="number" step="0.05"></label>
+      </details>
+      <h3>LAN / phone</h3>
+      <label><input type="checkbox" id="sLan"> Allow LAN access (restart required)</label>
+      <div class="muted">The backend stays on 127.0.0.1. Use Remote access for a Cloudflare Tunnel. Token: <code id="sToken"></code></div>
+      <button id="changeServer">Change server…</button>
+      <button class="primary big" id="saveSettings">Save settings</button>
+      <div id="saveMsg" class="muted"></div>
+    </div>
+  </div>
+  <div class="card upd-card" id="lumiUpdate">
+    <div class="upd-head">
+      <div>
+        <h3>Updates</h3>
+        <p class="muted">A read-only fine-grained token stays in the macOS Keychain. Lumi checks on launch and every few hours, then installs and restarts herself when she is idle.</p>
+      </div>
+      <div id="updVersionPill" class="pill">v…</div>
+    </div>
+    <div id="updTokenWarn" class="upd-warn">No GitHub token set. Paste a read-only fine-grained token (Contents: Read-only on grimvirusoffical-source/LumiAI) to check for updates.</div>
+    <label>GitHub token
+      <input id="updToken" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="github_pat_…">
+    </label>
+    <div class="upd-actions">
+      <button type="button" id="updSaveToken">Save token</button>
+      <button type="button" id="updClearToken" class="ghost" disabled>Clear token</button>
+      <span id="updTokenState" class="pill">No token</span>
+    </div>
+    <p id="updStatusLine" class="upd-line" role="status"></p>
+    <p id="updNotes" class="upd-notes muted hidden"></p>
+    <button type="button" id="updCheck" class="upd-link" disabled>Check now</button>
+    <p class="muted">She will not install or restart during a stream, a generation, or another job. Your data, memory, models and other Keychain items are left alone.</p>
+  </div>
+  <div class="card upd-card" id="lumiRemote">
+    <div class="upd-head">
+      <div>
+        <h3>Remote access</h3>
+        <p class="muted">Lumi listens on this Mac only. Connect Cloudflare opens a browser sign-in, creates a named tunnel, and routes the hostname you pick. Cloudflare Access has to allow only your identity.</p>
+      </div>
+    </div>
+    <label>Hostname<input id="cfHost" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="lumi.example.com"></label>
+    <label>Access team<input id="cfTeam" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="your-team.cloudflareaccess.com"></label>
+    <label>Application AUD<input id="cfAud" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="audience tag from the Access app"></label>
+    <label>Allowed email<input id="cfEmail" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="you@example.com"></label>
+    <div class="upd-actions"><button type="button" class="primary" id="cfConnect">Connect Cloudflare</button></div>
+    <p id="cfStatus" class="upd-line" role="status"></p>
+  </div>
+</section>
+</main>
+</div>
+<dialog id="lcWelcome" aria-labelledby="lcWelcomeTitle"><h2 id="lcWelcomeTitle">Your ChatGPT plan is connected</h2><p>When you enable backup, eligible main Chat requests in Lumi use your ChatGPT plan or credits balance. Manage usage and limits in ChatGPT settings. Local only stays selected until you choose another route and save.</p><div class="row"><button type="button" id="lcGotIt" class="primary">Got it</button><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage</a></div></dialog>
+<script src="ui/app.js?v20261018btn"></script>
+<script src="ui/lumi.js?v20261015b"></script>
+<script src="ui/shell.js?v20261017h26"></script>
+<script src="ui/lumi-connect.js?v20261018b"></script>
+<script src="ui/vtuber/progress.js"></script>
+<script src="ui/vtuber/texting.js?v20261017h23"></script>
+<script src="ui/updates.js?v20261018u3"></script>
+<script src="ui/remote.js?v20261018r"></script>
+</body>
+</html>

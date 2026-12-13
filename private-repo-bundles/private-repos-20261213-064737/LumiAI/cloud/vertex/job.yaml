@@ -1,0 +1,18 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: n1-standard-8
+      acceleratorType: NVIDIA_TESLA_T4
+      acceleratorCount: 1
+    replicaCount: 1
+    diskSpec: {bootDiskType: pd-ssd, bootDiskSizeGb: 200}
+    containerSpec:
+      imageUri: us-docker.pkg.dev/deeplearning-platform-release/gcr.io/pytorch-cu121.2-2.py310
+      command: ["bash", "-c"]
+      args:
+        - |
+          set -e
+          pip install -q "toxicai @ git+REPO_URL@lumi-0.3.0-mac-vtuber#subdirectory=backend" diffusers peft transformers accelerate bitsandbytes
+          gsutil cp gs://lumi-ai-reviews-c046c0-lumi/cloud_jobs/JOB_ZIP /tmp/job.zip && mkdir -p /tmp/job && cd /tmp/job && unzip -q /tmp/job.zip
+          python -c "from toxicai.lumi.cloud_train import main; main('/tmp/job', '/gcs/lumi-ai-reviews-c046c0-lumi/cloud_runs', '/gcs/lumi-ai-reviews-c046c0-lumi/cloud_runs')"
+          gsutil cp /gcs/lumi-ai-reviews-c046c0-lumi/cloud_runs/*-cloud-*.zip gs://lumi-ai-reviews-c046c0-lumi/models/
+scheduling: {timeout: 10800s, strategy: SPOT}

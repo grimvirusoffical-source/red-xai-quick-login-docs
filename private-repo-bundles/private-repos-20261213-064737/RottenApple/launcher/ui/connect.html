@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connections</title>
+<link rel="icon" type="image/png" href="icons/rotten-apple-32.png">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<main class="page">
+  <h1>Connections</h1>
+  <p class="muted">Rotten Apple stores its data in <strong>RedX</strong> (required). <strong>Gendragoon</strong> is optional storage for files. Connecting never shares a password: you approve in the other app and Rotten Apple receives a key that you can revoke there.</p>
+  <p id="banner" class="banner hidden" role="status"></p>
+  <ul id="services" class="apps"></ul>
+  <section id="request" class="sheet hidden" role="dialog" aria-labelledby="req-h"></section>
+  <p class="muted small">If a service cannot open this window by itself, it shows a code: choose <em>I have a code</em> and paste it. Terminal equivalent: <code class="mono">ra-launcher connect redx</code>.</p>
+</main>
+<script src="theme.js"></script>
+<script src="connect.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-11-04T00:52:37.992861+00:00",
+  "repository": "grimvirusoffical-source/red-xai-kamatera-recovery",
+  "repositoryPrivateVerified": true,
+  "privacyRecheckedByDocumentationTask": true,
+  "releaseTag": "cms-pair-20261103T233919Z",
+  "releaseUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/tag/cms-pair-20261103T233919Z",
+  "published": true,
+  "publishedUtc": "2026-11-04T00:42:20Z",
+  "draftDownloadCheckedBeforePublication": true,
+  "draftDownloadEvidence": "parent verified three fresh downloads, exact hashes/sizes and protected local ACLs before publication",
+  "assets": [
+    {
+      "name": "pair.age",
+      "bytes": 10440,
+      "sha256": "b185969aae2b325b6ede942adafed864ed2203b09aedee6ed8e80b35bf6171d0",
+      "publishedAssetUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/download/cms-pair-20261103T233919Z/pair.age",
+      "freshDownloadSha256Matched": true,
+      "freshDownloadSizeMatched": true,
+      "publishedApiDigestMatched": true
+    },
+    {
+      "name": "cms-pair-verification-20261103T233919Z.json",
+      "bytes": 1197,
+      "sha256": "3b90c8719992b3b704b6a8485dca96f00034a465c51ba9a415beecd44fc11d3f",
+      "publishedAssetUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/download/cms-pair-20261103T233919Z/cms-pair-verification-20261103T233919Z.json",
+      "freshDownloadSha256Matched": true,
+      "freshDownloadSizeMatched": true,
+      "publishedApiDigestMatched": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 185,
+      "sha256": "4cb83d30cbac725ed47fb254c4f1470e1d571e6c59c32b03b8681a4606a269fe",
+      "publishedAssetUrl": "https://github.com/grimvirusoffical-source/red-xai-kamatera-recovery/releases/download/cms-pair-20261103T233919Z/SHA256SUMS",
+      "freshDownloadSha256Matched": true,
+      "freshDownloadSizeMatched": true,
+      "publishedApiDigestMatched": true
+    }
+  ],
+  "downloadDirectoryProtection": "parent verified protected owner-local ACLs for fresh asset downloads",
+  "fullAgeAuthentication": true,
+  "pairSha256": "41002e46e56ac9176650dcc056950216f7942b812fa1719979092ca4424ed571",
+  "onServerRestoredApplicationMatched": true,
+  "offServerReplacementApplicationRestorePerformed": false,
+  "transportCoordinatorCompleted": false,
+  "transportWriteRepeated": false,
+  "transportRecovery": "single retained ciphertext record recovered through existing normal owner-authenticated native API; independent full size/hash and local age authentication passed",
+  "privateCmsResumedHealthy": true,
+  "cmsStateUnchangedIndependentOwnerReadback": {
+    "revision": 4,
+    "sha256": "18480c410f5f9c3314f2ce3e811d539ae4104822678288fdda288117b322d4e6"
+  },
+  "plaintextUploaded": false,
+  "privateIdentityUploaded": false,
+  "cmsServiceKeyUploaded": false,
+  "originalAccountDataCaptured": false,
+  "fullServerCaptured": false,
+  "postCaptureChangesIncluded": false,
+  "documentationTaskScope": "metadata-only; no artifact download, ciphertext/plaintext/key/identity read, server/browser action, source capture or release mutation"
+}

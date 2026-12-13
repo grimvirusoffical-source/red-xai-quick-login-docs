@@ -1,0 +1,170 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  # PRs that touch the Mac build run the macOS job only (build + sign + verify). Nothing is published.
+  pull_request:
+    paths:
+      - ".github/workflows/release.yml"
+      - "desktop/**"
+      - "scripts/sign_mac_adhoc.sh"
+      - "scripts/fetch_uv_mac.sh"
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.13.1"
+  UV_SHA256_AARCH64: "cfe454573412ff7380d15fc7dae5997ab53ffce72fce0a78e91ddbc84001acd2"
+
+jobs:
+  resources:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build Red-XAI-Hunt
+        working-directory: red-xai-hunt
+        run: npm ci && npm run build
+
+      - name: Release notes
+        run: |
+          set -euo pipefail
+          NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
+          if [ -z "$NOTES" ]; then
+            NOTES="$(git log -1 --pretty=%B)"
+          fi
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.txt"
+
+      - name: Pack the update bundle
+        env:
+          PYTHONPATH: backend
+        run: |
+          set -euo pipefail
+          VER="${GITHUB_REF_NAME#v}"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/LumiAI-${VER}-resources.tar.gz"
+          python -m toxicai.updater.bundle \
+            --src . --out dist --version "$VER" --url "$URL" \
+            --notes-file "$RUNNER_TEMP/notes.txt" --pack-shell
+          python -c 'import json,pathlib; m=json.loads(pathlib.Path("dist/lumi-update.json").read_text()); assert {"version","url","sha256","notes"}<=set(m) and len(m["sha256"])==64; print(m["version"], m["sha256"])'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumi-resources
+          path: |
+            dist/LumiAI-*-resources.tar.gz
+            dist/LumiAI-*-resources.tar.gz.sha256
+            dist/lumi-update.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes.txt
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build Red-XAI-Hunt
+        working-directory: red-xai-hunt
+        run: npm ci && npm run build
+
+      - name: Bundle the arm64 uv binary (pinned, sha256-checked)
+        run: |
+          set -euo pipefail
+          dir=desktop/vendor/mac/arm64
+          mkdir -p "$dir"
+          curl -sSfL -o /tmp/uv.tar.gz "https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/uv-aarch64-apple-darwin.tar.gz"
+          echo "${UV_SHA256_AARCH64}  /tmp/uv.tar.gz" | shasum -a 256 -c -
+          tar xzf /tmp/uv.tar.gz -C /tmp
+          install -m 755 /tmp/uv-aarch64-apple-darwin/uv "$dir/uv"
+
+      - name: Build LumiAI.app (arm64)
+        working-directory: desktop
+        env:
+          # A Developer ID, when grim adds one, is used by electron-builder. Without it the app is
+          # ad-hoc signed in the next step, so it never ships with Electron's stock "Electron" signature.
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          set -euo pipefail
+          npm ci
+          if [ -z "${CSC_LINK:-}" ]; then unset CSC_LINK CSC_KEY_PASSWORD; fi
+          npx electron-builder --mac dir --arm64
+          test -d release/mac-arm64/LumiAI.app
+
+      - name: Ad-hoc sign as ai.lumi.desktop (no Developer ID)
+        env:
+          HAS_DEVELOPER_ID: ${{ secrets.MAC_CSC_LINK != '' }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_DEVELOPER_ID" = "true" ]; then
+            echo "Developer ID present: electron-builder signed the app"
+          else
+            bash scripts/sign_mac_adhoc.sh desktop/release/mac-arm64/LumiAI.app ai.lumi.desktop
+          fi
+
+      - name: Zip and verify the signature
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          VER="$(node -p "require('./package.json').version")"
+          zip="release/LumiAI-${VER}-mac-arm64.zip"
+          rm -f "$zip"
+          ditto -c -k --sequesterRsrc --keepParent release/mac-arm64/LumiAI.app "$zip"
+          unzip -l "$zip" | grep -q "LumiAI.app/"
+          check="$(mktemp -d)"
+          ditto -x -k "$zip" "$check"
+          codesign --verify --deep --strict --verbose=2 "$check/LumiAI.app"
+          codesign -dv "$check/LumiAI.app" 2>&1 | tee "$check/sig.txt"
+          grep -q '^Identifier=ai.lumi.desktop$' "$check/sig.txt"
+          shasum -a 256 "$zip" | awk '{print $1 "  " $2}' > "$zip.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumi-macos-arm64
+          path: |
+            desktop/release/LumiAI-*-mac-arm64.zip
+            desktop/release/LumiAI-*-mac-arm64.zip.sha256
+          if-no-files-found: error
+          retention-days: ${{ startsWith(github.ref, 'refs/tags/v') && 30 || 5 }}
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [resources, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          find release-assets -type f -print
+          notes="release-assets/release-notes/notes.txt"
+          mapfile -t files < <(find release-assets -type f ! -name notes.txt | sort)
+          test "${#files[@]}" -ge 5
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+            --title "LumiAI ${GITHUB_REF_NAME#v}" \
+            --notes-file "$notes"

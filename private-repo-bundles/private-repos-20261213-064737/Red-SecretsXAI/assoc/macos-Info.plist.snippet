@@ -1,0 +1,40 @@
+<!-- Snippet for a macOS app bundle Info.plist: UTI + file type for .Red_SecretXAI -->
+<key>CFBundleDocumentTypes</key>
+<array>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>Red-SecretsXAI Sealed File</string>
+    <key>CFBundleTypeRole</key>
+    <string>Viewer</string>
+    <key>LSHandlerRank</key>
+    <string>Owner</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>com.redsecretsxai.sealed</string>
+    </array>
+    <key>CFBundleTypeIconFile</key>
+    <string>red_x</string>
+  </dict>
+</array>
+<key>UTExportedTypeDeclarations</key>
+<array>
+  <dict>
+    <key>UTTypeIdentifier</key>
+    <string>com.redsecretsxai.sealed</string>
+    <key>UTTypeDescription</key>
+    <string>Red-SecretsXAI sealed file</string>
+    <key>UTTypeConformsTo</key>
+    <array>
+      <string>public.data</string>
+    </array>
+    <key>UTTypeTagSpecification</key>
+    <dict>
+      <key>public.filename-extension</key>
+      <array>
+        <string>Red_SecretXAI</string>
+      </array>
+      <key>public.mime-type</key>
+      <string>application/x-red-secretsxai</string>
+    </dict>
+  </dict>
+</array>

@@ -1,0 +1,4 @@
+RSXI_1 {
+  global: rsxi_*;
+  local: *;
+};

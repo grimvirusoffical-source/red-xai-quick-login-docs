@@ -1,0 +1,78 @@
+{
+  "applicationDataCaptured": false,
+  "applicationRestoreVerification": "not-run",
+  "ciphertextHashes": "verified",
+  "fullAgeAuthentication": "verified",
+  "repositories": [
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "e52f6bbb8eb6b6a9ca3e860cdda2dbcef9bcee51",
+      "name": "accounts",
+      "refCount": 3
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "f752eb8eda2632bfcf577e40c36cf7e0353077d5",
+      "name": "bridge",
+      "refCount": 20
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "b568311d385ba4a03ea52ac08f12bf9c44f6e2ed",
+      "name": "cli",
+      "refCount": 4
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "7a64a333a04d0f63bad8734c92a39300914d71ef",
+      "name": "quick-login",
+      "refCount": 4
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "d9da1a371dffbbdab2d79f8dceb3eb7a191f8592",
+      "name": "redx",
+      "refCount": 9
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "68b438e55bc25cc40e0b5c708e551c4e9b5e17aa",
+      "name": "vortex",
+      "refCount": 19
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "bb6aabb64d6ee07e4f9bebf9f1f1d0de0e282495",
+      "name": "website",
+      "refCount": 5
+    }
+  ],
+  "schema": "redx-git-source-snapshot/v1",
+  "serverCaptureComplete": false,
+  "snapshotId": "source-20261103T042832Z-27309df09080",
+  "strictSourceTar": "verified",
+  "trustedTransferSha256": "c6ac760b21b1fa50e0cb387b53093429811108b693de3c28cf084c12678adcd9",
+  "verifiedUtc": "2026-11-03T04:37:18.759226+00:00",
+  "workingTreeContentCaptured": false
+}

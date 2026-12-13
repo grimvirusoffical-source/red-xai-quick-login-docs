@@ -1,0 +1,192 @@
+Attributes: Application, 0x117c9b840, pid: 10202, label: 'Messages'
+Element subtree:
+ →Application, 0x117c9b840, pid: 10202, label: 'Messages'
+    Window (Main), 0x117c9b980, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x117c9bac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x117c9bc00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x117c9bd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x117c9be80, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x1176a8000, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1176a8140, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1176a8280, {{10.0, 32.0}, {320.0, 1334.0}}
+                  Other, 0x1176a83c0, {{10.0, 32.0}, {320.0, 1334.0}}
+                    Other, 0x1176a8500, {{10.0, 32.0}, {320.0, 1334.0}}
+                      NavigationBar, 0x1176a8640, {{10.0, 32.0}, {320.0, 114.0}}, identifier: 'ChatKit.CKSendMenuPopoverContainerView'
+                        SearchField, 0x1176a8780, {{26.0, 87.0}, {288.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                          Button, 0x1176a88c0, {{280.0, 98.0}, {18.0, 22.5}}, identifier: 'Dictate', label: 'Dictate'
+                          Image, 0x1176a8a00, {{38.0, 98.5}, {20.5, 20.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Button, 0x1176a8b40, {{280.0, 98.0}, {18.0, 22.5}}, identifier: 'Dictate', label: 'Dictate'
+                      Other, 0x1176a8c80, {{10.0, 32.0}, {320.0, 1334.0}}
+                        Other, 0x1176a8dc0, {{10.0, 32.0}, {320.0, 1334.0}}
+                          Other, 0x1176a8f00, {{10.0, 32.0}, {320.0, 1334.0}}
+                            CollectionView, 0x1176a9040, {{10.0, 32.0}, {320.0, 1334.0}}, identifier: 'ConversationList', label: 'Conversations'
+                              Other, 0x1176a9180, {{10.0, 32.0}, {320.0, 1334.0}}
+                              Other, 0x1176a92c0, {{10.0, 32.0}, {320.0, 1334.0}}
+                                Other, 0x1176a9400, {{10.0, 32.0}, {320.0, 163.8}}
+                              Other, 0x1176a9540, {{10.0, 32.0}, {320.0, 1334.0}}
+                              Cell, 0x1176a9680, {{26.0, 146.0}, {288.0, 86.5}}, label: '+1 (888) 555-1212, 1/1/01 ', Selected
+                                Other, 0x1176a97c0, {{26.0, 146.0}, {288.0, 86.5}}
+                                  Other, 0x1176a9900, {{26.0, 146.0}, {288.0, 86.5}}
+                                    Other, 0x1176a9a40, {{26.0, 146.0}, {288.0, 86.5}}
+                                Cell, 0x1176a9b80, {{26.0, 146.0}, {288.0, 86.5}}, label: '+1 (888) 555-1212, 1/1/01 '
+                                  StaticText, 0x1176a9cc0, {{109.0, 158.5}, {148.0, 20.5}}, label: '+1 (888) 555-1212'
+                                  StaticText, 0x1176a9e00, {{259.0, 160.0}, {39.0, 18.0}}, label: '1/1/01 '
+                                  Other, 0x1176a9f40, {{262.0, 180.0}, {36.0, 20.0}}
+                                    Image, 0x1176aa080, {{280.0, 180.0}, {18.0, 20.0}}
+                                    Image, 0x1176aa1c0, {{262.0, 180.0}, {18.0, 20.0}}
+                              Cell, 0x1176aa300, {{26.0, 232.5}, {288.0, 86.5}}, label: '+1 (555) 564-8583, 1/1/01 '
+                                Other, 0x1176aa440, {{26.0, 232.5}, {288.0, 86.5}}
+                                Cell, 0x1176aa580, {{26.0, 232.5}, {288.0, 86.5}}, label: '+1 (555) 564-8583, 1/1/01 '
+                                  StaticText, 0x1176aa6c0, {{109.0, 245.0}, {148.0, 20.5}}, label: '+1 (555) 564-8583'
+                                  StaticText, 0x1176aa800, {{259.0, 246.5}, {39.0, 18.0}}, label: '1/1/01 '
+                                  Other, 0x1176aa940, {{262.0, 266.5}, {36.0, 20.0}}
+                                    Image, 0x1176aaa80, {{280.0, 266.5}, {18.0, 20.0}}
+                                    Image, 0x1176aabc0, {{262.0, 266.5}, {18.0, 20.0}}
+                              Other, 0x1176aad00, {{109.0, 318.0}, {189.0, 1.0}}
+                                Other, 0x1176aae40, {{109.0, 318.0}, {189.0, 1.0}}
+                              Other, 0x1176aaf80, {{297.0, 146.0}, {30.0, 1198.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x1176ab0c0, {{324.0, 1186.0}, {3.0, 155.0}}
+                              Other, 0x1176ab200, {{297.0, 146.0}, {30.0, 1198.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x1176ab340, {{324.0, 1186.0}, {3.0, 155.0}}
+                      Other, 0x1176ab480, {{10.0, 32.0}, {320.0, 1334.0}}
+                        Other, 0x1176ab5c0, {{10.0, 32.0}, {320.0, 1334.0}}
+                  Other, 0x1176ab700, {{10.0, 32.0}, {320.0, 1334.0}}
+                    Other, 0x1176ab840, {{10.0, 32.0}, {320.0, 1334.0}}
+                      Other, 0x1176ab980, {{10.0, 32.0}, {320.0, 1334.0}}
+                        Other, 0x1176abac0, {{10.0, 32.0}, {320.0, 1334.0}}
+                          Other, 0x1176abc00, {{10.0, 32.0}, {320.0, 1334.0}}
+                            Other, 0x1176abd40, {{10.0, 32.0}, {320.0, 1334.0}}
+                        Other, 0x1176abe80, {{10.0, 32.0}, {320.0, 1334.0}}
+                          Other, 0x1176bc000, {{10.0, 32.0}, {320.0, 1334.0}}
+                Other, 0x1176bc140, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x1176bc280, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    NavigationBar, 0x1176bc3c0, {{0.0, 32.0}, {1032.0, 95.5}}, identifier: 'ChatKit.CKSendMenuPopoverContainerView'
+                      Button, 0x1176bc500, {{651.0, 32.0}, {60.0, 60.0}}, label: 'Contact photo'
+                        Image, 0x1176bc640, {{651.0, 32.0}, {60.0, 60.0}}
+                      Button, 0x1176bc780, {{587.5, 87.0}, {187.0, 32.5}}, identifier: 'ConversationTitle', label: '+1 (888) 555-1212'
+                    Other, 0x1176bc8c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x1176bca00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x1176bcb40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x1176bcc80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            Other, 0x1176bcdc0, {{330.0, 1313.0}, {702.0, 63.0}}, identifier: 'MessageEntryView'
+                              Other, 0x1176bcf00, {{330.0, 1313.0}, {702.0, 63.0}}
+                                Button, 0x1176bd040, {{352.0, 1314.0}, {40.0, 40.0}}, label: 'add'
+                              Other, 0x1176bd180, {{330.0, 1313.0}, {702.0, 63.0}}
+                                Other, 0x1176bd2c0, {{330.0, 1313.0}, {702.0, 63.0}}
+                                  Other, 0x1176bd400, {{330.0, 1313.0}, {702.0, 63.0}}
+                                    Other, 0x1176bd540, {{330.0, 1313.0}, {702.0, 63.0}}
+                                      Other, 0x1176bd680, {{330.0, 1313.0}, {702.0, 63.0}}
+                                        Other, 0x1176bd7c0, {{330.0, 1313.0}, {1032.0, 63.0}}
+                                    Other, 0x1176bd900, {{330.0, 1313.0}, {702.0, 63.0}}
+                                      Other, 0x1176bda40, {{330.0, 1313.0}, {1032.0, 63.0}}
+                              Other, 0x1176bdb80, {{546.0, 1313.5}, {444.0, 40.5}}
+                                ScrollView, 0x1176bdcc0, {{546.0, 1313.5}, {444.0, 40.5}}
+                                  TextField, 0x1176bde00, {{557.0, 1313.5}, {388.5, 40.5}}, identifier: 'messageBodyField', label: 'Message', placeholderValue: 'iMessage'
+                                    Other, 0x1176bdf40, {{557.0, 1313.5}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                                      Other, 0x1176be080, {{557.0, 1313.5}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                        Other, 0x1176be1c0, {{549.8, 1300.0}, {16.5, 16.5}}
+                                        Other, 0x1176be300, {{557.0, 1313.5}, {2.0, 0.0}}
+                                      Other, 0x1176be440, {{557.0, 1313.5}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                        Other, 0x1176be580, {{549.8, 1300.0}, {16.5, 16.5}}
+                                        Other, 0x1176be6c0, {{557.0, 1313.5}, {2.0, 0.0}}
+                                    Other, 0x1176be800, {{912.5, 1313.5}, {30.0, 40.5}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x1176be940, {{939.5, 1315.0}, {3.0, 36.0}}
+                                    Other, 0x1176bea80, {{557.0, 1330.8}, {388.5, 20.2}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x1176bebc0, {{560.0, 1348.0}, {874.5, 3.0}}
+                                  Other, 0x1176bed00, {{546.0, 1313.8}, {439.0, 20.2}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x1176bee40, {{549.0, 1331.0}, {920.0, 3.0}}
+                                  Other, 0x1176bef80, {{952.0, 1330.5}, {30.0, 6.5}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x1176bf0c0, {{979.0, 1298.0}, {3.0, 36.0}}
+                                  Other, 0x1176bf200, {{952.0, 1330.5}, {30.0, 6.5}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x1176bf340, {{979.0, 1298.0}, {3.0, 36.0}}
+                                  Other, 0x1176bf480, {{546.0, 1313.8}, {439.0, 20.2}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x1176bf5c0, {{549.0, 1331.0}, {920.0, 3.0}}
+                                Button, 0x1176bf700, {{958.0, 1323.0}, {22.0, 22.0}}
+                                  Other, 0x1176bf840, {{958.0, 1323.0}, {22.0, 22.0}}
+                                    Other, 0x1176bf980, {{958.0, 1323.0}, {22.0, 22.0}}
+                                      Button, 0x1176bfac0, {{958.0, 1323.0}, {22.0, 22.0}}, label: 'Dictate'
+                          CollectionView, 0x1176bfc00, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'TranscriptCollectionView', label: 'Messages'
+                            Other, 0x1176bfd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            Other, 0x1176bfe80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            Other, 0x1176d8000, {{999.0, 127.5}, {30.0, 1185.5}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x1176d8140, {{1026.0, 1303.0}, {3.0, 7.0}}
+                            Other, 0x1176d8280, {{999.0, 127.5}, {30.0, 1185.5}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x1176d83c0, {{1026.0, 1303.0}, {3.0, 7.0}}
+                    Other, 0x1176d8500, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x1176d8640, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1176d8780, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1176d88c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1176d8a00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1176d8b40, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x1176d8c80, {{212.0, 889.0}, {320.0, 456.6}}
+          Other, 0x1176d8dc0, {{212.0, 889.0}, {320.0, 456.6}}
+            Other, 0x1176d8f00, {{212.0, 889.0}, {320.0, 456.6}}
+              Other, 0x1176d9040, {{212.0, 889.0}, {320.0, 456.6}}
+                Other, 0x1176d9180, {{212.0, 889.0}, {320.0, 456.5}}
+                  CollectionView, 0x1176d92c0, {{212.0, 889.0}, {320.0, 456.5}}
+                    Cell, 0x1176d9400, {{212.0, 910.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.FunCamera.MessagesExtension', label: 'Camera'
+                      Other, 0x1176d9540, {{212.0, 910.0}, {320.0, 66.0}}
+                        Other, 0x1176d9680, {{212.0, 910.0}, {320.0, 66.0}}
+                          Image, 0x1176d97c0, {{239.0, 916.0}, {54.0, 54.0}}, identifier: 'send-menu-camera-glass'
+                        Other, 0x1176d9900, {{212.0, 910.0}, {320.0, 66.0}}
+                          StaticText, 0x1176d9a40, {{311.0, 928.5}, {81.5, 29.0}}, label: 'Camera'
+                    Cell, 0x1176d9b80, {{212.0, 976.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.mobileslideshow.PhotosMessagesApp', label: 'Photos'
+                      Other, 0x1176d9cc0, {{212.0, 976.0}, {320.0, 66.0}}
+                        Other, 0x1176d9e00, {{212.0, 976.0}, {320.0, 66.0}}
+                          Image, 0x1176d9f40, {{239.0, 982.0}, {54.0, 54.0}}, identifier: 'send-menu-photos-glass'
+                        Other, 0x1176da080, {{212.0, 976.0}, {320.0, 66.0}}
+                          StaticText, 0x1176da1c0, {{311.0, 994.5}, {72.5, 29.0}}, label: 'Photos'
+                    Cell, 0x1176da300, {{212.0, 1042.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.Stickers.UserGenerated.MessagesExtension', label: 'Stickers'
+                      Other, 0x1176da440, {{212.0, 1042.0}, {320.0, 66.0}}
+                        Other, 0x1176da580, {{212.0, 1042.0}, {320.0, 66.0}}
+                          Image, 0x1176da6c0, {{239.0, 1048.0}, {54.0, 54.0}}, identifier: 'send-menu-stickers-glass'
+                        Other, 0x1176da800, {{212.0, 1042.0}, {320.0, 66.0}}
+                          StaticText, 0x1176da940, {{311.0, 1060.5}, {83.0, 29.0}}, label: 'Stickers'
+                    Cell, 0x1176daa80, {{212.0, 1108.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.PassbookUIService.PeerPaymentMessagesExtension', label: 'Apple Cash'
+                      Other, 0x1176dabc0, {{212.0, 1108.0}, {320.0, 66.0}}
+                        Other, 0x1176dad00, {{212.0, 1108.0}, {320.0, 66.0}}
+                          Image, 0x1176dae40, {{239.0, 1114.0}, {54.0, 54.0}}, identifier: 'send-menu-pay-glass'
+                        Other, 0x1176daf80, {{212.0, 1108.0}, {320.0, 66.0}}
+                          StaticText, 0x1176db0c0, {{311.0, 1126.5}, {119.5, 29.0}}, label: 'Apple Cash'
+                    Cell, 0x1176db200, {{212.0, 1174.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.siri.AudioMessagesApp.AudioMessagesExtension', label: 'Audio'
+                      Other, 0x1176db340, {{212.0, 1174.0}, {320.0, 66.0}}
+                        Other, 0x1176db480, {{212.0, 1174.0}, {320.0, 66.0}}
+                          Image, 0x1176db5c0, {{239.0, 1180.0}, {54.0, 54.0}}, identifier: 'send-menu-audio-glass'
+                        Other, 0x1176db700, {{212.0, 1174.0}, {320.0, 66.0}}
+                          StaticText, 0x1176db840, {{311.0, 1192.5}, {60.0, 29.0}}, label: 'Audio'
+                    Cell, 0x1176db980, {{212.0, 1240.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.siri.parsec.HashtagImagesApp.HashtagImagesExtension', label: '#images'
+                      Other, 0x1176dbac0, {{212.0, 1240.0}, {320.0, 66.0}}
+                        Other, 0x1176dbc00, {{212.0, 1240.0}, {320.0, 66.0}}
+                          Image, 0x1176dbd40, {{239.0, 1246.0}, {54.0, 54.0}}, identifier: 'send-menu-hashtag-images-glass'
+                        Other, 0x1176dbe80, {{212.0, 1240.0}, {320.0, 66.0}}
+                          StaticText, 0x1176ec000, {{311.0, 1258.5}, {89.5, 29.0}}, label: '#images'
+                    Cell, 0x1176ec140, {{212.0, 1306.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.DigitalTouchBalloonProvider', label: 'Digital Touch'
+                      Other, 0x1176ec280, {{212.0, 1306.0}, {320.0, 66.0}}
+                        Other, 0x1176ec3c0, {{212.0, 1306.0}, {320.0, 66.0}}
+                          Image, 0x1176ec500, {{239.0, 1312.0}, {54.0, 54.0}}, identifier: 'send-menu-digital-touch-glass'
+                        Other, 0x1176ec640, {{212.0, 1306.0}, {320.0, 66.0}}
+                          StaticText, 0x1176ec780, {{311.0, 1324.5}, {134.0, 29.0}}, label: 'Digital Touch'
+                    Cell, 0x1176ec8c0, {{212.0, 1372.0}, {320.0, 66.0}}, identifier: 'com.apple.messages.MSMessageExtensionBalloonPlugin:0000000000:com.apple.Jellyfish.Animoji', label: 'Memoji'
+                      Other, 0x1176eca00, {{212.0, 1372.0}, {320.0, 66.0}}
+                        Other, 0x1176ecb40, {{212.0, 1372.0}, {320.0, 66.0}}
+                          Image, 0x1176ecc80, {{239.0, 1378.0}, {54.0, 54.0}}, identifier: 'send-menu-memoji-glass'
+                        Other, 0x1176ecdc0, {{212.0, 1372.0}, {320.0, 66.0}}
+                          StaticText, 0x1176ecf00, {{311.0, 1390.5}, {76.0, 29.0}}, label: 'Memoji'
+          Other, 0x1176ed040, {{212.0, 889.0}, {320.0, 456.6}}
+            Other, 0x1176ed180, {{212.0, 889.0}, {320.0, 456.6}}
+              Other, 0x1176ed2c0, {{212.0, 889.0}, {320.0, 456.6}}
+                Other, 0x1176ed400, {{212.0, 889.0}, {320.0, 456.5}}
+                  Other, 0x1176ed540, {{212.0, 889.0}, {320.0, 456.5}}
+                    Other, 0x1176ed680, {{212.0, 889.0}, {320.0, 456.5}}
+                Other, 0x1176ed7c0, {{212.0, 889.0}, {320.0, 456.5}}
+                  Other, 0x1176ed900, {{212.0, 889.0}, {320.0, 456.5}}
+    Window, 0x1176eda40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1176edb80, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1176edcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x117c9b840, pid: 10202, label: 'Messages'
+Query chain:
+ →Find: Application 'com.apple.MobileSMS'
+  Output: {
+    Application, 0x1176ede00, pid: 10202, label: 'Messages'
+  }

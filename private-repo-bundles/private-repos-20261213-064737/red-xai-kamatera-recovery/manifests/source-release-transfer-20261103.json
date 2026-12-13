@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "verifiedUtc": "2026-11-03T05:08:07.9778776Z",
+  "privateRepository": "grimvirusoffical-source/red-xai-kamatera-recovery",
+  "privateReleaseTag": "source-20261103T042832Z-27309df09080",
+  "releaseStateAtDownload": "draft; subsequently published privately at 2026-11-03T05:09:17Z without asset changes",
+  "verificationScope": "fresh_download_equality_to_independently_anchored_fully_decrypted_source_snapshot",
+  "assets": [
+    {
+      "name": "sources.age",
+      "bytes": 24766552,
+      "sha256": "988a96767e2dc94716b60b1c6699b5f72e894de1692470ae4afcae25316f60c3",
+      "freshDownload": "matched"
+    },
+    {
+      "name": "source-transfer.json",
+      "bytes": 784,
+      "sha256": "c6ac760b21b1fa50e0cb387b53093429811108b693de3c28cf084c12678adcd9",
+      "freshDownload": "matched"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 165,
+      "sha256": "2e8dde24922c3d99f0b8b482d2662c4e493fb437554e7ccb7e1653eec433dee5",
+      "freshDownload": "matched"
+    },
+    {
+      "name": "source-verification-20261103T042832Z.json",
+      "bytes": 2480,
+      "sha256": "6a6be627f7fa2e2fe402cd803c8eb288bf03cc87b97c2ae2dbd9b3de698dfcee",
+      "freshDownload": "matched"
+    }
+  ],
+  "decryptionIdentityUploaded": false,
+  "fullServerCaptured": false
+}

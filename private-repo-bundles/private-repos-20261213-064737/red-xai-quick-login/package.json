@@ -1,0 +1,1 @@
+{"name":"@red-xai/quick-login","version":"0.1.0","private":true,"description":"Standalone Red-XAI website account approval and developer client registration service","license":"UNLICENSED","engines":{"node":">=20"},"scripts":{"test":"node --test test/*.test.cjs","start":"node server.cjs"}}

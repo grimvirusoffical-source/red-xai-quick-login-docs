@@ -1,0 +1,67 @@
+Template - have an attorney review before relying on it. (Remove this line after review.)
+
+Red-SecretsXAI
+Copyright 2026 Red-XAI LLC. All rights reserved except as expressly granted
+under the Apache License, Version 2.0.
+
+This product includes software developed by Red-XAI LLC
+(support@infected-nation.com), including the librsx cryptographic core,
+the Red-SecretsXAI SDKs (Python, C++, C#, Java, JavaScript), the RSX file
+formats, and the red-X visual carrier.
+
+-------------------------------------------------------------------------------
+COPYRIGHT NOTICE
+-------------------------------------------------------------------------------
+The source code, documentation, file-format specifications, images, icons and
+other materials in this distribution are protected by copyright law and
+international treaties. They are licensed, not sold, under the Apache License,
+Version 2.0 (see LICENSE). Any redistribution must retain this NOTICE file, the
+LICENSE file, and all copyright, patent, trademark and attribution notices, as
+required by Section 4 of the Apache License. Use, copying or distribution
+outside the terms of that License may violate applicable copyright law.
+
+-------------------------------------------------------------------------------
+TRADEMARK NOTICE
+-------------------------------------------------------------------------------
+"Red-SecretsXAI", "Red-XAI", "Red-XAI LLC", "RedXAI", ".Red_SecretXAI", and the
+red-X logo and icon designs (including the files in assets/) are trademarks
+or trade dress of Red-XAI LLC. Registration status: application pending.
+
+The Apache License, Version 2.0 does NOT grant permission to use these names,
+logos or marks (see Section 6 of the License), except as reasonably needed to
+describe the origin of the software and to reproduce this NOTICE file.
+
+You may:
+  - state truthfully that your product "uses" or "is compatible with"
+    Red-SecretsXAI, without implying endorsement;
+  - refer to the unmodified project by name.
+
+You may not, without prior written permission from Red-XAI LLC:
+  - use the marks or the red-X logo as, or as part of, the name or branding of
+    your product, service, package, company or domain;
+  - distribute a modified version under the Red-SecretsXAI or Red-XAI name, or
+    with the red-X logo, in a way that suggests it is the official release;
+  - use the marks in a way that suggests sponsorship or endorsement by
+    Red-XAI LLC, or that is misleading or disparaging.
+
+Package names published by Red-XAI LLC: PyPI "red-xai-encrypt", npm
+"red-xai-encrypt", NuGet "RedXAI.Encrypt", Maven "com.redxai:red-xai-encrypt".
+
+Permission requests: support@infected-nation.com
+
+-------------------------------------------------------------------------------
+CRYPTOGRAPHY / EXPORT NOTICE
+-------------------------------------------------------------------------------
+This distribution includes cryptographic software. The country in which you
+currently reside may restrict the import, possession, use, and/or re-export of
+encryption software. BEFORE using any encryption software, check your country's
+laws, regulations and policies concerning the import, possession, use and
+re-export of encryption software. See TERMS-OF-SERVICE.md.
+
+-------------------------------------------------------------------------------
+NO WARRANTY
+-------------------------------------------------------------------------------
+This software is provided "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND
+(see Sections 7 and 8 of the Apache License). Red-SecretsXAI is pre-audit
+software. Lost passwords or recovery keys result in permanently unrecoverable
+data; Red-XAI LLC has no ability to recover them.

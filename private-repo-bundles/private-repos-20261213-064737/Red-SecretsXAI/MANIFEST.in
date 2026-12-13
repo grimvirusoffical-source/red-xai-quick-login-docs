@@ -1,0 +1,27 @@
+# Public package tree only. Internal notes never ship.
+include LICENSE NOTICE README.md PYPI-README.md SECURITY.md
+include redxai/README.md
+recursive-include redxai *
+recursive-include redsecretsxai *
+recursive-include docs *.md
+recursive-include vectors *
+recursive-include core/src *
+recursive-include core/include *
+recursive-include core/cmake *
+recursive-include core/tests *
+recursive-include core/fuzz *
+recursive-include core/tools *
+recursive-include core/vectors *
+include core/CMakeLists.txt
+exclude docs/RELEASING.md
+exclude docs/format.md
+global-exclude *.pyc __pycache__ .DS_Store *.kxai *.tmp.*
+prune .red-xai-port
+prune image-team
+prune image_team
+prune internal
+prune stress
+prune labs
+prune tests
+prune core/build*
+exclude CHANGELOG.md

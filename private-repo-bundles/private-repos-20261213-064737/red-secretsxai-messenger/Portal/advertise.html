@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Advertise · Red-SecretsXAI</title>
+<meta name="description" content="Put your banner in the Red-SecretsXAI iPhone app. From $50 a month. Pay more, get seen more.">
+<style>
+  :root{--red:#db121f;--red2:#ff5a64;--card:#141418;--line:#26262d}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0a0c;color:#ddd;font:17px/1.55 -apple-system,system-ui,sans-serif}
+  main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  .x{font-size:3rem;color:var(--red);font-weight:900;line-height:1}
+  h1{margin:.5rem 0 .5rem;color:#fff} h2{font-size:1.2rem;margin-top:2.2rem;color:#fff}
+  a{color:var(--red2)} .lead{color:#bbb;margin-top:0}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.8rem;margin-top:1rem}
+  .tier{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+  .tier b{display:block;color:#fff;font-size:1.05rem} .tier .p{font-size:1.7rem;color:#fff;font-weight:800}
+  .tier .p small{font-size:.9rem;color:#999;font-weight:500} .tier.hot{border-color:var(--red)}
+  .tier ul{margin:.5rem 0 0;padding-left:1.1rem;color:#bbb;font-size:.92rem}
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;font-size:.95rem}
+  form{display:grid;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+  label{display:grid;gap:.3rem;font-size:.9rem;color:#bbb}
+  input,textarea,select{font:inherit;color:#fff;background:#0d0d10;border:1px solid #33333b;border-radius:9px;padding:.6rem .7rem;width:100%}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem} @media(max-width:560px){.row{grid-template-columns:1fr}}
+  button{font:inherit;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:11px;padding:.8rem 1rem;cursor:pointer}
+  .note{font-size:.85rem;color:#999} .preview{border-radius:10px;overflow:hidden;aspect-ratio:6/1;background:#1b1b20;display:flex;align-items:center;padding:0 1rem;gap:.9rem}
+  .preview .t{color:#fff;font-weight:700} .preview .s{color:#aaa;font-size:.85rem}
+  .err{color:#ff6b6b;font-size:.9rem;min-height:1.2em}
+  img.sample{width:100%;border-radius:10px;display:block;margin-top:.6rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="x">✕</div>
+  <h1>Advertise in Red-SecretsXAI</h1>
+  <p class="lead">Put your banner in the Red-SecretsXAI iPhone app, on the home screen people open every time they send or read a sealed message. Ads never appear inside chats or the iMessage keyboard, and Red Secrets Plus subscribers don't see ads.</p>
+
+  <h2>How it works</h2>
+  <p>Every paid banner runs for the dates you buy. Each time the banner slot shows, the app picks an active ad at random, <b>weighted by what each advertiser pays</b>. If you pay twice as much as another advertiser, you're shown about twice as often. When no paid ads are running, the slot shows our own apps.</p>
+  <img class="sample" src="/ads/img/house-portal.png" alt="Example banner: 960 by 160 pixels">
+  <p class="note">Banner size: 960 × 160 px (6:1), PNG or JPG, plus a title (up to 40 characters), a short line (up to 60) and an https link. Tapping your banner opens your link in Safari.</p>
+
+  <h2>Plans</h2>
+  <div class="tiers">
+    <div class="tier"><b>Starter</b><div class="p">$50<small>/month</small></div><ul><li>Rotates with other ads</li><li>Weight 50</li></ul></div>
+    <div class="tier hot"><b>Boost</b><div class="p">$100<small>/month</small></div><ul><li>About 2× the Starter share</li><li>Weight 100</li></ul></div>
+    <div class="tier"><b>Featured</b><div class="p">$250<small>/month</small></div><ul><li>About 5× the Starter share</li><li>Weight 250</li></ul></div>
+    <div class="tier"><b>Custom</b><div class="p">$50+<small>/month</small></div><ul><li>Any amount from $50</li><li>Your weight = your amount</li></ul></div>
+  </div>
+  <p class="calc" id="calc">Your share of impressions = your monthly amount ÷ the total of all ads running at the same time. Example: you at $100 with two others at $50 each gets about 50% of the banner views.</p>
+
+  <h2>What we accept</h2>
+  <p>The app is rated for all ages, so ads must be suitable for everyone. No adult content, gambling, weapons, drugs or alcohol, get-rich-quick or crypto investment offers, malware, misleading claims, or ads that imitate iPhone system alerts. We review every ad before it runs and can decline any ad.</p>
+  <p class="note">Privacy: the app has no ad SDKs, no tracking and no advertising identifier, so we don't sell targeting or report on individual users. Your banner is hosted by us and shown to everyone who sees the slot.</p>
+
+  <h2>Request a slot</h2>
+  <form id="f" novalidate>
+    <div class="row">
+      <label>Business or name<input name="business" required maxlength="80" autocomplete="organization"></label>
+      <label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label>Banner title (40 max)<input name="title" required maxlength="40"></label>
+      <label>Short line (60 max)<input name="subtitle" maxlength="60"></label>
+    </div>
+    <label>Link (https)<input name="link" type="url" required placeholder="https://"></label>
+    <div class="row">
+      <label>Monthly amount (USD, from $50)
+        <select name="tier"><option value="50">Starter · $50</option><option value="100" selected>Boost · $100</option><option value="250">Featured · $250</option><option value="custom">Custom amount</option></select>
+      </label>
+      <label>Custom amount<input name="custom" type="number" min="50" step="1" placeholder="e.g. 150" disabled></label>
+    </div>
+    <div class="row">
+      <label>Start date<input name="start" type="date" required></label>
+      <label>Months<input name="months" type="number" min="1" max="12" value="1" required></label>
+    </div>
+    <label>Banner image link (optional; or attach the image to the email)<input name="image" type="url" placeholder="https://… 960×160 PNG/JPG"></label>
+    <label>Anything else<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+    <div class="preview" aria-hidden="true"><div><div class="t" id="pt">Your title</div><div class="s" id="ps">Your short line</div></div></div>
+    <div class="err" id="err" role="alert"></div>
+    <button type="submit">Create request email</button>
+    <p class="note">This opens an email to us with your details filled in. Attach your banner image and send it. We'll reply within a few days with approval and a payment link. Nothing is charged until your ad is approved.</p>
+  </form>
+
+  <p style="margin-top:2.5rem"><a href="/">Portal</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a></p>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('f'), err=document.getElementById('err');
+  var TO='grimvirusoffical@gmail.com';
+  var d=new Date(); d.setDate(d.getDate()+3); f.start.value=d.toISOString().slice(0,10); f.start.min=new Date().toISOString().slice(0,10);
+  f.tier.addEventListener('change',function(){ f.custom.disabled=f.tier.value!=='custom'; if(!f.custom.disabled) f.custom.focus(); });
+  f.title.addEventListener('input',function(){ document.getElementById('pt').textContent=f.title.value||'Your title'; });
+  f.subtitle.addEventListener('input',function(){ document.getElementById('ps').textContent=f.subtitle.value||'Your short line'; });
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var amt=f.tier.value==='custom'?Number(f.custom.value):Number(f.tier.value);
+    if(!f.business.value.trim()||!f.title.value.trim()) return err.textContent='Please fill in your business name and banner title.';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)) return err.textContent='Please enter a valid email.';
+    if(!/^https:\/\/[^\s]+\.[^\s]+/.test(f.link.value)) return err.textContent='The link must start with https://';
+    if(!(amt>=50)) return err.textContent='The minimum is $50 a month.';
+    var m=Math.max(1,Math.min(12,parseInt(f.months.value,10)||1));
+    var s=new Date(f.start.value+'T00:00:00Z'); if(isNaN(s)) return err.textContent='Please pick a start date.';
+    var en=new Date(s); en.setUTCMonth(en.getUTCMonth()+m); en.setUTCDate(en.getUTCDate()-1);
+    var body=[
+      'Ad request for the Red-SecretsXAI app','',
+      'Business: '+f.business.value.trim(),
+      'Contact email: '+f.email.value.trim(),
+      'Banner title: '+f.title.value.trim(),
+      'Short line: '+f.subtitle.value.trim(),
+      'Link: '+f.link.value.trim(),
+      'Monthly amount: $'+amt.toFixed(2),
+      'Start: '+f.start.value+'   End: '+en.toISOString().slice(0,10)+'   ('+m+' month'+(m>1?'s':'')+', total $'+(amt*m).toFixed(2)+')',
+      'Banner image: '+(f.image.value.trim()||'attached (960x160 PNG/JPG)'),
+      'Notes: '+f.notes.value.trim(),'',
+      'I confirm this ad follows the content rules at rs.red-xai.com/advertise.'
+    ].join('\n');
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent('Ad request: '+f.business.value.trim()+' ($'+amt+'/mo)')+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

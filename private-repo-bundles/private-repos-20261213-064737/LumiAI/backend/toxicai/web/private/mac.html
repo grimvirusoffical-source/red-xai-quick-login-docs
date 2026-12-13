@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumi Private — LumiAI</title>
+<link rel="stylesheet" href="/ui/tokens.css"><link rel="stylesheet" href="/ui/vtuber/reviews.css">
+<style>
+main.lp{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:16px;padding:8px 24px 24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:16px}.hint{font-size:12.5px;color:var(--muted)}
+textarea{width:100%;min-height:130px;background:var(--bg);color:inherit;border:1px solid var(--border);border-radius:8px;padding:8px;font:inherit;resize:vertical;box-sizing:border-box}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:13.5px}
+#qr{background:#fff;border-radius:10px;padding:10px;display:inline-block;margin-top:8px}#qr img{display:block;width:220px;height:220px;image-rendering:pixelated}
+.dev{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding:6px 0;font-size:13px}
+iframe{width:100%;height:calc(100vh - 120px);min-height:560px;border:1px solid var(--border);border-radius:var(--r-lg);background:#0d0912}
+code{font-size:11.5px;word-break:break-all}.ok{color:#7ee2a8}.warn{color:#ffcf66}
+</style></head><body>
+<header style="padding:16px 24px 0"><h1 style="margin:0">Lumi Private <span class="hint">🔒 end-to-end encrypted chat between you and Lumi</span></h1>
+<p class="hint">Only your paired devices can connect. Messages and media are encrypted on the device and stored encrypted on this Mac.</p></header>
+<main class="lp">
+<div>
+  <section class="card"><h2>Pair a phone</h2>
+    <div class="hint">Open your phone camera, scan the code, then tap the link. Code works once, for 10 minutes.</div>
+    <div class="row"><span>Connect through</span><select id="via"><option value="tunnel">Internet (tunnel, https) – works anywhere</option><option value="lan">Same Wi-Fi (LAN, direct)</option></select></div>
+    <button id="pairb" class="primary">Show pairing QR</button>
+    <div id="pairout"></div></section>
+  <section class="card"><h2>Paired devices</h2><div id="devs" class="hint">Loading…</div></section>
+  <section class="card"><h2>Her private mood &amp; how she treats you</h2>
+    <div class="hint">Only for your private conversations: Lumi Private, your texts with her, and her calls to you. Never used on stream or in public chat. filters.json and her safety rules still apply.</div>
+    <textarea id="mood" maxlength="2000" placeholder="Type it however you want, e.g. &quot;sweet and a little clingy, misses me, teases me about my beats, calls me grim&quot;"></textarea>
+    <div class="row"><span>Persona preset <span class="hint">(private only)</span></span><select id="preset"><option value="">Default Lumi</option><option value="trans">Lumi (trans)</option><option value="bratty">Bratty</option><option value="sweet">Sweet</option></select></div>
+    <div class="row"><label><input type="checkbox" id="romance" checked> Flirty pack <span class="hint">(tasteful flirting/affection, private only)</span></label></div>
+    <div class="row"><label><input type="checkbox" id="moodon" checked> Use it</label><span class="hint" id="moodt"></span><button id="moodsave" class="primary">Save</button></div></section>
+  <section class="card"><h2>Settings</h2>
+    <div class="row"><span>Don't remember (off the record)<br><span class="hint">Nothing saved; also on when texting is off the record</span></span><input type="checkbox" data-k="off_record"></div>
+    <div class="row"><span>She can learn from private chats<br><span class="hint">Adds on-record chats to her training data</span></span><input type="checkbox" data-k="learn"></div>
+    <div class="row"><span>Private chat model<br><span class="hint" id="curmodel"></span></span><select id="model"><option value="auto">Auto (Qwen2.5-3B, LumiChat while live)</option><option value="qwen3b">Qwen2.5-3B Instruct (fast)</option><option value="qwen7b">Qwen2.5-7B Instruct (best, slow)</option><option value="lumichat">LumiChat-v1 (stream model)</option></select></div>
+    <div class="row"><span>Web search in private chats<br><span class="hint">Reads public sites (robots.txt respected); ask her for sources</span></span><input type="checkbox" data-k="web"></div>
+    <div class="row"><span>She can message you first</span><input type="checkbox" data-k="spontaneous"></div>
+    <div class="row"><span>She can send pictures on her own</span><input type="checkbox" data-k="selfies"></div>
+    <div class="row"><span>She answers voice notes with voice</span><input type="checkbox" data-k="voice_replies"></div>
+    <div class="row"><span>Allow direct LAN connection (port <span id="lport">7861</span>)<br><span class="hint">Only Lumi Private is on that port. Mic/calls need the https tunnel link.</span></span><input type="checkbox" data-k="lan"></div>
+    <div class="row"><button id="textme" class="primary">Text me (in Lumi Private)</button><button id="clear">Delete history</button></div>
+    <div class="hint" id="info"></div></section>
+</div>
+<div><iframe id="chat" src="/private/?local=1" title="Lumi Private chat" allow="microphone; autoplay"></iframe></div>
+</main>
+<script src="/ui/vtuber/nav.js?v20261017p"></script><script src="/private/static/qrcode.js"></script>
+<script>
+const $ = s => document.querySelector(s), esc = x => String(x ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const api = async (u, b) => { const r = await fetch(u, b === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.detail || r.status); return j; };
+const ago = t => !t ? "never" : (Date.now() / 1000 - t < 90 ? "just now" : new Date(t * 1000).toLocaleString());
+async function load() {
+  try {
+    const s = await api("/api/private/admin/status");
+    $("#devs").innerHTML = s.devices.length ? s.devices.map(d => `<div class="dev"><span>${d.online ? '<span class="ok">●</span>' : "○"} <b>${esc(d.name)}</b><br><span class="hint">paired ${ago(d.created)} · seen ${ago(d.last_seen)}</span></span><span>${d.local ? "" : `<button data-rec="${esc(d.id)}" title="Tunnel address changed? Scan this to reconnect the same device">Reconnect</button> `}<button data-rev="${esc(d.id)}">Revoke</button></span></div>`).join("") : "No devices yet.";
+    document.querySelectorAll("[data-k]").forEach(i => i.checked = !!s.settings[i.dataset.k]);
+    $("#lport").textContent = s.settings.lan_port; $("#model").value = s.settings.model || "auto"; $("#curmodel").textContent = "using: " + (s.model || "?");
+    $("#info").innerHTML = `${s.messages} messages · keys in ${esc(s.key_store)} · ${s.off_record ? '<span class="warn">OFF THE RECORD</span>' : "on the record"}${s.public_url ? "" : ' · <span class="warn">tunnel is down – start it in Prank calls</span>'}${s.lan_error ? ' · <span class="warn">LAN: ' + esc(s.lan_error) + "</span>" : ""}${s.stt ? "" : ' · <span class="warn">Whisper missing</span>'}`;
+    if (!$("#mood").dataset.dirty) { $("#mood").value = s.persona.text || ""; $("#moodon").checked = s.persona.enabled; $("#romance").checked = s.persona.romance; $("#preset").value = s.persona.preset || ""; $("#moodt").textContent = s.persona.updated ? "saved " + ago(s.persona.updated) : ""; }
+  } catch (e) { $("#devs").textContent = "Lumi Private is unavailable: " + e.message; }
+}
+document.addEventListener("click", async e => { const id = e.target.dataset && e.target.dataset.rev; if (id && confirm("Revoke this device? It's disconnected immediately.")) { await api("/api/private/admin/revoke/" + id, {}); load(); } });
+document.querySelectorAll("[data-k]").forEach(i => i.onchange = async () => { await api("/api/private/admin/settings", { [i.dataset.k]: i.checked }); load(); });
+$("#preset").onchange = () => api("/api/private/admin/persona", { preset: $("#preset").value });
+$("#romance").onchange = () => api("/api/private/admin/persona", { romance: $("#romance").checked });
+$("#model").onchange = async () => { await api("/api/private/admin/settings", { model: $("#model").value }); load(); };
+$("#mood").oninput = () => $("#mood").dataset.dirty = 1;
+$("#moodsave").onclick = async () => { await api("/api/private/admin/persona", { text: $("#mood").value, enabled: $("#moodon").checked, romance: $("#romance").checked }); delete $("#mood").dataset.dirty; load(); };
+$("#textme").onclick = async () => { $("#textme").disabled = true; try { await api("/api/private/admin/text_me", {}); } catch (e) { alert(e.message); } $("#textme").disabled = false; };
+$("#clear").onclick = async () => { if (confirm("Delete the whole Lumi Private history on this Mac?")) { await api("/api/private/admin/clear", {}); $("#chat").src = $("#chat").src; load(); } };
+document.addEventListener("click", e => { const id = e.target.dataset && e.target.dataset.rec; if (id) showQR(id); });
+$("#pairb").onclick = () => showQR("");
+async function showQR(replace) {
+  try {
+    if ($("#via").value === "lan") { await api("/api/private/admin/settings", { lan: true }); }
+    const p = await api("/api/private/admin/pair" + (replace ? "?replace=" + encodeURIComponent(replace) : ""), {});
+    const base = $("#via").value === "lan" ? (p.lan_urls || [])[0] : p.public_url;
+    if (!base) { $("#pairout").innerHTML = `<p class="warn">${$("#via").value === "lan" ? "No LAN address found." : "The tunnel isn't running – start the public URL in Prank calls first, or pick Same Wi-Fi."}</p>`; return; }
+    const url = `${base}/private/#p=${p.token}.${p.mac_pk}`;
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    $("#pairout").innerHTML = `<div id="qr">${q.createImgTag(6, 8)}</div><div class="hint">Expires ${new Date(p.expires * 1000).toLocaleTimeString()}. Mac key fingerprint: <code>${esc(p.mac_pk.slice(0, 12))}</code></div>`;
+  } catch (e) { $("#pairout").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
+}
+// tunnel address changed since the phones paired -> they need one scan to reconnect (history is kept on the Mac)
+let lastPub = localStorage.getItem("lpPub");
+setInterval(async () => { try { const s = await api("/api/private/admin/status"); if (s.public_url && lastPub && s.public_url !== lastPub && s.devices.some(d => !d.local)) { $("#pairout").innerHTML = '<p class="warn">The public address changed after a restart. Tap Reconnect next to your phone and scan once – your chat history stays.</p>'; } if (s.public_url) { localStorage.setItem("lpPub", s.public_url); lastPub = s.public_url; } } catch (e) {} }, 10000);
+load(); setInterval(load, 8000);
+</script></body></html>

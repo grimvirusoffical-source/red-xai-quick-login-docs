@@ -1,0 +1,9 @@
+# Development / CI test dependencies (not needed at runtime).
+# Vectors (all platforms): numpy, Pillow.
+numpy>=1.24
+Pillow>=10
+pytest>=7
+# Differential tests (tests/round4/test_differential.py), Linux CI only:
+pynacl>=1.5; sys_platform == "linux"
+cryptography>=41; sys_platform == "linux"
+argon2-cffi>=23; sys_platform == "linux"

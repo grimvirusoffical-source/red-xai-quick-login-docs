@@ -1,0 +1,10 @@
+<!-- Add to the app's Info.plist to register rottenapple:// -->
+<key>CFBundleURLTypes</key>
+<array>
+  <dict>
+    <key>CFBundleURLName</key><string>com.rottenapple.launcher</string>
+    <key>CFBundleURLSchemes</key><array><string>rottenapple</string></array>
+  </dict>
+</array>
+<!-- Hardened runtime entitlements to request (SPEC 7.3): network client only. -->
+<key>com.apple.security.network.client</key><true/>

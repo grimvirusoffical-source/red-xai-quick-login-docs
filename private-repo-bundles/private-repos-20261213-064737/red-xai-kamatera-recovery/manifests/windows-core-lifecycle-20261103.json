@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "verifiedUtc": "2026-11-03T05:58:19.060Z",
+  "fixtureRoot": "C:\\Users\\Shadow\\Documents\\Codex\\2026-11-02\\referenced-chatgpt-conversation-this-is-an-3\\work\\cli-installer-packaging\\packaging\\verification\\windows-lifecycle-fixture-dLM5ww",
+  "childOnlyLocalAppData": true,
+  "addCommand": false,
+  "realInstallApi": "passed",
+  "receiptFilesVerified": 14,
+  "modifiedFilePreservation": "passed",
+  "extraFilePreservation": "passed",
+  "installedEngineUninstall": "passed",
+  "fixtureInstallRootRemoved": true,
+  "userConfigSentinelPreserved": true,
+  "guardedWriteOperations": 89,
+  "processCalls": [
+    "existing-node --version"
+  ],
+  "blockedUnexpectedOperations": [],
+  "realProfileChanged": false,
+  "pathOrRegistrySetup": false,
+  "homeOrCodexHomeChanged": false,
+  "guiExecuted": false,
+  "installedCliExecuted": false,
+  "networkUsed": false,
+  "candidateSha256": "70cde7eba2a66ed41333f9d611e10da0fcdbd83951dd464e9c3d8a479b6ad88b"
+}

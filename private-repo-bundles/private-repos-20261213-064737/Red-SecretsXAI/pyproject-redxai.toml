@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "red-xai-encrypt"
+version = "0.3.1"
+description = "Beginner-easy file and text encryption for Red-XAI (.Red_SecretXAI)"
+readme = "redxai/README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Red-XAI LLC", email = "support@infected-nation.com" }]
+maintainers = [{ name = "Red-XAI LLC", email = "support@infected-nation.com" }]
+keywords = ["encryption", "red-xai", "security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = ["numpy>=1.24", "Pillow>=10.0"]
+
+[project.urls]
+Homepage = "https://github.com/grimvirusoffical-source/Red-SecretsXAI"
+Repository = "https://github.com/grimvirusoffical-source/Red-SecretsXAI"
+"Bug Tracker" = "https://github.com/grimvirusoffical-source/Red-SecretsXAI/issues"
+
+[tool.setuptools.packages.find]
+include = ["redxai*", "redsecretsxai*"]
+exclude = ["image_team*", "image-team*", "labs*", "tests*", "sdk*", "core*"]
+
+[tool.setuptools.package-data]
+redxai = ["_native/*", "_native/*/*", "README.md", "py.typed"]
+redsecretsxai = ["py.typed"]

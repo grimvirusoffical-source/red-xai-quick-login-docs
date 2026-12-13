@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Your Red-XAI Account · Red-XAI Accounts</title>
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><span class="brand">Red-XAI <span>Accounts</span></span></header>
+<main id="main">
+<div class="card">
+<h1>Your Red-XAI Account</h1>
+<div class="error" id="form-error" role="alert" hidden></div>
+<div id="info" aria-live="polite">Loading…</div>
+<section id="pending-tos" hidden>
+<h2>Updated Terms of Service</h2>
+<p>Scroll to the bottom, click <strong>Read ToS</strong>, then <strong>Agree to ToS</strong>.</p>
+<div class="tos-box" id="tos-box" tabindex="0" role="region" aria-label="Terms of Service text"></div>
+<div class="tos-actions"><button type="button" class="secondary" id="tos-read" disabled>Read ToS</button><button type="button" class="secondary" id="tos-agree" disabled>Agree to ToS</button></div>
+<p class="status" id="tos-status" aria-live="polite"></p>
+</section>
+<section id="pending-2fa" hidden>
+<h2>Finish two-factor setup</h2>
+<div class="row"><button type="button" class="secondary" id="setup-app">Use an authenticator app</button><button type="button" class="secondary" id="setup-phone">Use my phone</button></div>
+<div id="phone-wrap" hidden><label for="phone">Phone number (+15555550123)</label><input id="phone" type="tel" autocomplete="tel"></div>
+<code class="secret" id="totp-secret" hidden></code>
+<label for="code">Code</label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+<p><button type="button" class="primary" id="confirm-code">Confirm</button></p>
+</section>
+<section id="actions" hidden>
+<h2>Account</h2>
+<p><button type="button" class="secondary" id="resend">Resend verification email</button> <button type="button" class="secondary" id="adult">Verify 18+ (Didit)</button> <button type="button" class="secondary" id="developer">Become a developer</button></p>
+<h2>Sessions</h2><ul id="sessions" class="list"></ul>
+<p><button type="button" class="secondary" id="revoke-all">Sign out everywhere</button> <button type="button" class="secondary" id="logout">Sign out</button></p>
+<h2>Delete account</h2>
+<p class="small muted">Deleting removes your Red-XAI Account from every Red-XAI app. This cannot be undone.</p>
+<label for="del-password">Password</label><input id="del-password" type="password" autocomplete="current-password">
+<label for="del-code">2FA code (if you use 2FA)</label><input id="del-code" type="text" inputmode="numeric" maxlength="6">
+<label for="del-confirm">Type DELETE to confirm</label><input id="del-confirm" type="text">
+<p><button type="button" class="primary" id="delete">Delete my account</button></p>
+</section>
+<p class="status" id="msg" role="status"></p>
+</div>
+<footer>Red-XAI Accounts is a product of Red-XAI LLC · <a href="/tos">Terms</a> · <a href="/privacy">Privacy</a> · <a href="mailto:support@infected-nation.com">support@infected-nation.com</a></footer>
+</main>
+</body>
+</html>

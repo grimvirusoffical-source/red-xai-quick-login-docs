@@ -1,0 +1,105 @@
+# QuickLaunch desktop + engine: manual build and test on macOS and Windows (and Linux).
+# Run it from the Actions tab ("Run workflow"). Nothing is published: the packaged apps are kept as
+# workflow artifacts for 7 days. go.mod uses `replace rottenapple => ../rotten-apple` and
+# `replace redx => ../redx`, so both sources are checked out next to this repository.
+# Secrets needed (see docs/STATUS.md "Needed from Josh"):
+#   ROTTENAPPLE_READ_TOKEN  read access to grimvirusoffical-source/RottenApple
+#   REDX_READ_TOKEN         read access to the RedX repository
+name: desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      rottenapple_ref:
+        description: RottenApple branch, tag or commit (QuickLaunch v1 was built against audit-fill e11cc75)
+        default: audit-fill
+      redx_repo:
+        description: RedX source repository
+        default: grimvirusoffical-source/RedX
+      redx_ref:
+        description: RedX branch, tag or commit (QuickLaunch v1 was tested against main 1844c23, RedX 0.4.3)
+        default: 1844c2323cfde278c4d5d1c981fb7c218e38bd89
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            targets: darwin-arm64 darwin-x64
+          - os: windows-latest
+            targets: win32-x64
+          - os: ubuntu-latest
+            targets: linux-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: quicklaunch
+      - uses: actions/checkout@v4
+        with:
+          repository: grimvirusoffical-source/RottenApple
+          ref: ${{ inputs.rottenapple_ref }}
+          token: ${{ secrets.ROTTENAPPLE_READ_TOKEN }}
+          path: rotten-apple
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.redx_repo }}
+          ref: ${{ inputs.redx_ref }}
+          token: ${{ secrets.REDX_READ_TOKEN }}
+          path: redx
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache-dependency-path: quicklaunch/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Engine build, vet and tests
+        working-directory: quicklaunch
+        run: |
+          go build ./... && go vet ./...
+          go test -count=1 ./...
+      - name: Engine binary for this runner
+        working-directory: quicklaunch
+        run: go build -o bin/ ./cmd/quicklaunch && ls -l bin && ./bin/quicklaunch version
+      - name: Desktop dependencies
+        working-directory: quicklaunch/desktop
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Desktop smoke test (real window, real engine)
+        working-directory: quicklaunch/desktop
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then xvfb-run -a npm test; else npm test; fi
+      - name: Package
+        working-directory: quicklaunch/desktop
+        run: node scripts/package.js ${{ matrix.targets }}
+      - name: Smoke test the packaged app
+        working-directory: quicklaunch/desktop
+        run: |
+          case "$RUNNER_OS" in
+            macOS)   QL_DESKTOP_BIN="$PWD/out/QuickLaunch-darwin-arm64/QuickLaunch.app/Contents/MacOS/QuickLaunch" npm test ;;
+            Windows) QL_DESKTOP_BIN="$PWD/out/QuickLaunch-win32-x64/QuickLaunch.exe" npm test ;;
+            Linux)   QL_DESKTOP_BIN="$PWD/out/QuickLaunch-linux-x64/quicklaunch-desktop" xvfb-run -a npm test ;;
+          esac
+      - name: Zip
+        working-directory: quicklaunch/desktop/out
+        run: |
+          for d in QuickLaunch-*-*; do
+            [ -d "$d" ] || continue
+            if [ "$RUNNER_OS" = "Windows" ]; then 7z a -tzip "$d.zip" "$d" >/dev/null; else ditto -c -k --keepParent "$d" "$d.zip" 2>/dev/null || zip -qry "$d.zip" "$d"; fi
+          done
+          ls -l *.zip
+      # Unsigned. Code signing / notarisation would go here once Josh has an Apple Developer ID and a
+      # Windows code-signing certificate (as repository secrets); see docs/STATUS.md.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quicklaunch-desktop-${{ runner.os }}
+          path: quicklaunch/desktop/out/*.zip
+          retention-days: 7

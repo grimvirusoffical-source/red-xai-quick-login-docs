@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library</title>
+<link rel="icon" type="image/png" href="icons/rotten-apple-32.png">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<main class="page">
+  <h1>Library</h1>
+  <p class="small"><a href="connect.html">Connections</a>: RedX and Gendragoon</p>
+  <p id="banner" class="banner hidden" role="status"></p>
+  <p id="terms-banner" class="banner hidden" role="alert">The store's Terms changed or were not accepted yet. <a href="legal.html" id="terms-link">Read and accept them</a> to buy, install or update.</p>
+  <section class="card" id="store-card" aria-labelledby="store-h">
+    <h2 id="store-h">Store</h2>
+    <p id="store-state" class="muted"></p>
+    <form id="signin" class="stack hidden" autocomplete="off">
+      <label>Store address <input name="store" required placeholder="https://store.example"></label>
+      <label>Email <input name="email" type="email" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn primary">Sign in</button>
+    </form>
+    <form id="totp" class="stack hidden" autocomplete="off">
+      <label>Two-factor code <input name="code" inputmode="numeric" pattern="[0-9]{6}" required></label>
+      <button class="btn primary">Verify</button>
+    </form>
+    <button id="signout" class="btn hidden">Sign out</button>
+  </section>
+  <section class="card" aria-labelledby="inst-h">
+    <h2 id="inst-h">Install from a link</h2>
+    <p class="muted small">Links from a web page only ask. You see exactly what will be installed and where it comes from before anything happens.</p>
+    <form id="install" class="row"><input name="link" required placeholder="rottenapple://install?app=…&amp;store=…" aria-label="Install link"><button class="btn">Look up</button></form>
+    <div id="sheet" class="sheet hidden" role="dialog" aria-labelledby="sheet-h"></div>
+  </section>
+  <section aria-labelledby="apps-h">
+    <h2 id="apps-h">Installed</h2>
+    <ul id="apps" class="apps"></ul>
+    <p id="empty" class="muted hidden">Nothing installed yet.</p>
+  </section>
+  <footer class="small muted foot" data-testid="launcher-footer">
+    <a href="legal.html" id="link-terms">Terms and Privacy</a> ·
+    <a href="mailto:support@infected-nation.com" id="link-support">support@infected-nation.com</a> ·
+    <a href="https://discord.gg/8ESRPHcu2" id="link-discord" target="_blank" rel="noopener noreferrer">Discord</a>
+  </footer>
+</main>
+<script src="theme.js"></script>
+<script src="library.js"></script>
+</body>
+</html>

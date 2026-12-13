@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Her looks &amp; voice — LumiAI Reviews</title>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/vtuber/reviews.css">
+<style>
+main.looks{grid-template-columns:280px minmax(0,1fr) 360px;height:calc(100vh - 62px)}
+#grid{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:calc(100vh - 110px)}
+.look{border:1px solid var(--border);border-radius:var(--r-md);padding:10px 12px;cursor:pointer;background:var(--surface)}.look:hover{border-color:var(--border-2)}.look.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.look .acts{display:flex;gap:6px;margin-top:6px}.look button{padding:4px 8px;font-size:12px}
+#viewer{position:relative;height:calc(100vh - 110px);border:1px solid var(--border);border-radius:var(--r-lg);background:radial-gradient(ellipse at 50% 30%,#241536,#08070c 70%);overflow:hidden}
+#stage3d{width:100%;height:100%;display:block;cursor:grab}#vhint{position:absolute;left:12px;bottom:10px}#vinfo{position:absolute;left:12px;top:10px}
+.side{overflow:auto;max-height:calc(100vh - 90px)}
+#gens{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gen{position:relative;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;cursor:pointer;background:var(--bg);aspect-ratio:1}
+.gen img{width:100%;height:100%;object-fit:cover;display:block}.gen .nm{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:2px 4px;background:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gen .del{position:absolute;top:2px;right:2px;padding:1px 6px;font-size:11px;background:#c0123c;border:0;color:#fff;border-radius:6px}
+.gen .ty{position:absolute;top:2px;left:2px;font-size:10px;padding:1px 5px;border-radius:6px;background:rgba(176,112,255,.6)}
+.gen.pend{display:flex;flex-direction:column;justify-content:center;padding:6px;font-size:11px;cursor:default}
+.gen.pend .bar{height:5px;background:var(--border);border-radius:3px;margin-top:4px}.gen.pend .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+</style>
+<script type="importmap">{"imports":{"three":"/ui/vtuber/vendor/three.module.min.js","three/addons/":"/ui/vtuber/vendor/addons/","@pixiv/three-vrm":"/ui/vtuber/vendor/three-vrm.module.min.js"}}</script>
+</head><body>
+<header class="top"><b>Her looks &amp; voice</b><small>LumiAI Reviews · Lumi AI</small></header>
+<main class="looks">
+  <div class="col side"><section><h2>Library</h2><div id="grid"></div></section>
+    <section><h2>My generations</h2><div id="gens"></div><div id="gensFail" class="hint"></div></section></div>
+  <div id="viewer"><canvas id="stage3d"></canvas><span id="vinfo" class="pill"></span>
+    <span id="vhint" class="hint" hidden></span>
+    <div id="propChat" style="position:absolute;left:12px;right:12px;bottom:86px;z-index:6;display:flex;gap:6px">
+      <select id="propSel" title="Prop to edit" style="max-width:160px"></select>
+      <input id="propCmd" placeholder="Tell her where it goes: make it smaller · put it in her left hand · move it behind her · rotate 90" style="flex:1">
+      <button id="propGo" type="button">Do it</button><button id="propUndo" class="ghost" type="button" title="Undo">↶</button></div></div>
+  <div class="col side">
+    <section><h2>Viewer</h2>
+      <div class="row"><button id="cleanBtn" type="button" title="Dispose and rebuild the 3D scene, renderer and camera, then reload this model from disk">🧹 Clean up workspace</button>
+        <button id="focusBtn" class="ghost" type="button" title="F or double-click">◎ Focus</button></div>
+      <h3 style="margin:10px 0 4px;font-size:14px">Animations</h3>
+      <div class="row"><select id="animSel" style="flex:1"></select><button id="animPlay" type="button">▶</button><button id="animRest" class="ghost" type="button" title="Show the rest / T-pose">T-pose</button></div>
+      <div class="row"><input id="animScrub" type="range" min="0" max="1000" value="0" style="flex:1"><span id="animTime" class="hint">0.0 / 0.0 s</span></div>
+      <div class="row"><label><input type="checkbox" id="animLoop" checked> Loop</label>
+        <label>Speed <select id="animSpeed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label></div>
+      <h3 style="margin:10px 0 4px;font-size:14px">Props</h3>
+      <div class="row"><input type="file" id="propFile" accept=".glb,.gltf,.fbx,.obj,.vrm" style="flex:1"></div>
+      <div class="row"><input id="propName" placeholder="What is it? (e.g. witch hat, katana, gaming chair)" style="flex:1"><button id="propAdd" type="button">Insert</button></div>
+      <p class="hint">She sizes it to the real thing and puts it where it belongs (hats on her head, swords in her hand, chairs beside her). Fix it with the bar under the viewer.</p>
+    </section>
+    <section><h2>Upload model to re-rig</h2>
+      <div class="row"><input type="file" id="rrFile" accept=".glb,.gltf,.vrm,.fbx,.obj" style="flex:1"></div>
+      <div class="row"><input id="rrName" placeholder="Name" style="flex:1"><select id="rrTurn" title="Turn so she faces the camera"><option value="0">Facing: as is</option><option value="180">Turn 180°</option><option value="90">Turn 90° left</option><option value="-90">Turn 90° right</option></select></div>
+      <div class="row"><button id="rrPrep" type="button">Prepare &amp; preview</button><button id="rrSend" type="button" disabled>Send to Tripo rig</button></div>
+      <div id="rrInfo" class="hint">Stood upright, facing you, 1.7 m, centred, feet on the floor, old bones baked off, meshes merged, decimated to 200k triangles if heavier. Tripo then adds a humanoid VTuber skeleton.</div>
+    </section>
+    <section><h2>Use in videos</h2>
+      <div class="row"><select id="framing"><option value="upper">Upper body (face bubble)</option><option value="full">Full body</option></select></div>
+      <div class="row"><button id="useLook" type="button">Use selected look</button></div><div id="useOut" class="hint"></div></section>
+    <section><h2>New look (Tripo)</h2>
+      <div class="row"><select id="mode"><option value="text">From text</option><option value="image">From reference image</option><option value="both">Text + image</option><option value="outfit">New clothes, same body</option></select>
+        <select id="kind"><option value="full">Full-body idle rig</option><option value="upper">Upper body</option></select></div>
+      <div class="row"><input id="lname" placeholder="Name (e.g. Witchy Lumi)"></div>
+      <textarea id="prompt" rows="4" style="width:100%" placeholder="How she looks: outfit, colours, accessories… (always anime Lumi, fully clothed, latest Tripo model at highest settings; face, hair physics and upper body get rigged)"></textarea>
+      <div class="row" id="imgRow" hidden><input type="file" id="img" accept="image/jpeg,image/png,image/webp"></div>
+      <p class="hint" id="bodyHint" hidden>New clothes keeps the body of the look selected in the library (Tripo looks only).</p>
+      <div class="row"><button id="gen" type="button">Generate</button></div><div id="genOut" class="hint"></div>
+      <details><summary class="hint">Tripo key (stored locally in your keychain)</summary><div class="row"><input id="tkey" type="password" placeholder="tsk_…" autocomplete="off"><button id="tkeySave" class="ghost" type="button">Save</button></div><div id="tkeyState" class="hint"></div></details>
+    </section>
+    <section><h2>New 3D background (Tripo)</h2>
+      <div class="row"><input id="bgName" placeholder="Name (e.g. Haunted arcade)"></div>
+      <textarea id="bgPrompt" rows="3" style="width:100%" placeholder="Describe the room/scene behind her…"></textarea>
+      <div class="row"><input type="file" id="bgImg" accept="image/jpeg,image/png,image/webp"></div>
+      <p class="hint">Text, an image, or both. Saved to your backgrounds library (and the storage bucket) and shows up in every viewport's background picker.</p>
+      <div class="row"><button id="bgGen" type="button">Generate background</button></div><div id="bgOut" class="hint"></div></section>
+    <section><h2>Her voice</h2>
+      <div class="row"><input id="vname" placeholder="Voice name" value="Lumi AI"></div>
+      <div class="row"><input type="file" id="vfile" accept="audio/*"><button id="vup" type="button">Upload take</button></div>
+      <p class="hint">A clear 30–120 second take. Add more takes later under the same name. If your xAI key can't create voices from the app, the take is still saved: create the voice in the xAI console and paste its 8-character id.</p>
+      <div class="row"><input id="vid" placeholder="xAI voice id (8 characters)" maxlength="8"><button id="vidSave" class="ghost" type="button">Use id</button></div>
+      <details><summary class="hint">xAI API key (keychain)</summary><div class="row"><input id="xkey" type="password" placeholder="xai-…" autocomplete="off"><button id="xkeySave" class="ghost" type="button">Save</button></div></details>
+      <div id="voices" class="hint"></div>
+      <h3>Designed voices (original, no cloning)</h3>
+      <p class="hint">Mixed from Kokoro's stock speakers: soft/shy girl ↔ cold ice-queen. Lumi is her normal voice, Evil Lumi is used in evil mode.</p>
+      <div class="row">Lumi <input id="vdLumi" type="range" min="0" max="100" value="30"> <span id="vdLumiV">30</span>% cold</div>
+      <div class="row">Evil Lumi <input id="vdEvil" type="range" min="0" max="100" value="50"> <span id="vdEvilV">50</span>% deadpan (0 = cocky swagger)</div>
+      <div class="row"><button id="vdSave" type="button">Save &amp; use</button><span id="vdOut" class="hint"></span></div></section>
+  </div>
+</main>
+<script src="/ui/vtuber/progress.js"></script>
+<script type="module" src="/ui/vtuber/looks.js"></script>
+<script src="/ui/vtuber/nav.js?v20261015b"></script>
+</body></html>

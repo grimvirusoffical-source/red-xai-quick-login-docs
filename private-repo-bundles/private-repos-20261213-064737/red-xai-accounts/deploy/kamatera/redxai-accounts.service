@@ -1,0 +1,33 @@
+[Unit]
+Description=Red-XAI Accounts (OIDC issuer https://accounts.rottenapplestore.org)
+After=network-online.target redxd.service
+Wants=network-online.target
+Requires=redxd.service
+
+[Service]
+Type=simple
+User=redxai
+Group=redxai
+# Root-owned 0600 env file (systemd reads it as root); see accounts.env.example. Never commit real values.
+EnvironmentFile=/etc/redxai-accounts/accounts.env
+ExecStart=/opt/redxai/bin/redxai-accounts serve
+WorkingDirectory=/var/lib/redxai-accounts
+StateDirectory=redxai-accounts
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+<div id="rsxBoot" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0a0a0c;color:#eee;font:16px -apple-system,system-ui,sans-serif;text-align:center">
+  <div style="max-width:22rem;padding:1.5rem"><div style="font-size:4rem;color:#db121f;font-weight:900;line-height:1">✕</div>
+  <p style="margin:.8rem 0 .3rem;font-weight:700">Red Secrets Portal</p>
+  <p id="rsxBootMsg" style="color:#aaa;font-size:14px">Loading the Red Secrets engine…</p></div>
+</div>
+<div id="rsxInstall" style="position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.55rem .8rem;background:#0a0a0c;color:#ddd;font:13px -apple-system,system-ui,sans-serif;border-top:1px solid #2a0a0e">
+  <span>Get the iPhone app</span>
+  <a href="https://testflight.apple.com/join/XAtxvb7V" style="background:#db121f;color:#fff;text-decoration:none;font-weight:700;padding:.4rem .9rem;border-radius:999px">Install Red-SecretsXAI</a>
+  <a href="/tools" style="color:#ff5a64">Tools</a><a href="/privacy" style="color:#ff5a64">Privacy</a><a href="/support" style="color:#ff5a64">Support</a>
+  <button type="button" aria-label="Hide" onclick="this.parentNode.remove()" style="background:none;border:0;color:#888;font-size:18px;min-height:0;cursor:pointer">×</button>
+</div>
+<script>
+  window.RSXPortalReady = Promise.all([RSX.load("/rsx/"), RedX.load("/py/")]).then(function(){
+    var b=document.getElementById("rsxBoot"); if(b) b.remove(); return true;
+  }).catch(function(e){
+    var m=document.getElementById("rsxBootMsg"); if(m) m.textContent="The Red Secrets engine couldn't load in this browser: "+(e&&e.message?e.message:e)+". Reload to try again.";
+    throw e;
+  });
+</script>

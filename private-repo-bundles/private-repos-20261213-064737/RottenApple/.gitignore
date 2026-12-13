@@ -1,0 +1,12 @@
+dist/
+*.key
+*.pem
+*.p8
+node_modules/
+__pycache__/
+*.test
+/ra
+*.log
+launcher/shells/windows/bin/
+launcher/shells/windows/obj/
+launcher/shells/macos/build/

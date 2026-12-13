@@ -1,0 +1,96 @@
+name: iOS build and TestFlight
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'Portal/**', 'Scripts/asc*.py', '.github/workflows/icon-test.yml']
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Archive and upload to TestFlight"
+        type: boolean
+        default: true
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app || sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Tools
+        run: brew install xcodegen
+      - name: Cache Python downloads
+        uses: actions/cache@v4
+        with:
+          path: Vendor/downloads
+          key: pydl-${{ hashFiles('Scripts/fetch-python.sh') }}
+      - name: Build RSXCore.xcframework (rsx copy, unmodified)
+        run: Scripts/build-rsx-xcframework.sh
+      - name: Fetch embedded Python + numpy/Pillow iOS wheels
+        run: Scripts/fetch-python.sh
+      - name: Generate project
+        run: xcodegen generate --spec project.yml
+      - name: Compile check (iOS device, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project RedSecretsXAI.xcodeproj -scheme RedSecretsXAI -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*(deprecated|Sendable)|BUILD (SUCCEEDED|FAILED)" || true
+          if ! grep -q "BUILD SUCCEEDED" build.log; then
+            echo "::group::errors with context"; grep -n -B2 -A6 "error:" build.log | head -400; echo "::endgroup::"; exit 1
+          fi
+      - name: Install App Store Connect key
+        if: ${{ env.ASC_KEY_ID != '' && vars.TESTFLIGHT_ENABLED == 'true' && (github.event_name == 'push' || inputs.upload) }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          chmod 600 "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
+      - name: Archive (cloud signing)
+        if: ${{ env.ASC_KEY_PATH != '' }}
+        run: |
+          set -o pipefail
+          xcodebuild -project RedSecretsXAI.xcodeproj -scheme RedSecretsXAI -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/RedSecretsXAI.xcarchive" \
+            -derivedDataPath DerivedData CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            archive 2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
+          grep -q "ARCHIVE SUCCEEDED" archive.log
+      - name: Diagnostics (Messages extension icons)
+        if: ${{ env.ASC_KEY_PATH != '' && always() }}
+        run: |
+          A="$RUNNER_TEMP/RedSecretsXAI.xcarchive/Products/Applications/RedSecretsXAI.app/PlugIns/RedSecretsXAIMessages.appex"
+          ls "$A" || true
+          /usr/libexec/PlistBuddy -c "Print :MSMessagesExtensionStoreIconName" "$A/Info.plist" || true
+          xcrun assetutil --info "$A/Assets.car" 2>/dev/null | grep -E '"(Name|RenditionName)"' | sort -u | head -40 || true
+          grep -iE "stickersiconset|iMessage App Icon|actool" archive.log | head -20 || true
+      - name: Diagnostics (privacy manifests)
+        if: ${{ always() }}
+        run: |
+          A="$RUNNER_TEMP/RedSecretsXAI.xcarchive/Products/Applications/RedSecretsXAI.app"
+          find "$A" -name "PrivacyInfo.xcprivacy" 2>/dev/null | sed "s#$A#APP#" || true
+      - name: Export IPA and upload to TestFlight
+        if: ${{ env.ASC_KEY_PATH != '' }}
+        run: |
+          set -o pipefail
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/RedSecretsXAI.xcarchive" \
+            -exportOptionsPlist Config/ExportOptions.plist -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee export.log
+      - name: Remove key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

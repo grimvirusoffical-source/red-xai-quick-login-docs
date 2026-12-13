@@ -1,0 +1,87 @@
+{
+  "applicationDataCaptured": false,
+  "applicationRestoreVerification": "not-run",
+  "ciphertextHashes": "verified",
+  "fullAgeAuthentication": "verified",
+  "repositories": [
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "5045f05b0c54f41f99d40ed2366cbcb8c58ec54f",
+      "name": "accounts",
+      "refCount": 8
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "9b2cb61c920d89bed845d460bb2d5aaddb6d11c7",
+      "name": "bridge",
+      "refCount": 21
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "5078e29544487cf423b5f302699c013dba4d4b1e",
+      "name": "cli",
+      "refCount": 5
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "1a25caa34fa15427fe1acbb1432bb9bc4cb57d65",
+      "name": "native",
+      "refCount": 13
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "8aadd88579e2429307acd3801b2bc99f89f9d0cd",
+      "name": "quicklogin",
+      "refCount": 5
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "69e2b6b2de421083d7a4782a7514756488fb30b8",
+      "name": "secrets",
+      "refCount": 8
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "64e48f844fb5a35793c37c62d1ef53297fc335c8",
+      "name": "vortex",
+      "refCount": 21
+    },
+    {
+      "bundleRestore": "verified-fresh-bare",
+      "dirtyCount": null,
+      "dirtyCountStatus": "unknown-no-working-content-read",
+      "gitFsck": "verified",
+      "head": "f950d1a2b2825083689b8df6b61f1e82a7e4c903",
+      "name": "website",
+      "refCount": 16
+    }
+  ],
+  "schema": "redx-git-source-snapshot/v1",
+  "serverCaptureComplete": false,
+  "snapshotId": "source-20261104T020514Z-677be3cddf17",
+  "strictSourceTar": "verified",
+  "trustedTransferSha256": "b22386289debc51521f9431081aa25cc996b464432f14b4905e0bb2226978e9a",
+  "verifiedUtc": "2026-11-04T02:08:02.375621+00:00",
+  "workingTreeContentCaptured": false
+}

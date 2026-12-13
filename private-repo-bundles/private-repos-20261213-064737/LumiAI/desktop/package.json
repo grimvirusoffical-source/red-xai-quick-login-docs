@@ -1,0 +1,134 @@
+{
+  "name": "lumiai",
+  "productName": "LumiAI",
+  "version": "0.5.1",
+  "description": "LumiAI \u2014 local multimodal creative studio",
+  "author": "grim",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis zip --x64",
+    "dist:mac": "electron-builder --mac zip --arm64 --x64",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "ai.lumi.desktop",
+    "productName": "LumiAI",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lumi-connect.js",
+      "platform.js",
+      "private-browser.js",
+      "bootstrap.html",
+      "bootstrap.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "../requirements.txt",
+        "to": "requirements.txt"
+      },
+      {
+        "from": "../red-xai-hunt/dist",
+        "to": "red-xai-hunt/dist",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../red-xai-hunt/package.json",
+        "to": "red-xai-hunt/package.json"
+      },
+      {
+        "from": "../cloud",
+        "to": "cloud",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true,
+      "extraResources": [
+        {
+          "from": "vendor/win",
+          "to": "uv",
+          "filter": [
+            "uv.exe"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "shortcutName": "LumiAI",
+      "artifactName": "LumiAI-Setup-${version}.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "icon": "build/icon.png",
+      "artifactName": "LumiAI-${version}-mac-${arch}.${ext}",
+      "extraResources": [
+        {
+          "from": "vendor/mac/${arch}",
+          "to": "uv",
+          "filter": [
+            "uv"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "LumiAI VTuber mode uses the microphone for push-to-talk speech input."
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "extraResources": [
+        {
+          "from": "vendor/linux",
+          "to": "uv",
+          "filter": [
+            "uv"
+          ]
+        }
+      ]
+    }
+  }
+}

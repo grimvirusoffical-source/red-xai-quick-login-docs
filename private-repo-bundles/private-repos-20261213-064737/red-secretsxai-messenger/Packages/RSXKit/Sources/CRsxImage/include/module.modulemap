@@ -1,0 +1,4 @@
+module CRsxImage {
+    header "rsx_image_exp.h"
+    export *
+}

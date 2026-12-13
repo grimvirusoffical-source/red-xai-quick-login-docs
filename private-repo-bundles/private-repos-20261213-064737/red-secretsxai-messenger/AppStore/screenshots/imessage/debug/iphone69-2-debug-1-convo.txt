@@ -1,0 +1,73 @@
+Attributes: Application, 0x115cfc780, pid: 10884, label: 'Messages'
+Element subtree:
+ →Application, 0x115cfc780, pid: 10884, label: 'Messages'
+    Window (Main), 0x115cfc8c0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x115cfca00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x115cfcb40, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x115cfcc80, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x115cfcdc0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x115cfcf00, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x115cfd040, {{0.0, 0.0}, {440.0, 956.0}}
+                  NavigationBar, 0x115cfd180, {{0.0, 62.0}, {440.0, 95.3}}, identifier: 'Messages'
+                    Button, 0x115cfd2c0, {{20.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Messages'
+                    Button, 0x115cfd680, {{190.0, 62.0}, {60.0, 60.0}}, label: 'Contact photo'
+                      Image, 0x115cfd7c0, {{190.0, 62.0}, {60.0, 60.0}}
+                    Button, 0x115cfd400, {{126.3, 117.0}, {187.3, 32.3}}, identifier: 'ConversationTitle', label: '+1 (888) 555-1212'
+                  Other, 0x115cfd540, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x115cfd900, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x115cfda40, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x115cfdb80, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x115cfdcc0, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x115cfde00, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x115cfdf40, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x115cfe080, {{0.0, 887.0}, {440.0, 69.0}}, identifier: 'MessageEntryView'
+                                  Other, 0x115cfe1c0, {{0.0, 887.0}, {440.0, 69.0}}
+                                    Button, 0x115cfe300, {{28.0, 888.0}, {40.0, 40.0}}, label: 'add'
+                                  Other, 0x115cfe440, {{0.0, 887.0}, {440.0, 69.0}}
+                                    Other, 0x115cfe580, {{0.0, 887.0}, {440.0, 69.0}}
+                                      Other, 0x115cfe6c0, {{0.0, 887.0}, {440.0, 69.0}}
+                                        Other, 0x115cfe800, {{0.0, 887.0}, {440.0, 69.0}}
+                                          Other, 0x115cfe940, {{0.0, 887.0}, {440.0, 69.0}}
+                                            Other, 0x115cfea80, {{0.0, 887.0}, {440.0, 69.0}}
+                                        Other, 0x115cfebc0, {{0.0, 887.0}, {440.0, 69.0}}
+                                          Other, 0x115cfed00, {{0.0, 887.0}, {440.0, 69.0}}
+                                  Other, 0x115cfee40, {{80.0, 887.7}, {332.0, 40.3}}
+                                    ScrollView, 0x115cfef80, {{80.0, 887.7}, {332.0, 40.3}}
+                                      TextField, 0x115cff0c0, {{91.0, 887.7}, {276.7, 40.3}}, identifier: 'messageBodyField', label: 'Message', placeholderValue: 'iMessage'
+                                        Other, 0x115cff200, {{334.7, 887.7}, {30.0, 40.3}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x115cff340, {{361.7, 889.0}, {3.0, 36.0}}
+                                        Other, 0x115cff480, {{91.0, 904.8}, {276.7, 20.2}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                          Other, 0x115cff5c0, {{94.0, 922.0}, {270.7, 3.0}}
+                                      Other, 0x115cff700, {{80.0, 881.8}, {311.8, 20.2}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                        Other, 0x115cff840, {{83.0, 899.0}, {321.0, 3.0}}
+                                      Other, 0x115cff980, {{374.0, 904.7}, {30.0, 0.3}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115cffac0, {{401.0, 866.0}, {3.0, 36.0}}
+                                      Other, 0x115cffc00, {{374.0, 904.7}, {30.0, 0.3}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115cffd40, {{401.0, 866.0}, {3.0, 36.0}}
+                                      Other, 0x115cffe80, {{80.0, 881.8}, {311.8, 20.2}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                        Other, 0x115d40000, {{83.0, 899.0}, {321.0, 3.0}}
+                                    Button, 0x115d40140, {{380.0, 897.0}, {22.0, 22.0}}
+                                      Other, 0x115d40280, {{380.0, 897.0}, {22.0, 22.0}}
+                                        Other, 0x115d403c0, {{380.0, 897.0}, {22.0, 22.0}}
+                                          Button, 0x115d40500, {{380.0, 897.0}, {22.0, 22.0}}, label: 'Dictate'
+                              CollectionView, 0x115d40640, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'TranscriptCollectionView', label: 'Messages'
+                                Other, 0x115d40780, {{0.0, -0.0}, {440.0, 956.0}}
+                                Other, 0x115d408c0, {{0.0, -0.0}, {440.0, 956.0}}
+                                Other, 0x115d40a00, {{407.0, 157.3}, {30.0, 729.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                  Other, 0x115d40b40, {{434.0, 877.0}, {3.0, 7.0}}
+                                Other, 0x115d40c80, {{407.0, 157.3}, {30.0, 729.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                  Other, 0x115d40dc0, {{434.0, 877.0}, {3.0, 7.0}}
+                  Other, 0x115d40f00, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x115d41040, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x115d41180, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x115d412c0, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x115d41400, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x115d41540, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x115d41680, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x115cfc780, pid: 10884, label: 'Messages'
+Query chain:
+ →Find: Application 'com.apple.MobileSMS'
+  Output: {
+    Application, 0x115d417c0, pid: 10884, label: 'Messages'
+  }

@@ -1,0 +1,61 @@
+{
+  "dateLocal": "2026-11-03",
+  "repository": "grimvirusoffical-source/red-xai-quick-login",
+  "branch": "feature/fresh-normal-realm-server",
+  "head": "8aadd88579e2429307acd3801b2bc99f89f9d0cd",
+  "draftPullRequest": "https://github.com/grimvirusoffical-source/red-xai-quick-login/pull/4",
+  "cleanWorktree": true,
+  "changes": [
+    "Bind authenticated identity to atomic account GrantEpoch",
+    "Reject logout/enrollment epoch races before approval",
+    "Require exact signed identity/epoch or null/null reply",
+    "Pin updated actual Accounts HTTP fixture and test logout during identity/status",
+    "Exercise the default owned127.0.0.1:14330 transport and streamed response bound"
+  ],
+  "localNodeTests": {
+    "total": 55,
+    "passed": 54,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "Linux private-file loader test on Windows"
+  },
+  "sourceCI": {
+    "runId": 41758117691,
+    "url": "https://github.com/grimvirusoffical-source/red-xai-quick-login/actions/runs/41758117691",
+    "head": "8aadd88579e2429307acd3801b2bc99f89f9d0cd",
+    "conclusion": "success",
+    "platforms": [
+      "ubuntu-24.04",
+      "windows-latest",
+      "macos-15"
+    ]
+  },
+  "actualClientConformance": {
+    "passed": true,
+    "accountsRevision": "5045f05b0c54f41f99d40ed2366cbcb8c58ec54f",
+    "bridgeRevision": "f752eb8eda2632bfcf577e40c36cf7e0353077d5",
+    "actualGoHttp": true,
+    "authenticatedIdentityAndStatus": true,
+    "logoutIdentityEpochRaceRejected": true,
+    "unchangedBridgeClient": true,
+    "normalOptionalMfa": true,
+    "enrolledMfa": true,
+    "refreshRestore": true,
+    "accountSpecificEpochRevocation": true,
+    "otherAccountRemainsActive": true,
+    "legacyFallback": false,
+    "rawCookieForwardedToRpc": false,
+    "realCredentialsOrMailUsed": false
+  },
+  "productionActivated": false,
+  "legacyRoutesChangedThisFollowup": false,
+  "clientCodeChanged": false,
+  "remainingGates": [
+    "Fresh runtime activation remains refused and testMode is not a deployment switch",
+    "Real independent credential allocation, private recovery and Linux service/clock/rate/capacity/rotation acceptance",
+    "Actual verification/resend/inbox delivery",
+    "Issuer-aware persistent Host/DB/billing/device acceptance and unchanged-client subject collision policy",
+    "Fresh manual/native password login remains unsupported",
+    "Owner/legacy regression, normal-user A/B live acceptance and reviewed rollback/cutover"
+  ]
+}

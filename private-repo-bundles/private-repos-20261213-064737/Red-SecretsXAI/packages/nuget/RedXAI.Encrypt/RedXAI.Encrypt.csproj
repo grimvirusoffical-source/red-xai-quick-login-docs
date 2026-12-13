@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.3.1</Version>
+    <Authors>Red-XAI LLC</Authors>
+    <Company>Red-XAI LLC</Company>
+    <PackageId>RedXAI.Encrypt</PackageId>
+    <Title>RedXAI.Encrypt</Title>
+    <Description>Beginner-easy file and text encryption for Red-XAI (.Red_SecretXAI)</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/grimvirusoffical-source/Red-SecretsXAI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/grimvirusoffical-source/Red-SecretsXAI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>encryption;red-xai;security</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IncludeBuildOutput>true</IncludeBuildOutput>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="runtimes/**" Pack="true" PackagePath="runtimes/" />
+  </ItemGroup>
+</Project>

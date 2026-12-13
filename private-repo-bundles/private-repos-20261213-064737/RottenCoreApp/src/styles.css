@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-char: #0c0d10;
+  --color-panel: color-mix(in oklab, #ece8e4 6%, #0c0d10);
+  --color-raise: color-mix(in oklab, #ece8e4 10%, #0c0d10);
+  --color-line: color-mix(in oklab, #ece8e4 18%, #0c0d10);
+  --color-bone: #ece8e4;
+  --color-mute: color-mix(in oklab, #ece8e4 58%, #0c0d10);
+  --color-crimson: #e23b3b;
+  --color-amber: #f0b429;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: var(--color-char);
+    color: var(--color-bone);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background: var(--color-crimson);
+    color: var(--color-bone);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

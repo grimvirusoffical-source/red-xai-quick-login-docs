@@ -1,0 +1,42 @@
+{
+  "name": "red-xai-encrypt",
+  "version": "0.3.1",
+  "description": "Beginner-easy file and text encryption for Red-XAI (.Red_SecretXAI)",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "author": {
+    "name": "Red-XAI LLC",
+    "email": "support@infected-nation.com"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/grimvirusoffical-source/Red-SecretsXAI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/grimvirusoffical-source/Red-SecretsXAI/issues",
+    "email": "support@infected-nation.com"
+  },
+  "homepage": "https://github.com/grimvirusoffical-source/Red-SecretsXAI",
+  "keywords": [
+    "encryption",
+    "red-xai",
+    "red-secretsxai",
+    "file-encrypt"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "koffi": "2.9.0"
+  },
+  "files": [
+    "lib/",
+    "prebuilds/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/safeNames.test.js && node test/regress.test.js"
+  }
+}

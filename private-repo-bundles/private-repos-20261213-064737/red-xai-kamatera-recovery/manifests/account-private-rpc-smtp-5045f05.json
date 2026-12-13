@@ -1,0 +1,67 @@
+{
+  "dateLocal": "2026-11-03",
+  "sourceOnly": true,
+  "repository": "grimvirusoffical-source/red-xai-accounts",
+  "privateRepositoryVerified": true,
+  "branch": "feature/fresh-normal-durable",
+  "draftPullRequest": "https://github.com/grimvirusoffical-source/red-xai-accounts/pull/10",
+  "head": "5045f05b0c54f41f99d40ed2366cbcb8c58ec54f",
+  "priorPrivateIntegrationCommit": "c9b1b7839dd3e7597a6a8bfcb40bf60d1d1221e4",
+  "workingTreeClean": true,
+  "changes": [
+    "Identity envelope and grantEpoch returned atomically under account lock; both null when unauthenticated",
+    "Broker fixture supports actual logout-during-approval regression",
+    "Explicit private CA file and exact TLS server name separated from dial host; certificate/hostname validation and TLS1.2 minimum remain required",
+    "Real HTTP identity/logout response-shape regression and disposable implicitTLS/STARTTLS correct-name/wrong-name tests",
+    "Wire/file documentation and existing draft PR description updated"
+  ],
+  "localWindows": {
+    "fullGoTestCount1": "passed",
+    "goVetAll": "passed",
+    "linuxAmd64CommandsCrossBuild": "passed",
+    "linuxOnlyPrivateFileSmtpCases": "skipped_by_platform"
+  },
+  "linuxCI": [
+    {
+      "run": 41757860092,
+      "event": "push",
+      "head": "5045f05b0c54f41f99d40ed2366cbcb8c58ec54f",
+      "conclusion": "success",
+      "url": "https://github.com/grimvirusoffical-source/red-xai-accounts/actions/runs/41757860092"
+    },
+    {
+      "run": 41757866741,
+      "event": "pull_request",
+      "head": "5045f05b0c54f41f99d40ed2366cbcb8c58ec54f",
+      "conclusion": "success_after_one_failed_job_retry",
+      "firstAttempt": "existing signup E2E Chrome startup timeout; freshnormal/mail/privatefile race suites passed; no code workaround, skip or fixture weakening",
+      "url": "https://github.com/grimvirusoffical-source/red-xai-accounts/actions/runs/41757866741"
+    }
+  ],
+  "linuxChecks": [
+    "Race-enabled full internal/source-command suites",
+    "Actual private-file permission/link limits",
+    "Disposable authenticated implicitTLS/STARTTLS SMTP and strict CA/name failures",
+    "Synthetic fresh Terms/signup to queued SMTP to activation to password-only normal login",
+    "Vet/Linux command builds",
+    "Actual unchanged native RedX8512 daemon/authority restart, scoped denials and offline backup/restore"
+  ],
+  "unchangedRelativeToPreIntegrationBase": [
+    "internal/accounts",
+    "internal/legacycompat",
+    "internal/server",
+    "internal/mail/smtp.go",
+    "cmd/redxai-accounts"
+  ],
+  "productionReadyStillRefuses": true,
+  "publicFreshOriginOrCookieChanged": false,
+  "serverBrowserCredentialsEmailOperations": false,
+  "remaining": [
+    "Reviewed native namespace and independent scoped/realm/status/SMTP credential allocation and encrypted secret recovery",
+    "Private Linux deployment/restart/rotation/clock/rate acceptance",
+    "Real activation inbox receipt and resend",
+    "Issuer-aware Host/DB/billing/device integration and existing-client collision policy",
+    "Original owner/manual-client regression and independent live normal-user A/B isolation acceptance",
+    "Explicit public Origin/Secure-cookie/ingress policy and reviewed rollback/cutover"
+  ]
+}

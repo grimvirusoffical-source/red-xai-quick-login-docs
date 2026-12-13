@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "validatedUtc": "2026-11-03T03:31:45Z",
+  "validationScope": "synthetic-fixtures-only",
+  "environment": {
+    "host": "owner-local-Windows",
+    "python": "3.13.16",
+    "age": "v1.3.2",
+    "ageKeygen": "v1.3.2",
+    "linuxEnvironmentAvailable": false,
+    "linuxRuntimeProbe": "wsl-not-installed; docker-and-podman-not-found; Git Bash-is-MSYS-not-Linux"
+  },
+  "productionAccess": "none",
+  "productionIdentityUsed": false,
+  "temporaryTestIdentities": "generated-outside-repository-and-removed-with-fixtures",
+  "passed": [
+    "synthetic-tar-encrypt-and-full-decrypt",
+    "plaintext-content-byte-comparison",
+    "tar-mode-numeric-uid-gid-and-symlink-metadata",
+    "serialized-synthetic-xattr-metadata",
+    "ciphertext-sentinel-absence",
+    "ordered-chunk-and-whole-stream-sha256",
+    "trusted-manifest-hash-rejection",
+    "wrong-identity-rejection",
+    "reordered-missing-truncated-and-corrupted-chunk-rejection",
+    "independent-age-final-tag-corruption-rejection",
+    "encrypted-byte-budget-rejection",
+    "free-disk-reserve-rejection",
+    "nested-mount-and-output-exclusion-construction",
+    "same-device-bind-alias-output-exclusion-construction",
+    "mocked-capture-tar-nonzero-rejected-without-publishing",
+    "mocked-capture-success-directory-publication-and-authentication",
+    "python-syntax-compilation",
+    "capture-and-verification-command-help"
+  ],
+  "notRun": [
+    "linux-root-mount-inventory-and-capture-integration",
+    "real-mount-boundary-and-bind-mount-capture",
+    "real-acl-xattr-selinux-capability-and-sparse-file-restoration",
+    "real-server-capture",
+    "real-database-native-backup-or-restore",
+    "real-transfer-or-github-release-upload",
+    "application-restore-and-account-compatibility",
+    "bootable-provider-replacement"
+  ],
+  "mockedCaptureScope": {
+    "mocked": ["Linux-root-check", "mount-inventory", "preflight-validation", "GNU-tar-producer", "Linux-directory-fsync"],
+    "real": ["age-encryption", "ciphertext-chunk-writes", "capture-publication-gates", "directory-rename", "age-authentication", "synthetic-tar-parsing"]
+  },
+  "codeReview": {
+    "symlinks": "tar-preserves-links; required-artifacts-reject-symlinks-and-symlink-parents",
+    "mountCoverage": "every-visible-mount-needs-explicit-decision; nested-mounts-have-independent-archives; hidden-files-and-other-namespaces-are-outside-declared-scope",
+    "selfExclusion": "canonical-output-and-same-device-bind-alias-subtrees-excluded; wholly-excluded-included-mounts-rejected",
+    "budgets": "initial-maximum-plus-reserve-check; ciphertext-size-and-free-reserve-checked-during-writes; reserve-rechecked-before-publication",
+    "failureHandling": "nonzero-tar-or-age-retains-incomplete-ciphertext; no-successful-manifest-published",
+    "atomicity": "fsync-files-and-directory-entries; same-filesystem-directory-rename; publication-still-requires-integrity-verification",
+    "recipient": "trusted-sha256-checked-once-read-bytes; single-native-public-recipient-pinned-in-memory",
+    "consistency": "always-live-filesystem-not-application-consistent; native-backup-and-application-restore-remain-unverified"
+  },
+  "restoreVerification": "not-run",
+  "applicationConsistencyVerified": false
+}

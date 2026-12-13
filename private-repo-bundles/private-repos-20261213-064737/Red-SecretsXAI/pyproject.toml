@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "red-xai-encrypt"
+version = "0.3.1"
+description = "Password-based file, folder and text encryption with a from-scratch C++ core and red-X PNG carrier"
+readme = {file = "PYPI-README.md", content-type = "text/markdown"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=10.0"]
+license = { text = "Apache-2.0" }
+authors = [{ name = "Red-XAI LLC", email = "support@infected-nation.com" }]
+maintainers = [{ name = "Red-XAI LLC", email = "support@infected-nation.com" }]
+keywords = ["encryption", "red-xai", "security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: C++",
+  "Topic :: Security :: Cryptography",
+]
+
+[project.scripts]
+redsecretsxai = "redsecretsxai.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["redxai*", "redsecretsxai*"]
+exclude = ["image_team*", "image-team*", "labs*", "tests*", "sdk*", "core*"]
+
+[tool.setuptools.package-data]
+redxai = ["_native/*", "_native/*/*", "README.md", "py.typed"]
+redsecretsxai = ["py.typed"]

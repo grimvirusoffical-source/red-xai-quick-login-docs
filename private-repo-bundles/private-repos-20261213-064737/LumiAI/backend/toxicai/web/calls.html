@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prank calls with Lumi — Lumi AI</title>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/vtuber/reviews.css">
+<style>
+main.calls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 340px;gap:16px;padding:8px 24px 24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px}
+.card h2{margin:0 0 8px;font-size:16px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.row input{flex:1;min-width:0}
+#chatLog,#tx{height:340px;overflow:auto;border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;background:var(--bg);font-size:13.5px}
+.m{margin:4px 0}.m b{color:var(--accent)}.m.them b{color:#7fd4ff}.m.note b{color:#ffcf66}.m.sys{color:var(--muted);font-style:italic}
+#callState{font-weight:600}.rules li{margin:2px 0}#dnc li{display:flex;justify-content:space-between}
+.err{color:#ff8aa8;font-size:13px}.ok{color:#7ee2a8}
+#phoneWrap{display:flex;align-items:center;gap:14px;margin:6px 0 10px;padding:34px 0 4px 26px}
+#phone{width:170px;height:160px;overflow:visible}
+#phone .body{fill:#2a1f3a;stroke:#b48cff;stroke-width:2}
+#phone .hs{fill:#3a2b52;stroke:#d6b8ff;stroke-width:2}
+#phone .dial circle{fill:#14101c;stroke:#6b5a88}
+#phone .wave{fill:none;stroke:#b48cff;stroke-width:3;stroke-linecap:round;opacity:0}
+#handset{transform-box:view-box;transform-origin:75px 40px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#phone.ringing #phoneAll{animation:ring .5s infinite}
+#phone.ringing .wave{animation:wave 1s infinite}#phone.ringing .wave.w2{animation-delay:.25s}
+#phone.offhook #handset,#phone.talking #handset{transform:translate(-6px,-30px) rotate(-22deg)}
+#phone.hangup #handset{transform:none;transition:transform .25s ease-in}
+#phone.hangup #phoneAll{animation:slam .5s .2s}
+#phone.idle{opacity:.55}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(-9deg)}20%{transform:rotate(9deg)}30%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}50%{transform:rotate(0)}}
+#phoneAll{transform-box:view-box;transform-origin:75px 100px}
+@keyframes wave{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
+.wave{transform-box:fill-box;transform-origin:center}
+@keyframes slam{0%{transform:translateY(0)}30%{transform:translateY(4px) scaleY(.96)}100%{transform:none}}
+#phoneLbl{font-weight:600}#partial{color:var(--muted);font-style:italic;min-height:1.2em}
+</style></head><body>
+<header class="top"><b>Prank calls with Lumi</b><small>Twilio · she always says she's an AI</small></header>
+<main class="calls">
+  <div class="col">
+    <section class="card"><h2>Plan it with her</h2>
+      <div id="chatLog"></div>
+      <div class="row"><input id="chatIn" placeholder="Pitch a call idea… (Enter to send)"><button id="chatSend" type="button">Send</button><button id="chatMic" class="ghost" type="button" title="Hold to talk">🎙 Hold</button></div>
+    </section>
+    <section class="card"><h2>Guardrails (always on)</h2>
+      <ul class="rules hint">
+        <li>Every call opens with “Hi, this is Lumi, an AI…” (AI-voice disclosure).</li>
+        <li>“Stop”, “don't call”, “take me off” → she apologises, hangs up and the number goes on the do-not-call list.</li>
+        <li>Do-not-call list is checked before every dial; emergency/short codes are blocked.</li>
+        <li>Caller ID is always your own Twilio number (no spoofing).</li>
+        <li>No threats, harassment, or pretending to be real people, police, banks or emergency services. Max 30 turns / 10 min.</li>
+        <li>Only call people who'd be fine with it; every call is logged.</li>
+      </ul></section>
+  </div>
+  <div class="col">
+    <section class="card"><h2>Call</h2>
+      <div class="row"><input id="to" placeholder="+1 555 123 4567" inputmode="tel" autocomplete="off"><button id="callBtn" type="button">📞 Call</button><button id="hangBtn" class="danger" type="button" disabled>Hang up</button></div>
+      <div class="row"><input id="goal" placeholder="The bit (optional): e.g. ask if their fridge is running, very politely"></div>
+      <div id="phoneWrap">
+        <svg id="phone" class="idle" viewBox="-10 -40 170 160" aria-label="phone">
+          <g id="phoneAll">
+            <path class="wave w1" d="M14 30 Q4 45 14 60"/><path class="wave w2" d="M136 30 Q146 45 136 60"/>
+            <path class="body" d="M30 58 Q34 50 48 50 L102 50 Q116 50 120 58 L132 108 Q133 114 126 114 L24 114 Q17 114 18 108 Z"/>
+            <g class="dial"><circle cx="75" cy="84" r="18"/><circle cx="75" cy="84" r="5"/></g>
+            <g id="handset"><g id="hsTop">
+              <path class="hs" d="M22 34 Q20 20 38 18 L112 18 Q130 20 128 34 L128 40 Q128 46 120 46 L104 46 Q98 46 98 40 L98 34 L52 34 L52 40 Q52 46 46 46 L30 46 Q22 46 22 40 Z"/>
+            </g></g>
+          </g>
+        </svg>
+        <div><div id="phoneLbl">No call.</div><div id="partial"></div><div class="row"><span id="callState" class="hint"></span></div></div>
+      </div>
+      <div id="tx"></div>
+      <div class="row"><input id="note" placeholder="Side-instruction she'll work in (only she hears it)"><button id="noteBtn" class="ghost" type="button" disabled>Whisper</button></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card"><h2>Twilio settings</h2>
+      <p class="hint">Stored only in your macOS Keychain and kept across restarts. Saved values are never shown again: boxes stay empty and say “saved in Keychain”. Leave a box empty to keep what's saved.</p>
+      <div id="setState" class="hint"></div>
+      <input id="sSid" placeholder="Account SID (AC…)" autocomplete="off">
+      <input id="sTok" type="password" placeholder="Auth token" autocomplete="off">
+      <input id="sKey" placeholder="API key SID (SK…) – optional" autocomplete="off">
+      <input id="sSec" type="password" placeholder="API key secret – optional" autocomplete="off">
+      <input id="sFrom" placeholder="From number (your Twilio number, +1…)" autocomplete="off">
+      <input id="sPub" placeholder="Public https URL to this app (e.g. Cloudflare tunnel)" autocomplete="off">
+      <div class="row"><button id="tunStart" class="ghost" type="button">🌐 Auto set up public URL</button><button id="tunStop" class="ghost" type="button">Stop tunnel</button></div>
+      <div id="tunState" class="hint">Opens a Cloudflare quick tunnel that only lets Twilio's webhooks in (signature-checked); the rest of the app stays private.</div>
+      <div class="row"><button id="sSave" type="button">Save to Keychain</button></div>
+    </section>
+    <section class="card" id="textingCard"><h2>Text me (you ⇄ Lumi)</h2>
+      <div class="hint">Press <b>Text me</b>: Lumi opens the reply route (public URL), points her Twilio number's SMS webhook at it, then texts you first. Text back and she answers as herself. Only your number gets replies. Text "off the record" / "on the record" / "forget that".</div>
+      <div data-lumi-texting></div>
+      <input id="smsNum" placeholder="Your phone number, e.g. +13525550123" autocomplete="off">
+      <label class="row"><input type="checkbox" id="smsOn"> Reply to my texts</label>
+      <label class="row"><input type="checkbox" id="smsOff"> Don't remember (off the record)</label>
+      <div id="smsMode" class="hint" style="font-weight:600"></div>
+      <div class="row"><button id="smsSave" type="button">Save</button><button id="smsForget" class="ghost" type="button">Forget last conversation</button></div>
+    </section>
+    <section class="card"><h2>Creator control</h2>
+      <p class="hint">Your accounts. Only these can command Lumi in chat (!end stream, !roam on/off, !review site.com, !evil on/off, !cohost on/off, !call me, !text me …). Twitch is verified by user ID; accounts without an ID can't end the stream. Everyone else's commands are ignored.</p>
+      <div id="ccAcc"></div>
+      <div class="row"><select id="ccPlat"><option>twitch</option><option>youtube</option><option>x</option><option>kik</option><option>discord</option><option>site</option></select><input id="ccUser" placeholder="username"><input id="ccId" placeholder="user ID (optional, auto for Twitch)"><button id="ccAdd" class="ghost" type="button">Add</button></div>
+      <div class="row"><input id="ccPhone" placeholder="Creator phone +1…"><input id="ccPhrase" placeholder="Voice confirm phrase (for end stream)"><button id="ccSave" type="button">Save</button></div>
+      <details><summary class="hint">Command log</summary><div id="ccLog" class="hint"></div></details></section>
+    <section class="card"><h2>Talk mode (collab)</h2>
+      <p class="hint">People enroll themselves with consent; their voiceprint is stored encrypted. Unknown voices stay "unknown". Delete-me removes a person's print and memory.</p>
+      <div class="row"><label><input type="checkbox" id="tkOn"> Talk mode on</label><button id="tkMic" class="ghost" type="button">🎤 Listen</button><span id="tkHeard" class="hint"></span></div>
+      <div class="row"><input id="tkName" placeholder="Name"><input id="tkFile" type="file" accept="audio/*"><label><input type="checkbox" id="tkConsent"> I consent to my voiceprint being stored</label><label><input type="checkbox" id="tkCreator"> creator</label><button id="tkEnroll" type="button">Enroll</button></div>
+      <div id="tkPeople" class="hint"></div></section>
+    <section class="card"><h2>Free roam</h2>
+      <div class="row"><button id="roStart" type="button">Start roam</button><button id="roStop" class="ghost" type="button">Stop</button><span id="roSt" class="hint"></span></div>
+      <h3>Prank-call allowlist (consenting people only)</h3>
+      <div class="row"><input id="alIn" placeholder="+1…"><button id="alAdd" class="ghost" type="button">Add</button></div>
+      <div id="alList" class="hint"></div></section>
+    <section class="card"><h2>Filters (filters.json)</h2>
+      <p class="hint">Your own rules, layered over the built-in safety floor (which can't be removed). Saved instantly; she reloads it live.</p>
+      <textarea id="fiTxt" rows="10" style="width:100%;font-family:monospace"></textarea>
+      <div class="row"><button id="fiSave" type="button">Save filters</button><span id="fiOut" class="hint"></span></div></section>
+    <section class="card"><h2>Do-not-call list</h2>
+      <div class="row"><input id="dncIn" placeholder="+1…"><button id="dncAdd" class="ghost" type="button">Add</button></div>
+      <ul id="dnc" class="hint" style="padding-left:16px"></ul></section>
+    <section class="card"><h2>Call log</h2><div id="hist" class="hint"></div></section>
+  </div>
+</main>
+<script src="/ui/vtuber/progress.js"></script>
+<script type="module" src="/ui/vtuber/calls.js"></script>
+<script src="/ui/vtuber/nav.js?v20261015b"></script>
+<script src="/ui/vtuber/texting.js?v20261017h23"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const show = s => { $("smsNum").placeholder = s.owner_number ? "Saved: " + s.owner_number : "Your phone number, e.g. +13525550123";
+    $("smsOn").checked = s.enabled; $("smsOff").checked = s.off_record;
+    $("smsMode").textContent = (s.off_record ? "🔒 " : "📝 ") + s.mode; $("smsMode").style.color = s.off_record ? "#ff7a7a" : ""; };
+  const load = () => fetch("/api/vtuber/sms").then(r => r.json()).then(show).catch(() => {});
+  const put = b => fetch("/api/vtuber/sms", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) })
+    .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.detail); show(j); }).catch(e => alert(e.message));
+  $("smsSave").onclick = () => { const b = { enabled: $("smsOn").checked, off_record: $("smsOff").checked }; if ($("smsNum").value.trim()) b.owner_number = $("smsNum").value.trim(); put(b); $("smsNum").value = ""; };
+  $("smsOff").onchange = () => put({ off_record: $("smsOff").checked });
+  $("smsForget").onclick = () => fetch("/api/vtuber/sms/forget", { method: "POST" }).then(r => r.json()).then(j => { show(j); alert("Forgot " + j.forgot + " messages."); });
+  load(); setInterval(load, 10000);
+  let CC = { accounts: [] };
+  const esc = x => String(x ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ccShow = j => { CC = j; $("ccPhone").value = j.phone || ""; $("ccPhrase").value = j.confirm_phrase || "";
+    $("ccAcc").innerHTML = j.accounts.map((a, i) => `<div>${esc(a.platform)} · <b>${esc(a.username)}</b> ${a.user_id ? "· id " + esc(a.user_id) : "· <span style='color:#ffb070'>no ID (limited)</span>"} <button class="ghost" data-i="${i}" style="padding:2px 6px">remove</button></div>`).join("") || "<span class='hint'>No accounts yet.</span>";
+    $("ccLog").innerHTML = (j.log || []).slice().reverse().map(l => `<div>${new Date(l.t * 1000).toLocaleString()} · ${esc(l.src)} · ${esc(l.cmd)} ${esc(l.arg)} → ${l.ok ? "✓" : "✗"} ${esc(l.result)}</div>`).join(""); };
+  const ccLoad = () => fetch("/api/vtuber/creator-control").then(r => r.json()).then(ccShow).catch(() => {});
+  const ccPut = b => fetch("/api/vtuber/creator-control", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) })
+    .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.detail); ccLoad(); }).catch(e => alert(e.message));
+  $("ccAdd").onclick = () => { if (!$("ccUser").value.trim()) return; ccPut({ accounts: [...CC.accounts, { platform: $("ccPlat").value, username: $("ccUser").value.trim(), user_id: $("ccId").value.trim() }] }); $("ccUser").value = $("ccId").value = ""; };
+  $("ccAcc").onclick = e => { if (e.target.dataset.i != null) ccPut({ accounts: CC.accounts.filter((_, i) => i != e.target.dataset.i) }); };
+  $("ccSave").onclick = () => ccPut({ phone: $("ccPhone").value.trim(), confirm_phrase: $("ccPhrase").value.trim() });
+  ccLoad();
+  const tkLoad = () => fetch("/api/vtuber/talk").then(r => r.json()).then(j => { $("tkOn").checked = j.on;
+    $("tkPeople").innerHTML = j.people.map(p => `<div><b>${esc(p.name)}</b>${p.is_creator ? " (creator)" : ""} · voice ${p.voice ? "✓" : "–"} · ${p.notes} notes <button class="ghost" data-n="${esc(p.name)}" style="padding:2px 6px">delete me</button></div>`).join("") || "Nobody enrolled."; }).catch(() => {});
+  $("tkOn").onchange = () => fetch("/api/vtuber/talk/mode", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ on: $("tkOn").checked }) });
+  $("tkPeople").onclick = e => { const n = e.target.dataset.n; if (n && confirm("Delete " + n + "'s voiceprint and memory?")) fetch("/api/vtuber/talk/delete-me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: n }) }).then(tkLoad); };
+  $("tkEnroll").onclick = async () => { const f = $("tkFile").files[0]; if (!f) return alert("Pick a 10-60 s recording of the person's own voice.");
+    const fd = new FormData(); fd.append("name", $("tkName").value); fd.append("consent", $("tkConsent").checked); fd.append("creator", $("tkCreator").checked); fd.append("audio", f);
+    const r = await fetch("/api/vtuber/talk/enroll", { method: "POST", body: fd }); const j = await r.json(); if (!r.ok) return alert(j.detail); tkLoad(); };
+  let rec = null;
+  $("tkMic").onclick = async () => { if (rec) { rec = null; $("tkMic").textContent = "🎤 Listen"; return; }
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const loop = () => { if (!rec) { st.getTracks().forEach(t => t.stop()); return; } const r2 = new MediaRecorder(st); const parts = [];
+      r2.ondataavailable = e => parts.push(e.data);
+      r2.onstop = async () => { const fd = new FormData(); fd.append("audio", new Blob(parts, { type: "audio/webm" }), "chunk.webm");
+        fetch("/api/vtuber/talk/utterance", { method: "POST", body: fd }).then(r => r.json()).then(j => { $("tkHeard").textContent = ` ${j.speaker}: ${j.text || ""}${j.command ? " → " + j.command.cmd : ""}`; }).catch(() => {}); loop(); };
+      r2.start(); setTimeout(() => r2.state === "recording" && r2.stop(), 6000); };
+    rec = true; $("tkMic").textContent = "■ Stop"; loop(); };
+  tkLoad();
+  const J = (u, b) => fetch(u, b === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.detail); return j; });
+  const roLoad = () => J("/api/vtuber/roam").then(j => { $("roSt").textContent = j.running ? " roaming: " + (j.url || "…") : " stopped"; }).catch(() => {});
+  $("roStart").onclick = () => J("/api/vtuber/roam/start", {}).then(roLoad).catch(e => alert(e.message));
+  $("roStop").onclick = () => J("/api/vtuber/roam/stop", {}).then(roLoad);
+  const alShow = j => { $("alList").innerHTML = j.allowlist.map(n => `<div>${esc(n)} <button class="ghost" data-a="${esc(n)}" style="padding:2px 6px">remove</button></div>`).join("") || "Empty."; };
+  J("/api/vtuber/calls/allowlist").then(alShow).catch(() => {});
+  $("alAdd").onclick = () => J("/api/vtuber/calls/allowlist", { number: $("alIn").value }).then(alShow).catch(e => alert(e.message));
+  $("alList").onclick = e => { if (e.target.dataset.a) J("/api/vtuber/calls/allowlist", { remove: e.target.dataset.a }).then(alShow); };
+  J("/api/vtuber/filters").then(j => { $("fiTxt").value = JSON.stringify(j.filters ?? j, null, 2); }).catch(() => {});
+  $("fiSave").onclick = () => { let b; try { b = JSON.parse($("fiTxt").value); } catch (e) { return alert("Not valid JSON: " + e.message); }
+    fetch("/api/vtuber/filters", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(async r => { const j = await r.json(); $("fiOut").textContent = r.ok ? " saved" : " " + j.detail; }); };
+  roLoad(); setInterval(roLoad, 10000);
+})();
+</script>
+</body></html>

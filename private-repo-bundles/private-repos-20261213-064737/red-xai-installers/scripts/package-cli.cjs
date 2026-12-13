@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..'),pkg=require('../npm/package.json'),out=path.join(root,'dist');
+fs.mkdirSync(out,{recursive:true});
+const npmCandidates=[process.env.npm_execpath,path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js'),path.join(path.dirname(process.execPath),'../lib/node_modules/npm/bin/npm-cli.js')].filter(Boolean);
+const npm=npmCandidates.find(p=>path.basename(p)==='npm-cli.js'&&fs.existsSync(p));if(!npm)throw Error('npm CLI not found');
+cp.execFileSync(process.execPath,[npm,'pack',path.join(root,'npm'),'--pack-destination',out,'--ignore-scripts'],{stdio:'inherit'});
+const name='redxai-cli-'+pkg.version+'.tgz',source=path.join(out,'redxai-'+pkg.version+'.tgz'),target=path.join(out,name);
+if(fs.existsSync(target))throw Error('Output already exists; preserve the prior artifact before rebuilding');
+fs.renameSync(source,target);
+fs.writeFileSync(path.join(out,'SHA256SUMS-cli'),crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex')+'  '+name+'\n');
+console.log('CLI package ready: '+target);

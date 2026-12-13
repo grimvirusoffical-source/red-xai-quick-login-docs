@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-03",
+  "completeRequestedSiteRollout": false,
+  "infrastructure": "existing Kamatera and cloudflared",
+  "liveChanges": {
+    "primaryNavigation": {
+      "source": "a0a2717333830837b0ee1e03f3bd629da4a4466b",
+      "assetSha256": "8144e37d5067e1bd3a4b7807bc34c9963ec4eef9adb2053bb3a5ec7403052b7b",
+      "publicDownloadMatched": true,
+      "realOwnerMenuDbAndHostPassed": true,
+      "sameOriginDocumentNavigation": true,
+      "backendAuthorizationChanged": false,
+      "backup": "/srv/red-xai/backups/native-navigation-20261103",
+      "ci": 41713566021
+    },
+    "hostSurface": {
+      "source": "861b0b52abcf641b962263674f2cfea661d7bff5",
+      "assetSha256": "dc980958bb5f1fdb4691033bfaddb7e0e5b86cfcb84e3f13fd94fef60c3cd9f8",
+      "visibleBadgeRemoved": true,
+      "vendorAnalyticsLoaderRemoved": true,
+      "allUnusedVendorBytesRemoved": false,
+      "quickLoginScriptPreserved": true,
+      "publicDownloadMatched": true,
+      "realOwnerDashboardPassed": true,
+      "backup": "/srv/red-xai/backups/host-vendor-20261103",
+      "ci": 41715422824
+    }
+  },
+  "existingServicesActiveAfterRepairs": 6,
+  "existingServicesRestarted": 0,
+  "tunnelConfigurationChanged": false,
+  "db": {
+    "source": "8512e1704e589d24535e08082c3ab9f832d7655d",
+    "nativeEngineAndFormatsChanged": false,
+    "preservedSyntheticRecordRead": true,
+    "normalUserABLiveAcceptance": false,
+    "rawEngineDurabilityObserved": ""
+  },
+  "privateHub": {
+    "source": "ee62b12d8e5f68362410ae0777e3392de4f882de",
+    "unit": "redx-site-private-stage.service",
+    "address": "127.0.0.1:14210",
+    "activeAndHealthy": true,
+    "dynamicUser": true,
+    "serverTestsPassed": 59,
+    "publicIngress": false,
+    "cmsConfigured": false
+  },
+  "accounts": {
+    "source": "08b081595e12b6336e735b0e50b959db571eee0a",
+    "ci": 41711490609,
+    "stagingNativeMfaSettingsRestartRestorePassed": true,
+    "productionAuthorityReplaced": false,
+    "originalCredentialAndClientMigrationVerified": false,
+    "realVerificationEmailDeliveryVerified": false
+  },
+  "mail": {
+    "active": true,
+    "buildRevision": "62516086a3821b5ea5d84cbed2968353903de7d4",
+    "matchingSourceRecovered": false,
+    "relayJournalLinesLast24Hours": 4,
+    "selectedErrorIndicators": 0,
+    "inboxDeliveryProven": false,
+    "configurationChanged": false,
+    "messagesSent": 0
+  },
+  "latestEncryptedSourceSnapshot": {
+    "tag": "source-20261103T204629Z-9cf9472ca804",
+    "sha256": "64f03360fbf996d0eae4988eef189b36a26ad04720afe98563d458f8a33e45dd",
+    "fullAgeAuthentication": true,
+    "freshBareRestoresAndFsckPassed": 4,
+    "uploadedAssetsFreshDownloadMatched": 4,
+    "repositoryPrivateRechecked": true,
+    "fullServerCapture": false,
+    "originalAccountDataCapture": false
+  },
+  "credentialIncidents": {
+    "priorHostEnrollmentTokenRotationPending": true,
+    "obsoleteConsoleUrlInToolOutput": true,
+    "obsoleteTabClosed": true,
+    "urlRevocationProven": false,
+    "credentialValuesInThisReport": false
+  }
+}

@@ -1,0 +1,5 @@
+.redxai-dev/
+/redxai-accounts
+node_modules/
+*.test
+/deploy/apps.json

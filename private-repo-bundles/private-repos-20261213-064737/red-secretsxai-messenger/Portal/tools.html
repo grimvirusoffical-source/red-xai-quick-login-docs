@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tools · Red Secrets Portal</title>
+<link rel="icon" href="/icon.png">
+<style>
+  body{margin:0;background:#0a0a0c;color:#ddd;font:16px/1.5 -apple-system,system-ui,sans-serif}
+  main{max-width:44rem;margin:0 auto;padding:2rem 1.1rem 4rem}
+  .x{font-size:3rem;color:#db121f;font-weight:900;line-height:1}
+  h1{margin:.4rem 0 .2rem} h2{font-size:1.1rem;color:#fff;margin:2rem 0 .5rem}
+  p.sub{color:#999;margin:.2rem 0 1rem;font-size:14px}
+  section{background:#141418;border:1px solid #26262c;border-radius:16px;padding:1rem;margin:1rem 0}
+  label{display:block;font-size:13px;color:#aaa;margin:.6rem 0 .25rem}
+  input,textarea{width:100%;box-sizing:border-box;background:#0d0d10;color:#eee;border:1px solid #333;border-radius:10px;padding:.6rem;font:inherit}
+  textarea{min-height:5.5rem;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+  button{background:#db121f;color:#fff;border:0;border-radius:10px;padding:.6rem 1rem;font-weight:700;font-size:15px;margin:.6rem .4rem 0 0;cursor:pointer}
+  button.ghost{background:#26262c}
+  button:disabled{opacity:.5}
+  .st{font-size:14px;margin-top:.6rem;min-height:1.2em;white-space:pre-wrap;word-break:break-word}
+  .ok{color:#7fd88a}.err{color:#ff6b74}
+  img.out{max-width:100%;border-radius:8px;margin-top:.6rem;display:block}
+  a{color:#ff5a64}
+  #boot{color:#aaa;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="x">✕</div>
+  <h1>Red Secrets tools</h1>
+  <p class="sub">Seal and open without an account. Everything runs on this device with rsx, the same encryption the Red-SecretsXAI app uses, so tokens, images and files made here open in the app and the other way round. Nothing is uploaded.</p>
+  <p id="boot">Loading the Red Secrets engine…</p>
+
+  <section>
+    <h2>Encrypt a message</h2>
+    <label for="encPw">Password</label><input id="encPw" type="password" autocomplete="new-password">
+    <label for="encText">Message</label><textarea id="encText"></textarea>
+    <button id="encToken" disabled>Basic: RXAI2. token</button><button id="encImage" disabled>Full: red-X image</button>
+    <div class="st" id="encSt" role="status"></div>
+    <textarea id="encOut" readonly hidden></textarea>
+    <img class="out" id="encImg" alt="Red-X image" hidden>
+    <a id="encDl" hidden download="red-secret.png">Download PNG</a>
+  </section>
+
+  <section>
+    <h2>Decrypt a message</h2>
+    <label for="decPw">Password</label><input id="decPw" type="password" autocomplete="off">
+    <label for="decTok">RXAI2. token</label><textarea id="decTok"></textarea>
+    <label for="decFile">…or a red-X image (PNG file)</label><input id="decFile" type="file" accept="image/png,.png">
+    <button id="decBtn" disabled>Decrypt</button><button class="ghost" id="decHide">Hide</button>
+    <div class="st" id="decSt" role="status"></div>
+    <textarea id="decOut" readonly hidden></textarea>
+  </section>
+
+  <section>
+    <h2>Seal or open a file</h2>
+    <p class="sub">Any file: video, audio, documents. Sealed files end in .Red_SecretXAI.</p>
+    <label for="filePw">Password</label><input id="filePw" type="password" autocomplete="off">
+    <label for="filePick">File</label><input id="filePick" type="file">
+    <button id="fileSeal" disabled>Seal file</button><button id="fileOpen" class="ghost" disabled>Open sealed file</button>
+    <div class="st" id="fileSt" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Read a red-X image</h2>
+    <p class="sub">Shows what a red-X image carries (sealed bytes stay sealed).</p>
+    <input id="readFile" type="file" accept="image/png,.png"><button id="readBtn" disabled>Read</button>
+    <div class="st" id="readSt" role="status"></div>
+  </section>
+  <p><a href="/">Portal</a> · <a href="https://testflight.apple.com/join/XAtxvb7V">Install the iPhone app</a> · <a href="/privacy">Privacy</a> · <a href="/support">Support</a> · <a href="/advertise">Advertise</a></p>
+</main>
+<script src="/rsx/rsx.js"></script>
+<script src="/rsx/rsx-api.js"></script>
+<script src="/rsx/redx.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function st(id,msg,kind){ var e=$(id); e.textContent=msg; e.className="st"+(kind?" "+kind:""); }
+  function busy(fn){ return function(){ var args=arguments; setTimeout(function(){ try{ fn.apply(null,args); }catch(e){ console.error(e); } },20); }; }
+  function download(bytes,name,type){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([bytes],{type:type||"application/octet-stream"})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+  var redxReady=false;
+  RSX.load("/rsx/").then(function(){
+    $("boot").textContent="Engine ready (rsx ABI "+RSX.abi()+"). Loading the red-X image engine…";
+    ["encToken","decBtn","fileSeal","fileOpen","readBtn"].forEach(function(id){ $(id).disabled=false; });
+    return RedX.load("/py/");
+  }).then(function(){ redxReady=true; $("encImage").disabled=false; $("boot").textContent="Ready."; })
+    .catch(function(e){ $("boot").textContent="Couldn't load: "+(e.message||e); });
+  function sealText(){ var pw=$("encPw").value, t=$("encText").value;
+    if(!pw) throw new Error("Enter a password."); if(!t) throw new Error("Type a message.");
+    return RSX.sealPassword(pw,new TextEncoder().encode(t),{text:true,name:"text"}); }
+  $("encToken").onclick=function(){ st("encSt","Sealing…"); busy(function(){
+    try{ var tok=RSX.toToken(sealText()); $("encOut").hidden=false; $("encOut").value=tok; $("encImg").hidden=true; $("encDl").hidden=true; st("encSt","Sealed. Share the password on a different channel.","ok"); }
+    catch(e){ st("encSt",e.message,"err"); } })(); };
+  $("encImage").onclick=function(){ st("encSt","Sealing and drawing the red-X image…"); busy(function(){
+    try{ var png=RedX.encode(sealText()); var url=URL.createObjectURL(new Blob([png],{type:"image/png"}));
+      $("encImg").src=url; $("encImg").hidden=false; $("encOut").hidden=true; $("encDl").href=url; $("encDl").hidden=false;
+      st("encSt","Sealed into a red-X image ("+Math.round(png.length/1024)+" KB). Send the PNG as a file so it stays lossless.","ok"); }
+    catch(e){ st("encSt",e.message,"err"); } })(); };
+  var hideTimer=null;
+  $("decBtn").onclick=function(){ st("decSt","Opening…"); var f=$("decFile").files[0];
+    (f?f.arrayBuffer():Promise.resolve(null)).then(function(buf){ busy(function(){
+      try{ var pw=$("decPw").value; if(!pw) throw new Error("Enter the password.");
+        var data = buf ? RSX.decodeImage(new Uint8Array(buf)) : RSX.fromToken($("decTok").value);
+        var r=RSX.openPassword(pw,data);
+        if(!r.text){ download(r.bytes,r.name||"opened-file"); st("decSt","Opened a file ("+r.bytes.length+" bytes), downloaded.","ok"); return; }
+        $("decOut").hidden=false; $("decOut").value=new TextDecoder().decode(r.bytes);
+        st("decSt","Opened. It hides again in 30 seconds.","ok");
+        clearTimeout(hideTimer); hideTimer=setTimeout(function(){ $("decOut").value=""; $("decOut").hidden=true; st("decSt","Hidden."); },30000);
+      }catch(e){ st("decSt",/Unlock|Open/.test(e.message)?"Wrong password, or not a Red Secrets message.":e.message,"err"); } })(); }); };
+  $("decHide").onclick=function(){ $("decOut").value=""; $("decOut").hidden=true; st("decSt","Hidden."); };
+  $("fileSeal").onclick=function(){ var f=$("filePick").files[0], pw=$("filePw").value;
+    if(!f||!pw){ st("fileSt","Pick a file and enter a password.","err"); return; }
+    st("fileSt","Sealing "+f.name+"…"); f.arrayBuffer().then(function(buf){ busy(function(){
+      try{ var c=RSX.sealPassword(pw,new Uint8Array(buf),{text:false,name:f.name.slice(0,200)});
+        download(c,f.name+".Red_SecretXAI"); st("fileSt","Sealed "+f.name+" ("+c.length+" bytes).","ok"); }
+      catch(e){ st("fileSt",e.message,"err"); } })(); }); };
+  $("fileOpen").onclick=function(){ var f=$("filePick").files[0], pw=$("filePw").value;
+    if(!f||!pw){ st("fileSt","Pick the .Red_SecretXAI file and enter its password.","err"); return; }
+    st("fileSt","Opening…"); f.arrayBuffer().then(function(buf){ busy(function(){
+      try{ var r=RSX.openPassword(pw,new Uint8Array(buf)); var name=r.name&&r.name!=="files"&&r.name!=="data"?r.name:f.name.replace(/\.Red_SecretXAI$/i,"");
+        if(r.text){ download(r.bytes,name+".txt","text/plain"); } else download(r.bytes,name);
+        st("fileSt","Opened "+name+" ("+r.bytes.length+" bytes).","ok"); }
+      catch(e){ st("fileSt",/Unlock|Open/.test(e.message)?"Wrong password, or not a sealed file.":e.message,"err"); } })(); }); };
+  $("readBtn").onclick=function(){ var f=$("readFile").files[0]; if(!f){ st("readSt","Pick a PNG.","err"); return; }
+    f.arrayBuffer().then(function(buf){ try{ var b=RSX.decodeImage(new Uint8Array(buf)); var kind="opaque bytes";
+      try{ var c=RSX.parse(b); kind="Red Secrets "+(c.flags&1?"password":"paired-chat")+" "+(c.flags&2?"message":"file")+(c.name?" ("+c.name+")":""); }catch(e){ if(RedX.isChunk(b)) kind="one part of a multi-image set"; }
+      st("readSt","Red-X image carries "+b.length+" bytes: "+kind+".","ok"); }catch(e){ st("readSt",e.message,"err"); } }); };
+})();
+</script>
+</body>
+</html>

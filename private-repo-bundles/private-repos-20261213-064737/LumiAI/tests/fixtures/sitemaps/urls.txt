@@ -1,0 +1,7 @@
+# my pages
+https://example.com/pricing
+/about
+https://example.com/about
+
+not a url
+https://example.com/blog/hello-world

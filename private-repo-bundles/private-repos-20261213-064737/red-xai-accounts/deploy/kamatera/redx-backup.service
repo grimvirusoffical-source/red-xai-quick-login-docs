@@ -1,0 +1,8 @@
+[Unit]
+Description=Nightly RedX snapshot (Red-XAI Accounts + Rotten Apple)
+After=redxd.service
+Requires=redxd.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/redxai/bin/redx-backup.sh
